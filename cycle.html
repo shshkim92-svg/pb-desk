@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:,"><meta name="description" content="S&amp;P 500 하락장 10번으로 본 주식시장 계절(초봄·봄·여름·가을·겨울)과 계절별 3배 ETF — 과거 숫자 정리, 투자 권유 아님">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>시장 사이클 순서</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@700;800&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE   일(work) — 3배 ETF 투자자 한 사람이 출근길 폰으로 읽는 설명서 · 결론 먼저, 쉬운 말, 숫자는 꼭 필요한 것만
+   IDEA    제철 달력 — 주식시장 한 바퀴를 초봄·봄·여름·가을·겨울로 나누고, 계절마다 '제철' 3배 ETF를 적은 달력
+   PICTURE 계절 바퀴: 다섯 칸 고리에 칸마다 제철 티커, 바늘이 지금 계절을 가리킴 · 아래로 40년 S&P 그림·제철표
+   COLOUR  흰 바탕·먹색 글씨 · 계절 5색(초봄 분홍·봄 초록·여름 파랑·가을 주황·겨울 보라) · 숫자는 한국식 오름 빨강·빠짐 파랑
+   TYPE    Gothic A1 800 제목 + IBM Plex Sans KR 본문
+   LAYOUT  노트북: 제목 가로 → 바퀴 왼쪽·근거 오른쪽 → 띠마다 한 주제 · 폰: 제목 → 바퀴 → 근거 한 줄 흐름 */
+:root {
+  --bg: #ffffff; --ink: #14181c; --ink2: #434b54; --mut: #69717a; --line: #dde1e5; --soft: #f4f5f6;
+  --sB: #cc4f8f; --sR: #2f9a48; --sE: #1683b5; --sL: #d77a12; --sD: #7465b8;
+  --up: #d1343a; --dn: #2361c8; --on: #c42f2f; --half: #a87200;
+  --fd: "Gothic A1", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  --fb: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1215; --ink: #e9ecef; --ink2: #b9c0c7; --mut: #8e969f; --line: #2b3137; --soft: #171b1f;
+    --sB: #d8609b; --sR: #3aa45a; --sE: #2b91c6; --sL: #cf7d1c; --sD: #8676d2;
+    --up: #ff6b6b; --dn: #6ea4ff; --on: #ff7a7a; --half: #e2b33f; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1215; --ink: #e9ecef; --ink2: #b9c0c7; --mut: #8e969f; --line: #2b3137; --soft: #171b1f;
+  --sB: #d8609b; --sR: #3aa45a; --sE: #2b91c6; --sL: #cf7d1c; --sD: #8676d2;
+  --up: #ff6b6b; --dn: #6ea4ff; --on: #ff7a7a; --half: #e2b33f; color-scheme: dark;
+}
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 16px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--fb); word-break: keep-all; overflow-wrap: break-word; overflow-x: clip; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+.in { max-width: 1180px; margin: 0 auto; padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)); }
+.band { padding-block: clamp(30px, 5vw, 60px); border-top: 1px solid var(--line); }
+h1, h2, h3, h4 { margin: 0; font-family: var(--fd); letter-spacing: -0.02em; line-height: 1.15; text-wrap: balance; }
+h1 { font-size: clamp(30px, 5.4vw, 50px); font-weight: 800; }
+h2 { font-size: clamp(25px, 3.6vw, 36px); font-weight: 800; }
+h3 { font-size: 20px; font-weight: 800; }
+h4 { font-size: 16px; font-weight: 700; font-family: var(--fb); letter-spacing: 0; }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+.lead { font-size: 17px; color: var(--ink2); max-width: 64ch; margin-top: 10px; }
+.mut { color: var(--mut); }
+.sm { font-size: 14px; }
+.up { color: var(--up); }
+.dn { color: var(--dn); }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.nob { white-space: nowrap; }
+.sec-h { display: grid; gap: 4px; margin-bottom: 22px; }
+.sB { --c: var(--sB); } .sR { --c: var(--sR); } .sE { --c: var(--sE); } .sL { --c: var(--sL); } .sD { --c: var(--sD); }
+.pill { display: inline-flex; align-items: center; gap: 5px; padding: 1px 10px; border-radius: 999px; font-size: 14px; font-weight: 700; line-height: 1.6; white-space: nowrap; color: var(--ink); background: color-mix(in srgb, var(--c, var(--mut)) 17%, var(--bg)); border: 1.5px solid var(--c, var(--line)); }
+.pill.p0 { --c: var(--mut); background: var(--soft); }
+.pill.sLD { background: linear-gradient(90deg, color-mix(in srgb, var(--sL) 20%, var(--bg)) 50%, color-mix(in srgb, var(--sD) 20%, var(--bg)) 50%); border-color: var(--ink2); }
+.tk { display: inline-flex; align-items: baseline; gap: 2px; font-weight: 700; font-size: 14px; letter-spacing: 0.01em; padding: 0 6px; border-radius: 6px; border: 1.5px solid var(--ink); background: var(--bg); line-height: 1.55; white-space: nowrap; }
+.tk small { font-size: 13px; font-weight: 600; color: var(--mut); }
+/* 머리 */
+.top { border-bottom: 1px solid var(--line); }
+.top .in { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; padding-block: 12px; }
+.brand { font-family: var(--fd); font-weight: 800; font-size: 17px; }
+.nav { background: var(--bg); border-bottom: 1px solid var(--line); }
+.nav .in { display: flex; gap: 6px; overflow-x: auto; padding-block: 8px; scrollbar-width: none; }
+.nav a { flex: none; font-size: 14px; color: var(--ink2); text-decoration: none; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); min-height: 36px; display: inline-flex; align-items: center; }
+.nav a:hover, .nav a:focus-visible { color: var(--ink); border-color: var(--ink2); outline: none; }
+@media (min-width: 900px) { .nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; } html { scroll-padding-top: 64px; } }
+/* 첫 화면 */
+.hero { padding-block: clamp(22px, 4vw, 48px) clamp(30px, 5vw, 56px); }
+.hero-g { display: grid; gap: 22px 40px; margin-top: 22px; align-items: start; }
+@media (min-width: 860px) { .hero-g { grid-template-columns: minmax(0, 440px) minmax(0, 1fr); } }
+.wheel-f { margin: 0; display: grid; gap: 8px; justify-items: center; }
+.wheel { width: 100%; max-width: 460px; aspect-ratio: 1; }
+.wheel svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.wseg { stroke: none; }
+.wB { fill: color-mix(in srgb, var(--sB) 24%, var(--bg)); } .wR { fill: color-mix(in srgb, var(--sR) 24%, var(--bg)); } .wE { fill: color-mix(in srgb, var(--sE) 24%, var(--bg)); }
+.wL { fill: color-mix(in srgb, var(--sL) 24%, var(--bg)); } .wD { fill: color-mix(in srgb, var(--sD) 24%, var(--bg)); }
+.wseg.cur.wB { fill: var(--sB); } .wseg.cur.wR { fill: var(--sR); } .wseg.cur.wE { fill: var(--sE); } .wseg.cur.wL { fill: var(--sL); } .wseg.cur.wD { fill: var(--sD); }
+.wl { fill: var(--ink); text-anchor: middle; font-family: var(--fb); }
+.wl.cur { fill: #111418; }
+.wl .n { font-weight: 800; font-size: 17px; font-family: var(--fd); }
+.wl .t { font-weight: 700; font-size: 14px; }
+.wheel svg.sm .wl .t { font-size: 13px; letter-spacing: -0.01em; }
+.wl .s { font-size: 13px; }
+.wc-t { fill: var(--ink); text-anchor: middle; }
+.wc-t .a { font-family: var(--fd); font-weight: 800; font-size: 24px; }
+.wc-t .b { font-size: 14px; fill: var(--ink2); }
+.wneedle { fill: var(--ink); }
+.warr { fill: var(--mut); }
+.wcap { text-align: center; max-width: 440px; }
+.ev { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.ev li { display: grid; grid-template-columns: 5.6em minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.ev .k { font-weight: 700; color: var(--ink2); font-size: 15px; }
+.ev .t { font-size: 15px; }
+@media (max-width: 520px) { .ev li { grid-template-columns: minmax(0, 1fr) auto; } .ev .k { grid-column: 1 / -1; } }
+.spxl { margin-top: 12px; font-size: 15px; color: var(--ink2); }
+.take { margin-top: 18px; padding: 16px 18px; border-radius: 14px; background: var(--soft); display: grid; gap: 10px; }
+.take li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; align-items: baseline; font-size: 15px; }
+.take li .pill { justify-self: start; }
+@media (max-width: 520px) { .take li { grid-template-columns: minmax(0, 1fr); } }
+/* 사이클 그림 */
+.cyc-g { display: grid; gap: 22px 36px; }
+@media (min-width: 900px) { .cyc-g { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); } }
+.fig { position: relative; min-height: 300px; }
+.fig > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+@media (max-width: 600px) { .fig { min-height: 250px; } }
+.spx svg text { font-family: var(--fb); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+.spx .gl { stroke: var(--line); stroke-width: 1; }
+.spx .ax { font-size: 13px; fill: var(--mut); }
+.spx .ln { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; }
+.spx .wb { fill: color-mix(in srgb, var(--sD) 16%, transparent); }
+.spx .wb.rec { fill: color-mix(in srgb, var(--sD) 34%, transparent); }
+.spx .bd { stroke: var(--sD); stroke-width: 1.5; fill: var(--bg); }
+.spx .bd.rec { fill: var(--sD); }
+.spx .bt { font-size: 13px; font-weight: 700; fill: var(--ink); text-anchor: middle; stroke: none !important; }
+.spx .bt.rec { fill: #fff; }
+.spx .cn { stroke: var(--sD); stroke-width: 1; }
+.spx .nw { fill: var(--sL); stroke: var(--bg); stroke-width: 2; }
+.spx .nwt { font-size: 14px; font-weight: 700; fill: var(--ink); }
+.wint { display: grid; gap: 16px; align-content: start; }
+.wg h4 { margin-bottom: 6px; }
+.wg h4 .mut { font-weight: 500; }
+.wg li { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 4px 0; border-bottom: 1px dashed var(--line); font-size: 15px; }
+.wn { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font-size: 13px; font-weight: 700; border: 1.5px solid var(--sD); }
+.wn.rec { background: var(--sD); color: #fff; }
+.lap { margin-top: 30px; }
+.lap h3 { margin-bottom: 14px; }
+.lap-m { position: relative; height: 22px; font-size: 14px; font-weight: 700; color: var(--ink2); }
+.lap-m span { position: absolute; bottom: 2px; transform: translateX(-50%); white-space: nowrap; }
+.lap-m span:first-child { transform: none; } .lap-m span:last-child { transform: translateX(-100%); }
+.lap-s { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; }
+.lap-s li { display: grid; gap: 4px; align-content: start; }
+.lap-s .bar { height: 14px; background: var(--c); border-radius: 3px; }
+.lap-s b { font-family: var(--fd); font-size: 17px; }
+.lap-s span { font-size: 14px; color: var(--ink2); line-height: 1.4; }
+@media (max-width: 520px) { .lap-s b { font-size: 15px; } .lap-s span { font-size: 13px; } }
+/* 계절 카드 */
+.cards { display: grid; gap: 18px; }
+.sc { border: 1.5px solid var(--c); border-radius: 16px; overflow: hidden; scroll-margin-top: 70px; }
+.sc-h { display: grid; gap: 10px 26px; padding: 16px 18px; background: color-mix(in srgb, var(--c) 13%, var(--bg)); }
+@media (min-width: 860px) { .sc-h { grid-template-columns: minmax(0, 15em) minmax(0, 1fr); align-items: center; } }
+.sc-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.sc-name b { font-family: var(--fd); font-size: 30px; font-weight: 800; line-height: 1.1; }
+.sc-name span { font-size: 15px; color: var(--ink2); }
+.sc-name .now-b { color: var(--bg); }
+.now-b { font-size: 13px; font-weight: 700; padding: 1px 9px; border-radius: 999px; background: var(--ink); color: var(--bg); }
+.sc-f { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5em, 1fr)); gap: 6px 18px; margin: 0; }
+.sc-f div { display: grid; gap: 0; }
+.sc-f dt { font-size: 13px; color: var(--ink2); }
+.sc-f dd { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.25; }
+.sc-f dd small { font-size: 13px; font-weight: 500; color: var(--ink2); }
+.sc-b { display: grid; gap: 18px 30px; padding: 16px 18px 18px; }
+@media (min-width: 860px) { .sc-b { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); } }
+.sc-col { display: grid; gap: 10px; align-content: start; }
+.sc-col h4 small { font-weight: 500; color: var(--mut); font-size: 14px; }
+.ld { display: grid; gap: 12px; }
+.ld-i { display: grid; gap: 3px; }
+.ld-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.ld-n { font-weight: 600; }
+.dots { display: inline-flex; gap: 3px; }
+.dots i { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--c); }
+.dots i.f { background: var(--c); }
+.dots.bad i { border-color: var(--mut); } .dots.bad i.f { background: var(--mut); }
+.ld-c { font-size: 14px; font-weight: 700; color: var(--ink2); white-space: nowrap; }
+.ld-3 { font-size: 14px; color: var(--ink2); }
+.ld-3 b { font-size: 15px; }
+.pf { display: grid; gap: 6px; }
+.pf li { font-size: 15px; display: flex; flex-wrap: wrap; gap: 0 8px; align-items: baseline; }
+.pf .gt { font-weight: 700; }
+.pf .mut { font-size: 14px; }
+.callout { margin: 0 18px 18px; padding: 12px 14px; border-radius: 12px; background: var(--soft); border: 1px solid var(--line); display: grid; gap: 4px; font-size: 15px; }
+.callout b { font-size: 16px; }
+/* 표 */
+.scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 15px; }
+.tbl th, .tbl td { padding: 8px 8px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: middle; }
+.tbl thead th { font-size: 14px; color: var(--ink2); font-weight: 700; vertical-align: bottom; white-space: nowrap; }
+.tbl th:first-child, .tbl td:first-child { text-align: left; }
+.tbl td small, .tbl th small { display: block; font-size: 13px; font-weight: 500; color: var(--mut); white-space: nowrap; }
+.tbl .best { font-weight: 800; }
+.tbl .nowc { background: color-mix(in srgb, var(--sL) 7%, var(--bg)); }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--c); margin-right: 5px; vertical-align: 0; }
+@media (max-width: 600px) { .tbl { font-size: 13px; } .tbl th, .tbl td { padding: 6px 3px; } .tbl thead th { font-size: 13px; white-space: normal; } .tbl .hide-n { display: none; } .cal .pc { display: none; } .tbl td small, .tbl th small { white-space: normal; } .cal td b { font-size: 13px; } }
+.ast-h { margin: 34px 0 10px; }
+/* 근거 4가지 */
+.why-g { display: grid; gap: 22px; }
+@media (min-width: 900px) { .why-g { grid-template-columns: repeat(2, minmax(0, 1fr)); } .wc.wide { grid-column: 1 / -1; } }
+.wc { border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: grid; gap: 12px; align-content: start; }
+.wc-h { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+.wc-h h3 { font-size: 19px; }
+.wc-f { font-size: 16px; }
+.wc-n { font-size: 14px; color: var(--mut); }
+.br { display: grid; gap: 0; }
+.br-r { display: grid; grid-template-columns: 4.8em minmax(0, 1fr) 5.2em; gap: 8px; align-items: center; min-height: 34px; }
+.br-r.g2 { grid-template-columns: 4.8em minmax(0, 1fr) 3.6em; }
+.br-l { font-size: 14px; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.br-l small { display: block; font-size: 13px; color: var(--mut); }
+.br-t { position: relative; height: 34px; }
+.br-t .sg { position: absolute; top: 10px; height: 14px; background: var(--c); }
+.br-t .sg:first-of-type { border-radius: 3px 0 0 3px; }
+.br-t .gb { position: absolute; top: 10px; height: 14px; border-radius: 0 4px 4px 0; background: color-mix(in srgb, var(--ink2) 45%, var(--bg)); }
+.br-t .cut { position: absolute; top: 7px; right: -13px; font-size: 13px; font-weight: 700; color: var(--ink2); }
+.br-t .nl { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px solid var(--ink); }
+.br-v { font-size: 14px; font-weight: 600; text-align: right; }
+.br-s { justify-self: end; }
+.br-s .pill { font-size: 13px; padding: 0 8px; }
+.br-top, .br-ax { position: relative; height: 22px; font-size: 13px; color: var(--mut); }
+.br-top b { position: absolute; bottom: 0; transform: translateX(-50%); white-space: nowrap; font-size: 14px; color: var(--ink); }
+.br-ax em { position: absolute; top: 2px; transform: translateX(-50%); font-style: normal; white-space: nowrap; }
+.br-ax em:first-child { transform: none; }
+.r6 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.r6 h4 { font-size: 15px; margin-bottom: 4px; }
+.r6 li { display: flex; align-items: center; gap: 8px; padding: 3px 0; font-size: 15px; }
+.r6 li .num { margin-left: auto; font-weight: 700; }
+@media (max-width: 420px) { .r6 { grid-template-columns: minmax(0, 1fr); } }
+.sim { display: grid; gap: 6px; }
+.sim-r { display: grid; grid-template-columns: 4.6em minmax(0, 1fr) 6.4em; gap: 10px; align-items: center; }
+.sim-t { position: relative; height: 16px; background: var(--soft); border-radius: 4px; }
+.sim-t::after { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; border-left: 1.5px solid var(--ink2); }
+.sim-t i { position: absolute; top: 2px; bottom: 2px; background: var(--c); border-radius: 3px; }
+.sim-t i.neg { background: color-mix(in srgb, var(--mut) 55%, var(--bg)); }
+.sim-w { font-size: 14px; font-weight: 600; }
+.mac { display: grid; gap: 0; }
+.mac li { display: grid; grid-template-columns: 2.2em minmax(0, 1fr); gap: 2px 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.lamp { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--mut); margin-top: 3px; grid-row: span 3; }
+.lamp.on { background: var(--on); border-color: var(--on); }
+.lamp.mid { background: linear-gradient(90deg, var(--half) 50%, transparent 50%); border-color: var(--half); }
+.mac .mt { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; }
+.mac .mt b { font-size: 16px; }
+.mac .st { font-size: 14px; font-weight: 700; }
+.mac .st.on { color: var(--on); } .mac .st.mid { color: var(--half); } .mac .st.off { color: var(--mut); }
+.mac .when { font-size: 14px; color: var(--ink2); }
+.mac .nw { font-size: 15px; }
+.mac .tip { font-size: 14px; color: var(--mut); }
+.mac-g { display: grid; gap: 4px 30px; }
+@media (min-width: 900px) { .mac-g { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* 제철 달력 */
+.cal td { text-align: center; }
+.cal td b { display: block; font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cal td small { font-size: 13px; color: var(--mut); }
+.cal td small.up { color: var(--up); } .cal td small.dn { color: var(--dn); }
+.cal td.hot { background: color-mix(in srgb, var(--c) 20%, var(--bg)); box-shadow: inset 0 0 0 2px var(--c); }
+.cal td.cold { background: repeating-linear-gradient(135deg, var(--soft) 0 5px, color-mix(in srgb, var(--line) 70%, var(--bg)) 5px 7px); }
+.cal td.e b { color: var(--mut) !important; font-weight: 600; }
+.cal th.tkc { white-space: nowrap; }
+.cal th.tkc b { font-size: 15px; }
+.cal thead th { text-align: center; }
+.cal thead th:first-child { text-align: left; }
+.key { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; font-size: 14px; color: var(--ink2); }
+.key span { display: inline-flex; align-items: center; gap: 6px; }
+.key i { display: inline-block; width: 22px; height: 16px; border-radius: 4px; }
+.key i.hot { background: color-mix(in srgb, var(--sR) 20%, var(--bg)); box-shadow: inset 0 0 0 2px var(--sR); }
+.key i.cold { background: repeating-linear-gradient(135deg, var(--soft) 0 5px, color-mix(in srgb, var(--line) 70%, var(--bg)) 5px 7px); border: 1px solid var(--line); }
+.hl { margin-top: 16px; display: grid; gap: 6px; font-size: 15px; }
+.hl li::before { content: "· "; color: var(--mut); }
+/* 순서 */
+.chains { display: grid; gap: 18px 44px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 30em), 1fr)); align-items: start; }
+.chain { display: grid; gap: 8px; }
+.chain h4 { font-size: 15px; color: var(--ink2); }
+.ch { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; }
+.ch .nd { display: grid; place-items: center; text-align: center; padding: 8px 14px; border-radius: 12px; border: 1.5px solid var(--ink); font-weight: 700; min-width: 7.5em; }
+.ch .nd small { display: block; font-size: 13px; font-weight: 500; color: var(--mut); }
+.ch .ar { display: grid; place-items: center; text-align: center; font-size: 14px; color: var(--ink2); padding: 0 4px; line-height: 1.35; }
+.ch .ar b { font-size: 18px; color: var(--ink); }
+.ch .ar .v { display: none; }
+.ch .ar .a1, .ch .ar .a2 { display: block; }
+@media (max-width: 600px) { .ch { flex-direction: column; gap: 4px; } .ch .ar { display: flex; gap: 8px; align-items: center; justify-content: center; padding: 0; } .ch .ar .h { display: none; } .ch .ar .v { display: inline; } .ch .ar .a1, .ch .ar .a2 { display: inline; } .ch .ar .a2::before { content: " · "; } .ch .nd { min-width: 0; padding: 6px 12px; } }
+.cg { display: grid; gap: 0; margin-top: 8px; }
+.cg-r { display: grid; grid-template-columns: 7.2em minmax(0, 1fr) minmax(0, 1fr); gap: 6px 14px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.cg-r.hd { font-size: 14px; font-weight: 700; color: var(--ink2); padding: 4px 0; }
+.cg-n b { display: block; }
+.cg-n small { font-size: 13px; color: var(--mut); }
+.cb { display: grid; gap: 3px; }
+.cb .bar { display: flex; height: 14px; border-radius: 4px; overflow: hidden; background: var(--soft); }
+.cb .bar i { display: block; height: 100%; }
+.cb .bar .e { background: var(--ink2); }
+.cb .bar .s { background: color-mix(in srgb, var(--ink2) 22%, var(--bg)); }
+.cb .bar .l { background: repeating-linear-gradient(135deg, var(--ink2) 0 2px, transparent 2px 5px); }
+.cb span { font-size: 13px; color: var(--ink2); }
+.cb span b { color: var(--ink); }
+.order-g { display: grid; gap: 34px; }
+.order-g > div:last-child { max-width: 860px; }
+/* 부록 */
+details.more { border: 1px solid var(--line); border-radius: 14px; padding: 0 18px; }
+details.more + details.more { margin-top: 12px; }
+details.more summary { cursor: pointer; padding: 14px 0; font-weight: 700; font-size: 17px; list-style: none; display: flex; align-items: center; gap: 10px; min-height: 44px; }
+details.more summary::-webkit-details-marker { display: none; }
+details.more summary::before { content: "+"; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--ink2); font-weight: 700; flex: none; }
+details.more[open] summary::before { content: "−"; }
+details.more summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 6px; }
+details.more > div { padding-bottom: 18px; display: grid; gap: 12px; }
+.lapt td { text-align: center; }
+.lapt td .tk { font-size: 13px; }
+.lapt td small { margin-top: 2px; }
+.meth { display: grid; gap: 8px; font-size: 15px; color: var(--ink2); }
+.meth li::before { content: "· "; }
+footer { border-top: 1px solid var(--line); padding-block: 22px 40px; font-size: 14px; color: var(--mut); }
+@media (prefers-reduced-motion: no-preference) { .wneedle { transform-origin: var(--ox) var(--oy); animation: sw 0.9s ease-out both; } @keyframes sw { from { transform: rotate(-60deg); opacity: 0; } to { transform: rotate(0); opacity: 1; } } }
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <span class="brand">시장 사이클 순서</span>
+  <span class="mut sm" id="h-meta">S&amp;P 500 하락장 10번 · 과거 숫자 정리 · 투자 자문 아님</span>
+</div></header>
+<nav class="nav" aria-label="바로 가기"><div class="in">
+  <a href="#now">결론</a><a href="#cycle">사이클이란</a><a href="#seasons">계절별 3배</a><a href="#why">지금 근거</a><a href="#mine">내 12종목</a><a href="#order">채권·원자재</a><a href="#more">부록</a>
+</div></nav>
+
+<main>
+<section id="now" class="hero"><div class="in">
+  <h1 id="h-title">지금 사이클의 어디쯤인지</h1>
+  <p class="lead" id="h-lead">주식시장 한 바퀴를 초봄·봄·여름·가을·겨울로 나눠, 계절마다 앞선 3배 ETF를 정리</p>
+  <div class="hero-g">
+    <figure class="wheel-f">
+      <div class="wheel" id="wheel" role="img" aria-label="계절 바퀴"></div>
+      <figcaption class="wcap mut sm" id="wheel-cap">칸 안 티커 = 그 계절에 S&amp;P 500보다 자주 더 오른 3배 ETF</figcaption>
+    </figure>
+    <div>
+      <ol class="ev" id="h-ev"></ol>
+      <p class="spxl" id="h-spx"></p>
+      <div class="take"><h3>3배로 보면</h3><ul id="h-take" style="display:grid;gap:10px"></ul></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="cycle" class="band"><div class="in">
+  <div class="sec-h">
+    <h2>사이클 = 겨울에서 다음 겨울까지</h2>
+    <p class="lead">S&amp;P 500이 꼭지에서 18.5% 넘게 빠지면 ‘겨울(하락장)’ · 1987년 이후 10번 · 겨울 바닥에서 다음 겨울 바닥까지를 한 바퀴로 봄</p>
+  </div>
+  <div class="cyc-g">
+    <div>
+      <div class="fig spx" id="spx" role="img" aria-label="S&amp;P 500 1985년부터 지금까지, 겨울 10번 표시"></div>
+      <p class="mut sm" style="margin-top:6px">S&amp;P 500 월말 값 · 세로는 배수 눈금(같은 높이 = 같은 % 변화) · 진한 칸 = 경기 침체와 같이 온 겨울</p>
+    </div>
+    <div class="wint" id="wint"></div>
+  </div>
+  <div class="lap">
+    <h3>한 바퀴를 다섯 계절로 자름</h3>
+    <div class="lap-m"><span style="left:0">바닥</span><span style="left:80%">꼭지</span><span style="left:100%">바닥</span></div>
+    <ol class="lap-s" id="lap-s"></ol>
+    <p class="mut sm" style="margin-top:10px">계절 길이는 매번 다름 · 바퀴가 짧으면 여름이 없고 가을이 봄을 덮음 · 칸 너비는 길이와 상관없음</p>
+  </div>
+</div></section>
+
+<section id="seasons" class="band"><div class="in">
+  <div class="sec-h">
+    <h2>계절마다 앞선 3배 ETF</h2>
+    <p class="lead">계절마다 업종이 S&amp;P 500보다 더 오른 횟수로 순위 (1987년 이후, 점 하나 = 한 번) · 그 아래 줄은 실제 3배 ETF 성적 (2008년 이후 상장한 뒤만)</p>
+  </div>
+  <div class="cards" id="cards"></div>
+  <h3 class="ast-h">주식 말고 다른 자산은?</h3>
+  <p class="mut sm" style="margin-bottom:10px">계절마다 보통 수익 (1배) · 작은 글씨 = 실제 레버리지 ETF 보통 수익 · 굵은 숫자 = 그 계절 1등</p>
+  <div class="scroll"><table class="tbl" id="ast"></table></div>
+</div></section>
+
+<section id="why" class="band"><div class="in">
+  <div class="sec-h">
+    <h2>지금 어디쯤인지 — 근거 4가지</h2>
+    <p class="lead" id="why-lead">네 근거가 다 같은 쪽을 가리키진 않음</p>
+  </div>
+  <div class="why-g">
+    <article class="wc" id="w-time"></article>
+    <article class="wc" id="w-gain"></article>
+    <article class="wc wide" id="w-shape"></article>
+    <article class="wc wide" id="w-mac"></article>
+  </div>
+</div></section>
+
+<section id="mine" class="band"><div class="in">
+  <div class="sec-h">
+    <h2>내 12종목 제철 달력</h2>
+    <p class="lead">칠한 칸 = 제철 · 빗금 칸 = 비수기 · 큰 숫자 = 실제 3배 ETF 그 계절 보통 수익(%) · 작은 숫자 = S&amp;P 500보다 더 오른 횟수</p>
+  </div>
+  <div class="scroll"><table class="tbl cal" id="cal"></table></div>
+  <div class="key">
+    <span><i class="hot"></i>제철: 10번 중 7번 이상 S&amp;P보다 더 오름 (겨울은 덜 빠짐)</span>
+    <span><i class="cold"></i>비수기: 10번 중 3번 이하</span>
+    <span>여름 큰 숫자는 2번뿐이라 흐리게</span>
+    <span>요즘 = 최근 6개월 S&amp;P 500보다 몇 %p 더(+)·덜(−) 올랐나</span>
+  </div>
+  <ul class="hl" id="cal-hl"></ul>
+</div></section>
+
+<section id="order" class="band"><div class="in">
+  <div class="sec-h">
+    <h2>큰 순서: 채권 → 주식 → 원자재</h2>
+    <p class="lead">미국 경기 침체 10번(1957~2020) 동안 무엇이 먼저 돌았나 · 채권값 바닥 = 금리 꼭지</p>
+  </div>
+  <div class="order-g">
+    <div class="chains" id="chains"></div>
+    <div>
+      <h3>원자재 안에서도 순서가 있음</h3>
+      <p class="mut sm" style="margin-top:6px">원자재 전체가 바닥·꼭지를 칠 때, 각 묶음이 먼저 돈 횟수 · 진한 = 먼저 · 연한 = 같이 · 빗금 = 늦게</p>
+      <div class="cg" id="cg"></div>
+      <p class="sm" id="cmd-now" style="margin-top:12px"></p>
+    </div>
+  </div>
+</div></section>
+
+<section id="more" class="band"><div class="in">
+  <div class="sec-h"><h2>부록</h2><p class="lead">바퀴별 기록 · 업종 전체 표 · 3배 ETF 목록 · 계산 방법</p></div>
+  <details class="more"><summary>지난 바퀴마다 계절 1등</summary><div>
+    <p class="mut sm">칸마다 그 계절에 S&amp;P 500보다 가장 많이 오른 업종의 3배 ETF · 아래 = 업종 이름 · 그때 S&amp;P 500</p>
+    <div class="scroll"><table class="tbl lapt" id="lapt"></table></div>
+  </div></details>
+  <details class="more"><summary>업종 15개 + 나스닥100 전체</summary><div>
+    <p class="mut sm">위 = S&amp;P 500보다 더 오른 횟수 · 아래 = 보통 차이(%p, + 면 S&amp;P보다 더 오름) · 칠한 칸·빗금 칸은 제철 달력과 같은 기준</p>
+    <div class="scroll"><table class="tbl cal" id="allt"></table></div>
+  </div></details>
+  <details class="more"><summary>업종별 대표 레버리지 ETF</summary><div>
+    <div class="scroll"><table class="tbl" id="etft"></table></div>
+  </div></details>
+  <details class="more"><summary>계산 방법과 한계</summary><div>
+    <ul class="meth" id="meth"></ul>
+  </div></details>
+</div></section>
+</main>
+<footer><div class="in" id="foot">자료: 야후 파이낸스 · FRED · NBER · 과거 숫자 정리, 투자 자문 아님</div></footer>
+
+<script>
+{
+const D = {"last":"2026-12-01","gen":"2026-12-02 11:19","ph":[{"k":"B","nm":"바닥 직후","span":"바닥 후 3개월"},{"k":"R","nm":"회복기","span":"바닥 후 3~12개월"},{"k":"E","nm":"확장기","span":"1년 뒤 ~ 꼭지 1년 전"},{"k":"L","nm":"막바지","span":"꼭지 전 1년"},{"k":"D","nm":"하락장","span":"꼭지 → 바닥"}],"grp":{"기술":"a","반도체":"a","바이오":"a","금융":"a","리츠":"a","경기소비재":"a","주택건설":"a","산업재":"a","방산":"a","소재":"m","에너지":"m","헬스케어":"d","필수소비재":"d","유틸리티":"d","소형주":"a"},"short":{"경기소비재":"소비재","주택건설":"주택","필수소비재":"필수소비","유틸리티":"유틸","헬스케어":"헬스"},"sum":{"B":{"n":10,"spx":20.0,"len":3.0,"top":[["반도체",9,10,10.9],["주택건설",8,10,11.1],["기술",8,10,9.0]],"bot":[["필수소비재",0,10,-5.3],["유틸리티",2,10,-6.6]],"first":{"a":10,"m":0,"d":0},"nr":10,"ast":{"주식":8,"채권":1,"금":1},"astn":10,"astmed":{"주식":20.0,"채권":0.5,"금":10.5,"원자재":8.6,"현금":0.8},"pairs":{"size":[6,10,1.1],"mid":[7,10,3.6],"style":[4,8,-0.1],"cyc":[10,10,7.8],"bond":[9,10,19.2],"gold":[6,7,16.4],"cmd":[10,10,16.0]},"mine":{"TQQQ":[8,10,6.7],"SOXL":[9,10,10.9],"TECL":[8,10,9.0],"NAIL":[8,10,11.1],"FAS":[6,10,2.5],"WANT":[6,10,1.2],"HIBL":[5,5,10.8],"LABU":[6,10,3.4],"CURE":[2,10,-3.6],"DFEN":[8,10,1.2],"UTSL":[2,10,-6.6]},"sec":{"기술":[8,10,9.0],"반도체":[9,10,10.9],"바이오":[6,10,3.4],"금융":[6,10,2.5],"리츠":[4,10,-0.6],"경기소비재":[6,10,1.2],"주택건설":[8,10,11.1],"산업재":[6,7,2.9],"방산":[8,10,1.2],"소재":[7,10,4.3],"에너지":[4,10,-2.7],"헬스케어":[2,10,-3.6],"필수소비재":[0,10,-5.3],"유틸리티":[2,10,-6.6],"소형주":[6,10,1.1]}},"R":{"n":9,"spx":13.7,"len":9.0,"top":[["바이오",7,9,12.9],["기술",8,9,4.2],["반도체",6,9,10.0]],"bot":[["에너지",1,9,-10.2],["필수소비재",1,9,-4.6]],"first":{"a":9,"m":0,"d":0},"nr":9,"ast":{"원자재":3,"주식":5,"금":1},"astn":9,"astmed":{"주식":13.7,"채권":2.3,"금":8.8,"원자재":8.6,"현금":1.4},"pairs":{"size":[5,9,5.2],"mid":[5,9,2.2],"style":[5,7,3.8],"cyc":[7,9,2.9],"bond":[9,9,12.7],"gold":[5,6,7.5],"cmd":[5,9,9.5]},"mine":{"TQQQ":[8,9,6.8],"SOXL":[6,9,10.0],"TECL":[8,9,4.2],"NAIL":[7,9,4.8],"FAS":[5,9,1.0],"WANT":[7,9,5.5],"HIBL":[2,4,2.6],"LABU":[7,9,12.9],"CURE":[4,9,-3.0],"DFEN":[3,9,-7.6],"UTSL":[3,9,-7.8]},"sec":{"기술":[8,9,4.2],"반도체":[6,9,10.0],"바이오":[7,9,12.9],"금융":[5,9,1.0],"리츠":[3,9,-3.5],"경기소비재":[7,9,5.5],"주택건설":[7,9,4.8],"산업재":[4,6,3.7],"방산":[3,9,-7.6],"소재":[4,9,-2.9],"에너지":[1,9,-10.2],"헬스케어":[4,9,-3.0],"필수소비재":[1,9,-4.6],"유틸리티":[3,9,-7.8],"소형주":[5,9,5.2]}},"E":{"n":5,"spx":36.7,"len":36.0,"top":[["방산",4,5,26.9],["반도체",3,5,12.2],["금융",4,5,5.0]],"bot":[["소재",1,5,-15.9],["유틸리티",1,5,-10.3]],"first":{"a":3,"m":1,"d":1},"nr":5,"ast":{"주식":4,"원자재":1},"astn":5,"astmed":{"주식":36.7,"채권":15.6,"금":7.5,"원자재":-3.3,"현금":5.2},"pairs":{"size":[2,5,-5.8],"mid":[2,5,-0.1],"style":[2,3,5.8],"cyc":[3,5,2.4],"bond":[5,5,15.4],"gold":[2,3,8.1],"cmd":[4,5,18.9]},"mine":{"TQQQ":[4,5,2.0],"SOXL":[3,5,12.2],"TECL":[3,5,3.0],"NAIL":[2,5,-2.0],"FAS":[4,5,5.0],"WANT":[2,5,-4.5],"HIBL":[2,2,5.3],"LABU":[3,5,5.0],"CURE":[1,5,-2.6],"DFEN":[4,5,26.9],"UTSL":[1,5,-10.3]},"sec":{"기술":[3,5,3.0],"반도체":[3,5,12.2],"바이오":[3,5,5.0],"금융":[4,5,5.0],"리츠":[1,5,-9.0],"경기소비재":[2,5,-4.5],"주택건설":[2,5,-2.0],"산업재":[2,3,11.1],"방산":[4,5,26.9],"소재":[1,5,-15.9],"에너지":[2,5,-17.1],"헬스케어":[1,5,-2.6],"필수소비재":[1,5,-9.2],"유틸리티":[1,5,-10.3],"소형주":[2,5,-5.8]}},"L":{"n":10,"spx":22.6,"len":12.0,"top":[["기술",7,10,7.1],["경기소비재",7,10,2.6],["반도체",6,10,2.1]],"bot":[["리츠",2,9,-10.8],["소재",2,9,-10.3]],"first":{"a":5,"m":4,"d":1},"nr":10,"ast":{"주식":5,"원자재":3,"금":2},"astn":10,"astmed":{"주식":22.6,"채권":1.7,"금":25.1,"원자재":11.8,"현금":4.8},"pairs":{"size":[3,10,-9.9],"mid":[4,10,-3.3],"style":[8,8,9.0],"cyc":[7,10,5.4],"bond":[10,10,18.8],"gold":[3,6,-4.7],"cmd":[6,10,5.3]},"mine":{"TQQQ":[9,10,5.5],"SOXL":[6,10,2.1],"TECL":[7,10,7.1],"NAIL":[3,9,-11.6],"FAS":[4,10,-8.8],"WANT":[7,10,2.6],"HIBL":[2,4,-2.0],"LABU":[4,10,-7.6],"CURE":[3,10,-3.6],"DFEN":[3,10,-5.2],"UTSL":[3,10,-3.8]},"sec":{"기술":[7,10,7.1],"반도체":[6,10,2.1],"바이오":[4,10,-7.6],"금융":[4,10,-8.8],"리츠":[2,9,-10.8],"경기소비재":[7,10,2.6],"주택건설":[3,9,-11.6],"산업재":[2,7,-4.0],"방산":[3,10,-5.2],"소재":[2,9,-10.3],"에너지":[5,10,-0.3],"헬스케어":[3,10,-3.6],"필수소비재":[3,10,-6.5],"유틸리티":[3,10,-3.8],"소형주":[3,10,-9.9]}},"D":{"n":10,"spx":-21.9,"len":3.2,"top":[["필수소비재",10,10,11.1],["유틸리티",9,10,12.9],["헬스케어",9,10,7.2]],"bot":[["반도체",1,10,-11.2],["소형주",1,10,-6.8]],"first":{"a":2,"m":2,"d":6},"nr":10,"ast":{"현금":1,"원자재":2,"채권":5,"금":2},"astn":10,"astmed":{"주식":-21.9,"채권":5.2,"금":3.3,"원자재":-10.4,"현금":0.9},"pairs":{"size":[1,10,-6.8],"mid":[4,10,-2.5],"style":[4,8,0.0],"cyc":[0,10,-12.4],"bond":[1,10,-29.6],"gold":[0,6,-24.3],"cmd":[3,10,-14.3]},"mine":{"TQQQ":[3,10,-3.4],"SOXL":[1,10,-11.2],"TECL":[3,10,-5.3],"NAIL":[2,10,-9.7],"FAS":[3,10,-5.6],"WANT":[4,10,-1.0],"HIBL":[0,5,-10.4],"LABU":[4,10,-5.2],"CURE":[9,10,7.2],"DFEN":[5,10,-0.5],"UTSL":[9,10,12.9]},"sec":{"기술":[3,10,-5.3],"반도체":[1,10,-11.2],"바이오":[4,10,-5.2],"금융":[3,10,-5.6],"리츠":[6,10,4.2],"경기소비재":[4,10,-1.0],"주택건설":[2,10,-9.7],"산업재":[3,7,-4.3],"방산":[5,10,-0.5],"소재":[3,10,-2.3],"에너지":[6,10,1.6],"헬스케어":[9,10,7.2],"필수소비재":[10,10,11.1],"유틸리티":[9,10,12.9],"소형주":[1,10,-6.8]}}},"laps":[{"lab":"~1987","cur":false,"rec":false,"T0":null,"P":"1987-08-25","T1":"1987-12-04","c":{"L":{"d0":"1986-08-25","d1":"1987-08-25","len":12.0,"spx":29.3,"short":false,"top":[["에너지",13.0],["경기소비재",7.5],["기술",7.4]],"last":["유틸리티",-35.6],"nC":11,"ast":"주식","astv":{"주식":29.3,"채권":-4.4,"원자재":5.3,"현금":5.6},"in":true},"D":{"d0":"1987-08-25","d1":"1987-12-04","len":3.3,"spx":-33.0,"short":false,"top":[["유틸리티",19.8],["리츠",18.1],["필수소비재",4.3]],"last":["반도체",-14.3],"nC":14,"ast":"현금","astv":{"주식":-33.0,"채권":1.5,"원자재":0.9,"현금":1.7},"in":true}}},{"lab":"1987→1990","cur":false,"rec":true,"T0":"1987-12-04","P":"1990-07-16","T1":"1990-10-11","c":{"B":{"d0":"1987-12-04","d1":"1988-03-04","len":3.0,"spx":20.3,"short":false,"top":[["경기소비재",14.5],["주택건설",13.1],["바이오",10.7]],"last":["유틸리티",-10.4],"nC":14,"ast":"주식","astv":{"주식":20.3,"채권":6.3,"원자재":-5.6,"현금":1.4},"in":true},"R":{"d0":"1988-03-04","d1":"1988-12-04","len":9.0,"spx":4.3,"short":false,"top":[["경기소비재",12.3],["필수소비재",7.7],["주택건설",4.2]],"last":["반도체",-22.7],"nC":14,"ast":"원자재","astv":{"주식":4.3,"채권":1.9,"원자재":8.6,"현금":5.2},"in":true},"E":{"d0":"1988-12-04","d1":"1989-07-16","len":7.4,"spx":24.6,"short":false,"top":[["필수소비재",6.3],["바이오",5.0],["에너지",4.2]],"last":["소재",-15.9],"nC":14,"ast":"주식","astv":{"주식":24.6,"채권":15.6,"원자재":5.7,"현금":5.2},"in":true},"L":{"d0":"1989-07-16","d1":"1990-07-16","len":12.0,"spx":14.7,"short":false,"top":[["바이오",42.7],["반도체",35.8],["헬스케어",25.3]],"last":["소형주",-30.8],"nC":14,"ast":"주식","astv":{"주식":14.7,"채권":3.3,"원자재":4.9,"현금":8.0},"in":true},"D":{"d0":"1990-07-16","d1":"1990-10-11","len":2.9,"spx":-19.2,"short":false,"top":[["에너지",19.0],["유틸리티",16.0],["바이오",7.6]],"last":["반도체",-18.9],"nC":14,"ast":"원자재","astv":{"주식":-19.2,"채권":-3.1,"원자재":37.4,"현금":1.8},"in":true}}},{"lab":"1990→1998","cur":false,"rec":false,"T0":"1990-10-11","P":"1998-07-17","T1":"1998-08-31","c":{"B":{"d0":"1990-10-11","d1":"1991-01-11","len":3.0,"spx":7.6,"short":false,"top":[["기술",24.8],["주택건설",10.6],["반도체",9.4]],"last":["에너지",-19.3],"nC":14,"ast":"채권","astv":{"주식":7.6,"채권":9.3,"원자재":-20.2,"현금":1.7},"in":true},"R":{"d0":"1991-01-11","d1":"1991-10-11","len":9.0,"spx":23.8,"short":false,"top":[["바이오",48.2],["헬스케어",38.3],["금융",25.8]],"last":["에너지",-14.5],"nC":14,"ast":"주식","astv":{"주식":23.8,"채권":11.1,"원자재":-7.3,"현금":4.3},"in":true},"E":{"d0":"1991-10-11","d1":"1997-07-17","len":69.2,"spx":180.6,"short":false,"top":[["반도체",455.3],["금융",151.5],["기술",97.9]],"last":["바이오",-133.1],"nC":14,"ast":"주식","astv":{"주식":180.6,"채권":69.2,"원자재":-5.8,"현금":28.0},"in":true},"L":{"d0":"1997-07-17","d1":"1998-07-17","len":12.0,"spx":28.9,"short":false,"top":[["금융",17.1],["경기소비재",16.8],["유틸리티",10.8]],"last":["반도체",-35.0],"nC":14,"ast":"주식","astv":{"주식":28.9,"채권":13.5,"원자재":-18.9,"현금":5.1},"in":true},"D":{"d0":"1998-07-17","d1":"1998-08-31","len":1.5,"spx":-19.0,"short":false,"top":[["유틸리티",7.1],["필수소비재",4.7],["헬스케어",3.8]],"last":["금융",-8.4],"nC":14,"ast":"채권","astv":{"주식":-19.0,"채권":5.8,"원자재":-9.0,"현금":0.6},"in":true}}},{"lab":"1998→2000","cur":false,"rec":true,"T0":"1998-08-31","P":"2000-03-24","T1":"2002-10-09","c":{"B":{"d0":"1998-08-31","d1":"1998-11-30","len":3.0,"spx":21.4,"short":false,"top":[["반도체",32.5],["기술",25.4],["바이오",8.2]],"last":["리츠",-16.9],"nC":14,"ast":"주식","astv":{"주식":21.4,"채권":2.5,"원자재":-2.5,"현금":1.1},"in":true},"R":{"d0":"1998-11-30","d1":"1999-03-24","len":3.7,"spx":9.9,"short":false,"top":[["기술",21.5],["바이오",12.9],["반도체",10.0]],"last":["주택건설",-16.5],"nC":14,"ast":"원자재","astv":{"주식":9.9,"채권":-4.0,"원자재":10.2,"현금":1.4},"in":true},"L":{"d0":"1999-03-24","d1":"2000-03-24","len":12.0,"spx":22.3,"short":false,"top":[["반도체",179.5],["바이오",76.6],["기술",59.8]],"last":["필수소비재",-44.6],"nC":15,"ast":"원자재","astv":{"주식":22.3,"채권":0.1,"원자재":42.4,"현금":5.0},"in":true},"D":{"d0":"2000-03-24","d1":"2002-10-09","len":30.5,"spx":-47.5,"short":false,"top":[["리츠",80.6],["주택건설",54.2],["필수소비재",48.7]],"last":["반도체",-34.9],"nC":15,"ast":"채권","astv":{"주식":-47.5,"채권":38.4,"원자재":6.7,"현금":9.6},"in":true}}},{"lab":"2002→2007","cur":false,"rec":true,"T0":"2002-10-09","P":"2007-10-09","T1":"2009-03-09","c":{"B":{"d0":"2002-10-09","d1":"2003-01-09","len":3.0,"spx":19.4,"short":false,"top":[["반도체",30.6],["기술",23.0],["유틸리티",15.3]],"last":["필수소비재",-17.7],"nC":15,"ast":"주식","astv":{"주식":19.4,"채권":-4.0,"금":10.5,"원자재":8.2,"현금":0.3},"in":true},"R":{"d0":"2003-01-09","d1":"2003-10-09","len":9.0,"spx":13.7,"short":false,"top":[["반도체",34.7],["소형주",19.4],["바이오",16.0]],"last":["헬스케어",-10.6],"nC":15,"ast":"주식","astv":{"주식":13.7,"채권":2.3,"금":4.5,"원자재":2.0,"현금":0.8},"in":true},"E":{"d0":"2003-10-09","d1":"2006-10-09","len":36.0,"spx":36.7,"short":false,"top":[["에너지",82.3],["리츠",67.1],["방산",47.2]],"last":["반도체",-29.5],"nC":15,"ast":"원자재","astv":{"주식":36.7,"채권":21.3,"금":56.7,"원자재":74.5,"현금":8.6},"in":true},"L":{"d0":"2006-10-09","d1":"2007-10-09","len":12.0,"spx":18.0,"short":false,"top":[["에너지",29.9],["방산",25.2],["소재",19.8]],"last":["주택건설",-60.4],"nC":15,"ast":"금","astv":{"주식":18.0,"채권":4.2,"금":27.8,"원자재":24.2,"현금":4.8},"in":true},"D":{"d0":"2007-10-09","d1":"2009-03-09","len":17.0,"spx":-55.2,"short":false,"top":[["바이오",28.9],["필수소비재",26.7],["헬스케어",16.9]],"last":["금융",-26.4],"nC":15,"ast":"채권","astv":{"주식":-55.2,"채권":25.1,"금":23.9,"원자재":-36.6,"현금":2.2},"in":true}}},{"lab":"2009→2011","cur":false,"rec":false,"T0":"2009-03-09","P":"2011-04-29","T1":"2011-10-03","c":{"B":{"d0":"2009-03-09","d1":"2009-06-09","len":3.0,"spx":39.9,"short":false,"top":[["금융",61.7],["리츠",19.5],["주택건설",17.6]],"last":["바이오",-29.8],"nC":15,"ast":"주식","astv":{"주식":39.9,"채권":-12.8,"금":3.6,"원자재":36.6,"현금":0.0},"in":true},"R":{"d0":"2009-06-09","d1":"2010-03-09","len":9.0,"spx":22.9,"short":false,"top":[["리츠",21.7],["주택건설",12.1],["경기소비재",9.4]],"last":["에너지",-10.6],"nC":15,"ast":"주식","astv":{"주식":22.9,"채권":3.2,"금":16.9,"원자재":13.4,"현금":0.1},"in":true},"E":{"d0":"2010-03-09","d1":"2010-04-29","len":1.7,"spx":6.0,"short":true,"top":[["리츠",9.7],["주택건설",6.0],["경기소비재",5.9]],"last":["헬스케어",-7.4],"nC":15,"ast":"주식","astv":{"주식":6.0,"채권":1.8,"금":4.2,"원자재":3.7,"현금":0.0},"in":false},"L":{"d0":"2010-04-29","d1":"2011-04-29","len":12.0,"spx":15.1,"short":false,"top":[["에너지",19.8],["소재",7.3],["바이오",6.1]],"last":["주택건설",-26.8],"nC":15,"ast":"원자재","astv":{"주식":15.1,"채권":7.4,"금":33.3,"원자재":39.4,"현금":0.1},"in":true},"D":{"d0":"2011-04-29","d1":"2011-10-03","len":5.2,"spx":-18.6,"short":false,"top":[["유틸리티",19.6],["필수소비재",12.7],["헬스케어",6.7]],"last":["주택건설",-18.6],"nC":15,"ast":"채권","astv":{"주식":-18.6,"채권":34.6,"금":5.6,"원자재":-22.8,"현금":0.0},"in":true}}},{"lab":"2011→2018","cur":false,"rec":false,"T0":"2011-10-03","P":"2018-09-20","T1":"2018-12-24","c":{"B":{"d0":"2011-10-03","d1":"2012-01-03","len":3.0,"spx":16.7,"short":false,"top":[["주택건설",27.0],["에너지",9.5],["소형주",6.8]],"last":["유틸리티",-7.8],"nC":15,"ast":"주식","astv":{"주식":16.7,"채권":-2.7,"금":-3.1,"원자재":13.8,"현금":0.0},"in":true},"R":{"d0":"2012-01-03","d1":"2012-10-03","len":9.0,"spx":15.5,"short":false,"top":[["주택건설",51.9],["바이오",27.7],["기술",5.8]],"last":["에너지",-11.4],"nC":15,"ast":"주식","astv":{"주식":15.5,"채권":6.2,"금":10.6,"원자재":-2.6,"현금":0.1},"in":true},"E":{"d0":"2012-10-03","d1":"2017-09-20","len":59.6,"spx":90.9,"short":false,"top":[["반도체",130.3],["방산",95.0],["바이오",85.8]],"last":["에너지",-87.2],"nC":15,"ast":"주식","astv":{"주식":90.9,"채권":15.3,"금":-28.3,"원자재":-38.6,"현금":1.0},"in":true},"L":{"d0":"2017-09-20","d1":"2018-09-20","len":12.0,"spx":19.0,"short":false,"top":[["경기소비재",13.7],["기술",10.1],["방산",3.5]],"last":["유틸리티",-17.1],"nC":15,"ast":"주식","astv":{"주식":19.0,"채권":-4.5,"금":-7.6,"원자재":18.2,"현금":1.6},"in":true},"D":{"d0":"2018-09-20","d1":"2018-12-24","len":3.1,"spx":-19.3,"short":false,"top":[["유틸리티",17.8],["필수소비재",8.9],["리츠",8.2]],"last":["바이오",-13.3],"nC":15,"ast":"금","astv":{"주식":-19.3,"채권":4.5,"금":5.0,"원자재":-22.1,"현금":0.6},"in":true}}},{"lab":"2018→2020","cur":false,"rec":true,"T0":"2018-12-24","P":"2020-02-19","T1":"2020-03-23","c":{"B":{"d0":"2018-12-24","d1":"2019-03-24","len":3.0,"spx":19.7,"short":false,"top":[["바이오",14.6],["반도체",11.9],["기술",8.0]],"last":["헬스케어",-7.0],"nC":15,"ast":"주식","astv":{"주식":19.7,"채권":3.4,"금":3.3,"원자재":18.2,"현금":0.6},"in":true},"L":{"d0":"2019-03-24","d1":"2020-02-19","len":10.9,"spx":22.9,"short":false,"top":[["주택건설",22.7],["반도체",20.0],["기술",18.7]],"last":["에너지",-34.2],"nC":15,"ast":"주식","astv":{"주식":22.9,"채권":19.0,"금":22.4,"원자재":-7.0,"현금":1.7},"in":true},"D":{"d0":"2020-02-19","d1":"2020-03-23","len":1.1,"spx":-33.7,"short":false,"top":[["필수소비재",9.6],["헬스케어",5.8],["바이오",3.4]],"last":["에너지",-22.3],"nC":15,"ast":"채권","astv":{"주식":-33.7,"채권":14.2,"금":-3.6,"원자재":-34.7,"현금":0.1},"in":true}}},{"lab":"2020→2022","cur":false,"rec":false,"T0":"2020-03-23","P":"2022-01-03","T1":"2022-10-12","c":{"B":{"d0":"2020-03-23","d1":"2020-06-23","len":3.0,"spx":40.6,"short":false,"top":[["주택건설",44.7],["에너지",28.3],["바이오",25.3]],"last":["필수소비재",-18.5],"nC":15,"ast":"주식","astv":{"주식":40.6,"채권":-2.4,"금":13.8,"원자재":25.1,"현금":0.0},"in":true},"R":{"d0":"2020-06-23","d1":"2021-01-03","len":6.4,"spx":20.8,"short":false,"top":[["반도체",20.3],["소형주",17.3],["소재",9.2]],"last":["에너지",-21.4],"nC":15,"ast":"원자재","astv":{"주식":20.8,"채권":-1.5,"금":7.1,"원자재":24.2,"현금":0.0},"in":true},"L":{"d0":"2021-01-03","d1":"2022-01-03","len":12.0,"spx":29.5,"short":false,"top":[["에너지",28.6],["반도체",17.5],["주택건설",15.8]],"last":["바이오",-47.5],"nC":15,"ast":"원자재","astv":{"주식":29.5,"채권":-7.1,"금":-5.6,"원자재":37.9,"현금":0.0},"in":true},"D":{"d0":"2022-01-03","d1":"2022-10-12","len":9.3,"spx":-24.5,"short":false,"top":[["에너지",69.0],["방산",15.7],["필수소비재",13.9]],"last":["반도체",-20.2],"nC":15,"ast":"원자재","astv":{"주식":-24.5,"채권":-29.3,"금":-7.3,"원자재":13.4,"현금":1.1},"in":true}}},{"lab":"2022→2025","cur":false,"rec":false,"T0":"2022-10-12","P":"2025-02-19","T1":"2025-04-08","c":{"B":{"d0":"2022-10-12","d1":"2023-01-12","len":3.0,"spx":11.8,"short":false,"top":[["반도체",15.5],["주택건설",11.5],["소재",10.4]],"last":["경기소비재",-12.0],"nC":15,"ast":"금","astv":{"주식":11.8,"채권":8.2,"금":13.2,"원자재":-6.3,"현금":1.0},"in":true},"R":{"d0":"2023-01-12","d1":"2023-10-12","len":9.0,"spx":10.5,"short":false,"top":[["기술",21.9],["반도체",17.9],["경기소비재",6.9]],"last":["바이오",-32.3],"nC":15,"ast":"주식","astv":{"주식":10.5,"채권":-18.2,"금":-1.9,"원자재":-3.6,"현금":3.8},"in":true},"E":{"d0":"2023-10-12","d1":"2024-02-19","len":4.3,"spx":15.7,"short":false,"top":[["주택건설",20.4],["바이오",19.9],["반도체",12.2]],"last":["에너지",-17.1],"nC":15,"ast":"주식","astv":{"주식":15.7,"채권":9.2,"금":7.5,"원자재":-3.3,"현금":1.8},"in":true},"L":{"d0":"2024-02-19","d1":"2025-02-19","len":12.0,"spx":24.3,"short":false,"top":[["유틸리티",11.0],["금융",9.5],["경기소비재",3.1]],"last":["주택건설",-25.7],"nC":15,"ast":"금","astv":{"주식":24.3,"채권":-1.0,"금":45.4,"원자재":3.3,"현금":4.9},"in":true},"D":{"d0":"2025-02-19","d1":"2025-04-08","len":1.6,"spx":-18.8,"short":false,"top":[["필수소비재",12.9],["유틸리티",10.5],["헬스케어",9.9]],"last":["반도체",-14.0],"nC":15,"ast":"금","astv":{"주식":-18.8,"채권":0.8,"금":1.6,"원자재":-11.8,"현금":0.6},"in":true}}},{"lab":"2025→지금","cur":true,"rec":false,"T0":"2025-04-08","P":null,"T1":null,"c":{"B":{"d0":"2025-04-08","d1":"2025-07-08","len":3.0,"spx":25.3,"short":false,"top":[["반도체",32.2],["기술",17.5],["방산",10.7]],"last":["헬스케어",-23.3],"nC":15,"ast":"주식","astv":{"주식":25.3,"채권":-1.5,"금":10.5,"원자재":8.9,"현금":1.0},"in":true},"R":{"d0":"2025-07-08","d1":"2026-04-08","len":9.0,"spx":9.9,"short":false,"top":[["바이오",44.9],["반도체",43.0],["에너지",24.4]],"last":["주택건설",-11.8],"nC":15,"ast":"금","astv":{"주식":9.9,"채권":4.5,"금":42.9,"원자재":27.9,"현금":2.9},"in":true},"X":{"d0":"2026-04-08","d1":"2026-12-01","len":7.8,"spx":9.9,"short":false,"top":[["바이오",13.8],["헬스케어",11.9],["기술",7.2]],"last":["방산",-16.8],"nC":15,"ast":"주식","astv":{"주식":9.9,"채권":-5.6,"금":-23.9,"원자재":-8.1,"현금":2.5},"in":true}}}],"now":{"months":19.8,"T0":"2025-04-08","spx":51.3,"hi_d":"2026-10-06","hi_m":17.9,"dd":-5.3,"low":-11.6,"low_d":"2026-11-20","dur":[["1987→1990",31.4,"late",79.4],["1990→1998",93.2,"mid",381.6],["1998→2000",18.8,"past",63.2],["2002→2007",60.0,"mid",119.0],["2009→2011",25.7,"late",109.9],["2011→2018",83.6,"mid",206.3],["2018→2020",13.9,"past",47.1],["2020→2022",21.4,"late",119.9],["2022→2025",28.3,"late",77.6]],"sim6":{"B":-0.56,"R":-0.29,"E":-0.31,"L":-0.16,"D":0.55},"simX":{"B":0.12,"R":0.42,"E":0.31,"L":0.33,"D":-0.21},"rec6":[["헬스케어",25.4],["바이오",22.9],["필수소비재",13.9],["에너지",13.6],["금융",13.4],["리츠",5.8],["유틸리티",5.3],["경기소비재",5.2],["주택건설",5.0],["소재",4.5],["산업재",1.2],["소형주",-2.1],["방산",-4.0],["기술",-13.2],["반도체",-24.7]],"d6":"2026-06-01","spx6":-2.1,"pairs6":{"size":-2.1,"mid":0.6,"style":-20.9,"bond":2.6,"gold":17.5,"cmd":6.4,"cyc":-10.7},"mine6":{"TQQQ":-8.3,"SOXL":-24.7,"TECL":-13.2,"NAIL":5.0,"FAS":13.4,"WANT":5.2,"HIBL":-10.7,"LABU":22.9,"CURE":25.4,"DFEN":-4.0,"UTSL":5.3}},"path":[100.0,120.0,136.4,186.5,228.6,178.5],"macro":[{"k":"hs_pk","nm":"주택착공 꼭지","med":-15.5,"anc":"R0","n":8,"b":7,"af":0,"now":"2022-04 꼭지 뒤 -28%","st":"on","tip":"주택착공 3달 평균이 가장 높았던 달"},{"k":"sent_pk","nm":"소비자 심리 꺾임","med":-14.5,"anc":"R0","n":10,"b":10,"af":0,"now":"48 · 1952년 이후 하위 0.1%","st":"on","tip":"미시간대 소비자 심리 꼭지"},{"k":"cred_lo","nm":"신용 스프레드 바닥","med":-14.5,"anc":"R0","n":10,"b":10,"af":0,"now":"바닥 1.41%p (2024-12) → 1.54%p","st":"on","tip":"회사채(BAA)와 10년 국채 금리 차이가 가장 좁았던 달 · 그 뒤 벌어지기 시작"},{"k":"inv","nm":"장단기 금리 역전","med":-8.0,"anc":"R0","n":7,"b":7,"af":0,"now":"2022-10 역전 → 2024-12 풀림 · 금리차 +0.61%p","st":"on","tip":"10년 − 3개월 금리가 마이너스가 된 첫 달 · 이번엔 역전 시작 뒤 49개월째 침체 없음 (과거 최장 16개월)"},{"k":"spx_pk","nm":"주가 꼭지","med":-7.5,"anc":"R0","n":10,"b":7,"af":2,"now":"10/06 최고 뒤 -5.3% (최저 -11.6%)","st":"mid","tip":"꼭지인지는 −18.5% 하락장이 오거나 새 최고가 나야 앎"},{"k":"ff_pk","nm":"기준금리 마지막 인상","med":-6.0,"anc":"R0","n":10,"b":8,"af":2,"now":"3.63% (2026-05) → 3.88% 다시 올리는 중","st":"off","tip":"기준금리가 꼭지 근처에 처음 닿은 달 = 마지막 인상"},{"k":"un_lo","nm":"실업률 바닥","med":-5.0,"anc":"R0","n":10,"b":9,"af":0,"now":"3.4% (2023-04) → 4.5% → 4.1%","st":"on","tip":"실업률 3달 평균이 가장 낮았던 달"},{"k":"y10_pk","nm":"10년 금리 꼭지","med":-3.0,"anc":"R0","n":10,"b":6,"af":4,"now":"5.05% · 2002년 이후 가장 높은 쪽","st":"off","tip":"10년 국채 금리 꼭지 = 채권값 바닥"},{"k":"cut1","nm":"첫 금리 인하","med":-1.0,"anc":"R0","n":10,"b":6,"af":4,"now":"5.33% → 3.63% 내린 뒤 다시 올림","st":"mid","tip":"꼭지에서 0.2%p 이상 내려간 첫 달"},{"k":"cmd_pk","nm":"원자재값 꼭지","med":3.0,"anc":"R0","n":10,"b":3,"af":6,"now":"2024-08 바닥 뒤 +27% · 유가 1년 +45%","st":"off","tip":"생산자 원자재값(1984 전) · S&P GSCI(그 뒤)"},{"k":"spx_lo","nm":"주가 바닥","med":-3.2,"anc":"R1","n":10,"b":8,"af":1,"now":"","st":"","tip":"S&P 500 종가 최저 · 침체 끝 기준"},{"k":"un_pk","nm":"실업률 꼭지","med":3.5,"anc":"R1","n":10,"b":0,"af":10,"now":"","st":"","tip":"실업률 3달 평균 최고 · 침체 끝 기준"}],"cmd":{"groups":[{"grp":"귀금속","members":["금","은","백금"],"bot":{"med":-2.0,"n":15,"early":10,"late":0},"top":{"med":0.0,"n":11,"early":3,"late":3}},{"grp":"산업금속","members":["구리","알루미늄","니켈","아연"],"bot":{"med":0.0,"n":26,"early":5,"late":3},"top":{"med":-1.0,"n":21,"early":10,"late":2}},{"grp":"에너지","members":["원유","천연가스"],"bot":{"med":0.0,"n":13,"early":3,"late":5},"top":{"med":3.5,"n":12,"early":2,"late":8}},{"grp":"곡물","members":["밀","옥수수","대두"],"bot":{"med":0.0,"n":19,"early":8,"late":8},"top":{"med":1.9,"n":17,"early":2,"late":9}},{"grp":"소프트","members":["설탕","커피","면화"],"bot":{"med":0.0,"n":18,"early":6,"late":6},"top":{"med":-0.5,"n":14,"early":5,"late":2}}],"now":{"basket":{"turn":"2024-08","kind":"T","since":27.0,"last_d":"2026-10"},"oil":{"yoy":45.2,"last":86.16000366210938},"gold":{"yoy":-15.3,"last":3621.199951171875},"copper":{"yoy":6.8,"last":5.572500228881836,"ath_d":"2026-09-09","off_ath":-18.1}}},"mine":[{"tk":"SPXL","nm":"S&P 500","codes":null},{"tk":"TQQQ","nm":"나스닥100","codes":["QQQ","^NDX"]},{"tk":"SOXL","nm":"반도체","codes":["SOXX","FSELX"]},{"tk":"TECL","nm":"기술","codes":["XLK","FSPTX"]},{"tk":"NAIL","nm":"주택건설","codes":["ITB","FSHOX"]},{"tk":"FAS","nm":"금융","codes":["XLF","FIDSX"]},{"tk":"WANT","nm":"경기소비재","codes":["XLY","FSCPX","FSRPX"]},{"tk":"HIBL","nm":"고베타","codes":["SPHB"]},{"tk":"LABU","nm":"바이오","codes":["XBI","FBIOX"]},{"tk":"CURE","nm":"헬스케어","codes":["XLV","FSPHX"]},{"tk":"DFEN","nm":"방산","codes":["ITA","FSDAX"]},{"tk":"UTSL","nm":"유틸리티","codes":["XLU","FSUTX"]}],"cont":[{"n":"기술","g":"g","codes":["XLK","FSPTX"]},{"n":"반도체","g":"g","codes":["SOXX","FSELX"]},{"n":"바이오","g":"g","codes":["XBI","FBIOX"]},{"n":"금융","g":"f","codes":["XLF","FIDSX"]},{"n":"리츠","g":"f","codes":["VNQ","FRESX"]},{"n":"경기소비재","g":"c","codes":["XLY","FSCPX","FSRPX"]},{"n":"주택건설","g":"c","codes":["ITB","FSHOX"]},{"n":"산업재","g":"c","codes":["XLI"]},{"n":"방산","g":"c","codes":["ITA","FSDAX"]},{"n":"소재","g":"m","codes":["XLB","FSDPX"]},{"n":"에너지","g":"m","codes":["XLE","FSENX"]},{"n":"헬스케어","g":"d","codes":["XLV","FSPHX"]},{"n":"필수소비재","g":"d","codes":["XLP","FDFAX"]},{"n":"유틸리티","g":"d","codes":["XLU","FSUTX"]},{"n":"소형주","g":"s","codes":["IWM","NAESX"]}],"lev":{"map":{"기술":{"tk":"TECL","x":3,"note":"","y":"2008-12"},"반도체":{"tk":"SOXL","x":3,"note":"","y":"2010-03"},"바이오":{"tk":"LABU","x":3,"note":"","y":"2015-05"},"금융":{"tk":"FAS","x":3,"note":"","y":"2008-11"},"리츠":{"tk":"DRN","x":3,"note":"","y":"2009-07"},"경기소비재":{"tk":"WANT","x":3,"note":"","y":"2018-11"},"주택건설":{"tk":"NAIL","x":3,"note":"","y":"2015-08"},"산업재":{"tk":"DUSL","x":3,"note":"","y":"2017-05"},"방산":{"tk":"DFEN","x":3,"note":"","y":"2017-05"},"소재":{"tk":"UYM","x":2,"note":"3배 ETF 없음 → 2배","y":"2007-02"},"에너지":{"tk":"ERX","x":2,"note":"3배 ETF 없음 → 2배 · 2020년 4월 전엔 3배였음 · 3배는 ETN NRGU(대형 석유주)뿐","y":"2008-11"},"헬스케어":{"tk":"CURE","x":3,"note":"","y":"2011-06"},"필수소비재":{"tk":"UGE","x":2,"note":"3배 ETF 없음 → 2배","y":"2007-02"},"유틸리티":{"tk":"UTSL","x":3,"note":"","y":"2017-05"},"소형주":{"tk":"TNA","x":3,"note":"러셀2000 3배","y":"2008-11"},"중형주":{"tk":"MIDU","x":3,"note":"S&P 400 3배","y":"2009-01"},"대형주":{"tk":"SPXL","x":3,"note":"S&P 500 3배","y":"2008-11"},"주식":{"tk":"SPXL","x":3,"note":"S&P 500 3배","y":"2008-11"},"성장주":{"tk":"TQQQ","x":3,"note":"러셀1000 성장 3배는 없음 → 나스닥100 3배로 대신","y":"2010-02"},"채권":{"tk":"TMF","x":3,"note":"20년 넘는 미국 국채 3배","y":"2009-04"},"금":{"tk":"UGL","x":2,"note":"3배 ETF 없음 → 2배","y":"2008-12"}},"none":{"가치주":"3배·2배 ETF 없음","원자재":"원자재 묶음 레버리지 ETF 없음","현금":""},"stat":{"B":{"CURE":{"n":5,"med":37.9,"spxl":65.1,"beat":0,"up":4,"laps":[["2011→2018",46.0,50.8],["2018→2020",37.9,65.1],["2020→2022",124.9,148.0],["2022→2025",30.8,31.1],["2025→지금",-0.6,82.8]]},"DFEN":{"n":4,"med":93.8,"spxl":73.9,"beat":3,"up":4,"laps":[["2018→2020",67.0,65.1],["2020→2022",119.4,148.0],["2022→2025",68.3,31.1],["2025→지금",135.8,82.8]]},"DRN":{"n":5,"med":64.2,"spxl":65.1,"beat":2,"up":5,"laps":[["2011→2018",65.0,50.8],["2018→2020",64.2,65.1],["2020→2022",115.1,148.0],["2022→2025",52.0,31.1],["2025→지금",35.0,82.8]]},"DUSL":{"n":4,"med":85.0,"spxl":73.9,"beat":3,"up":4,"laps":[["2018→2020",71.7,65.1],["2020→2022",141.0,148.0],["2022→2025",69.2,31.1],["2025→지금",98.3,82.8]]},"ERX":{"n":6,"med":77.0,"spxl":73.9,"beat":3,"up":6,"laps":[["2009→2011",104.3,153.5],["2011→2018",79.1,50.8],["2018→2020",74.9,65.1],["2020→2022",175.0,148.0],["2022→2025",23.7,31.1],["2025→지금",31.2,82.8]]},"FAS":{"n":6,"med":58.8,"spxl":73.9,"beat":2,"up":6,"laps":[["2009→2011",294.6,153.5],["2011→2018",48.1,50.8],["2018→2020",58.4,65.1],["2020→2022",127.8,148.0],["2022→2025",58.8,31.1],["2025→지금",58.8,82.8]]},"HIBL":{"n":3,"med":129.1,"spxl":82.8,"beat":2,"up":3,"laps":[["2020→2022",129.1,148.0],["2022→2025",54.4,31.1],["2025→지금",191.8,82.8]]},"LABU":{"n":4,"med":90.0,"spxl":73.9,"beat":2,"up":4,"laps":[["2018→2020",119.0,65.1],["2020→2022",287.3,148.0],["2022→2025",22.2,31.1],["2025→지금",60.9,82.8]]},"MIDU":{"n":6,"med":69.6,"spxl":73.9,"beat":4,"up":6,"laps":[["2009→2011",191.8,153.5],["2011→2018",54.0,50.8],["2018→2020",61.3,65.1],["2020→2022",165.6,148.0],["2022→2025",40.4,31.1],["2025→지금",77.8,82.8]]},"NAIL":{"n":4,"med":67.4,"spxl":73.9,"beat":3,"up":4,"laps":[["2018→2020",68.2,65.1],["2020→2022",310.3,148.0],["2022→2025",66.6,31.1],["2025→지금",30.3,82.8]]},"SOXL":{"n":5,"med":109.1,"spxl":65.1,"beat":4,"up":5,"laps":[["2011→2018",31.6,50.8],["2018→2020",109.1,65.1],["2020→2022",168.5,148.0],["2022→2025",75.3,31.1],["2025→지금",220.6,82.8]]},"SPXL":{"n":6,"med":73.9,"spxl":73.9,"beat":0,"up":6,"laps":[["2009→2011",153.5,153.5],["2011→2018",50.8,50.8],["2018→2020",65.1,65.1],["2020→2022",148.0,148.0],["2022→2025",31.1,31.1],["2025→지금",82.8,82.8]]},"TECL":{"n":6,"med":127.8,"spxl":73.9,"beat":4,"up":6,"laps":[["2009→2011",186.0,153.5],["2011→2018",34.1,50.8],["2018→2020",96.4,65.1],["2020→2022",183.6,148.0],["2022→2025",25.8,31.1],["2025→지금",159.2,82.8]]},"TMF":{"n":5,"med":-8.4,"spxl":65.1,"beat":0,"up":2,"laps":[["2011→2018",-11.6,50.8],["2018→2020",8.5,65.1],["2020→2022",-9.8,148.0],["2022→2025",19.1,31.1],["2025→지금",-8.4,82.8]]},"TNA":{"n":6,"med":78.8,"spxl":73.9,"beat":3,"up":6,"laps":[["2009→2011",202.8,153.5],["2011→2018",68.5,50.8],["2018→2020",61.8,65.1],["2020→2022",142.3,148.0],["2022→2025",28.9,31.1],["2025→지금",89.2,82.8]]},"TQQQ":{"n":5,"med":83.8,"spxl":65.1,"beat":3,"up":5,"laps":[["2011→2018",31.7,50.8],["2018→2020",83.8,65.1],["2020→2022",180.2,148.0],["2022→2025",9.5,31.1],["2025→지금",114.0,82.8]]},"UGE":{"n":6,"med":27.8,"spxl":73.9,"beat":0,"up":6,"laps":[["2009→2011",67.5,153.5],["2011→2018",25.3,50.8],["2018→2020",30.4,65.1],["2020→2022",81.6,148.0],["2022→2025",2.5,31.1],["2025→지금",13.0,82.8]]},"UGL":{"n":6,"med":12.0,"spxl":73.9,"beat":0,"up":5,"laps":[["2009→2011",4.6,153.5],["2011→2018",-8.3,50.8],["2018→2020",5.1,65.1],["2020→2022",26.0,148.0],["2022→2025",25.4,31.1],["2025→지금",18.8,82.8]]},"UTSL":{"n":4,"med":48.6,"spxl":73.9,"beat":1,"up":4,"laps":[["2018→2020",45.0,65.1],["2020→2022",73.0,148.0],["2022→2025",52.3,31.1],["2025→지금",32.9,82.8]]},"UYM":{"n":6,"med":47.8,"spxl":73.9,"beat":2,"up":6,"laps":[["2009→2011",158.1,153.5],["2011→2018",45.6,50.8],["2018→2020",28.5,65.1],["2020→2022",113.1,148.0],["2022→2025",47.2,31.1],["2025→지금",48.4,82.8]]},"WANT":{"n":4,"med":71.5,"spxl":73.9,"beat":2,"up":3,"laps":[["2018→2020",72.3,65.1],["2020→2022",187.2,148.0],["2022→2025",-9.5,31.1],["2025→지금",70.7,82.8]]}},"R":{"CURE":{"n":4,"med":32.2,"spxl":32.0,"beat":2,"up":3,"laps":[["2011→2018",56.5,45.2],["2020→2022",39.9,66.5],["2022→2025",-18.7,18.7],["2025→지금",24.4,18.7]]},"DFEN":{"n":3,"med":26.6,"spxl":18.7,"beat":1,"up":2,"laps":[["2020→2022",26.6,66.5],["2022→2025",-22.4,18.7],["2025→지금",64.3,18.7]]},"DRN":{"n":4,"med":13.5,"spxl":32.0,"beat":0,"up":3,"laps":[["2011→2018",39.7,45.2],["2020→2022",24.2,66.5],["2022→2025",-41.1,18.7],["2025→지금",2.8,18.7]]},"DUSL":{"n":3,"med":36.1,"spxl":18.7,"beat":2,"up":2,"laps":[["2020→2022",99.8,66.5],["2022→2025",-9.3,18.7],["2025→지금",36.1,18.7]]},"ERX":{"n":5,"med":4.0,"spxl":45.2,"beat":1,"up":3,"laps":[["2009→2011",19.6,74.4],["2011→2018",4.0,45.2],["2020→2022",-10.9,66.5],["2022→2025",-8.0,18.7],["2025→지금",67.7,18.7]]},"FAS":{"n":5,"med":58.0,"spxl":45.2,"beat":2,"up":3,"laps":[["2009→2011",60.2,74.4],["2011→2018",58.0,45.2],["2020→2022",80.1,66.5],["2022→2025",-29.7,18.7],["2025→지금",-14.2,18.7]]},"HIBL":{"n":3,"med":53.5,"spxl":18.7,"beat":2,"up":2,"laps":[["2020→2022",119.9,66.5],["2022→2025",-11.1,18.7],["2025→지금",53.5,18.7]]},"LABU":{"n":3,"med":59.9,"spxl":18.7,"beat":1,"up":2,"laps":[["2020→2022",59.9,66.5],["2022→2025",-62.1,18.7],["2025→지금",195.7,18.7]]},"MIDU":{"n":5,"med":32.7,"spxl":45.2,"beat":3,"up":4,"laps":[["2009→2011",100.4,74.4],["2011→2018",32.7,45.2],["2020→2022",101.6,66.5],["2022→2025",-22.2,18.7],["2025→지금",23.3,18.7]]},"NAIL":{"n":3,"med":21.8,"spxl":18.7,"beat":1,"up":2,"laps":[["2020→2022",66.3,66.5],["2022→2025",21.8,18.7],["2025→지금",-27.4,18.7]]},"SOXL":{"n":4,"med":105.6,"spxl":32.0,"beat":3,"up":3,"laps":[["2011→2018",-0.6,45.2],["2020→2022",149.0,66.5],["2022→2025",62.1,18.7],["2025→지금",156.0,18.7]]},"SPXL":{"n":5,"med":45.2,"spxl":45.2,"beat":0,"up":5,"laps":[["2009→2011",74.4,74.4],["2011→2018",45.2,45.2],["2020→2022",66.5,66.5],["2022→2025",18.7,18.7],["2025→지금",18.7,18.7]]},"TECL":{"n":5,"med":73.8,"spxl":45.2,"beat":4,"up":5,"laps":[["2009→2011",90.2,74.4],["2011→2018",57.4,45.2],["2020→2022",73.8,66.5],["2022→2025",94.6,18.7],["2025→지금",14.7,18.7]]},"TMF":{"n":5,"med":-0.2,"spxl":45.2,"beat":0,"up":2,"laps":[["2009→2011",-0.2,74.4],["2011→2018",13.0,45.2],["2020→2022",-5.8,66.5],["2022→2025",-53.1,18.7],["2025→지금",2.9,18.7]]},"TNA":{"n":5,"med":41.7,"spxl":45.2,"beat":3,"up":4,"laps":[["2009→2011",90.0,74.4],["2011→2018",31.8,45.2],["2020→2022",140.2,66.5],["2022→2025",-30.8,18.7],["2025→지금",41.7,18.7]]},"TQQQ":{"n":4,"med":77.2,"spxl":32.0,"beat":3,"up":4,"laps":[["2011→2018",72.3,45.2],["2020→2022",82.2,66.5],["2022→2025",99.7,18.7],["2025→지금",16.1,18.7]]},"UGE":{"n":5,"med":21.0,"spxl":45.2,"beat":1,"up":4,"laps":[["2009→2011",52.5,74.4],["2011→2018",21.0,45.2],["2020→2022",83.3,66.5],["2022→2025",-15.2,18.7],["2025→지금",1.7,18.7]]},"UGL":{"n":5,"med":17.3,"spxl":45.2,"beat":1,"up":4,"laps":[["2009→2011",30.5,74.4],["2011→2018",17.3,45.2],["2020→2022",6.7,66.5],["2022→2025",-10.2,18.7],["2025→지금",81.1,18.7]]},"UTSL":{"n":3,"med":32.0,"spxl":18.7,"beat":1,"up":2,"laps":[["2020→2022",32.0,66.5],["2022→2025",-50.0,18.7],["2025→지금",44.5,18.7]]},"UYM":{"n":5,"med":23.9,"spxl":45.2,"beat":1,"up":4,"laps":[["2009→2011",62.6,74.4],["2011→2018",1.1,45.2],["2020→2022",60.2,66.5],["2022→2025",-15.0,18.7],["2025→지금",23.9,18.7]]},"WANT":{"n":3,"med":35.2,"spxl":18.7,"beat":2,"up":2,"laps":[["2020→2022",82.2,66.5],["2022→2025",35.2,18.7],["2025→지금",-7.9,18.7]]}},"E":{"CURE":{"n":2,"med":296.4,"spxl":218.8,"beat":1,"up":2,"laps":[["2011→2018",556.3,392.0],["2022→2025",36.6,45.7]]},"DFEN":{"n":1,"med":46.8,"spxl":45.7,"beat":1,"up":1,"laps":[["2022→2025",46.8,45.7]]},"DRN":{"n":2,"med":88.7,"spxl":218.8,"beat":0,"up":2,"laps":[["2011→2018",146.1,392.0],["2022→2025",31.3,45.7]]},"DUSL":{"n":1,"med":45.2,"spxl":45.7,"beat":0,"up":1,"laps":[["2022→2025",45.2,45.7]]},"ERX":{"n":2,"med":-26.4,"spxl":218.8,"beat":0,"up":0,"laps":[["2011→2018",-46.5,392.0],["2022→2025",-6.4,45.7]]},"FAS":{"n":2,"med":277.6,"spxl":218.8,"beat":2,"up":2,"laps":[["2011→2018",491.7,392.0],["2022→2025",63.4,45.7]]},"HIBL":{"n":1,"med":55.8,"spxl":45.7,"beat":1,"up":1,"laps":[["2022→2025",55.8,45.7]]},"LABU":{"n":1,"med":110.5,"spxl":45.7,"beat":1,"up":1,"laps":[["2022→2025",110.5,45.7]]},"MIDU":{"n":2,"med":207.4,"spxl":218.8,"beat":0,"up":2,"laps":[["2011→2018",371.5,392.0],["2022→2025",43.2,45.7]]},"NAIL":{"n":1,"med":122.2,"spxl":45.7,"beat":1,"up":1,"laps":[["2022→2025",122.2,45.7]]},"SOXL":{"n":2,"med":847.1,"spxl":218.8,"beat":2,"up":2,"laps":[["2011→2018",1608.4,392.0],["2022→2025",85.8,45.7]]},"SPXL":{"n":2,"med":218.8,"spxl":218.8,"beat":0,"up":2,"laps":[["2011→2018",392.0,392.0],["2022→2025",45.7,45.7]]},"TECL":{"n":2,"med":272.2,"spxl":218.8,"beat":2,"up":2,"laps":[["2011→2018",489.1,392.0],["2022→2025",55.3,45.7]]},"TMF":{"n":2,"med":15.8,"spxl":218.8,"beat":0,"up":2,"laps":[["2011→2018",12.2,392.0],["2022→2025",19.5,45.7]]},"TNA":{"n":2,"med":169.4,"spxl":218.8,"beat":1,"up":2,"laps":[["2011→2018",291.2,392.0],["2022→2025",47.6,45.7]]},"TQQQ":{"n":2,"med":343.7,"spxl":218.8,"beat":2,"up":2,"laps":[["2011→2018",639.1,392.0],["2022→2025",48.3,45.7]]},"UGE":{"n":2,"med":106.6,"spxl":218.8,"beat":0,"up":2,"laps":[["2011→2018",192.8,392.0],["2022→2025",20.5,45.7]]},"UGL":{"n":2,"med":-23.2,"spxl":218.8,"beat":0,"up":1,"laps":[["2011→2018",-58.0,392.0],["2022→2025",11.7,45.7]]},"UTSL":{"n":1,"med":8.4,"spxl":45.7,"beat":0,"up":1,"laps":[["2022→2025",8.4,45.7]]},"UYM":{"n":2,"med":59.4,"spxl":218.8,"beat":0,"up":2,"laps":[["2011→2018",102.1,392.0],["2022→2025",16.8,45.7]]},"WANT":{"n":1,"med":27.1,"spxl":45.7,"beat":0,"up":1,"laps":[["2022→2025",27.1,45.7]]}},"L":{"CURE":{"n":4,"med":43.0,"spxl":65.4,"beat":0,"up":3,"laps":[["2011→2018",41.2,52.2],["2018→2020",44.7,69.5],["2020→2022",82.3,102.3],["2022→2025",-9.8,61.4]]},"DFEN":{"n":4,"med":59.8,"spxl":65.4,"beat":1,"up":4,"laps":[["2011→2018",63.6,52.2],["2018→2020",66.4,69.5],["2020→2022",15.7,102.3],["2022→2025",55.9,61.4]]},"DRN":{"n":5,"med":32.8,"spxl":61.4,"beat":1,"up":5,"laps":[["2009→2011",32.8,39.1],["2011→2018",2.5,52.2],["2018→2020",43.6,69.5],["2020→2022",147.0,102.3],["2022→2025",21.5,61.4]]},"DUSL":{"n":4,"med":42.1,"spxl":65.4,"beat":0,"up":4,"laps":[["2011→2018",34.5,52.2],["2018→2020",42.7,69.5],["2020→2022",56.6,102.3],["2022→2025",41.5,61.4]]},"ERX":{"n":5,"med":29.8,"spxl":61.4,"beat":2,"up":4,"laps":[["2009→2011",102.8,39.1],["2011→2018",29.8,52.2],["2018→2020",-40.6,69.5],["2020→2022",124.9,102.3],["2022→2025",11.6,61.4]]},"FAS":{"n":5,"med":81.2,"spxl":61.4,"beat":3,"up":4,"laps":[["2009→2011",-15.2,39.1],["2011→2018",44.4,52.2],["2018→2020",81.2,69.5],["2020→2022",122.9,102.3],["2022→2025",98.2,61.4]]},"HIBL":{"n":2,"med":78.6,"spxl":81.8,"beat":1,"up":2,"laps":[["2020→2022",138.1,102.3],["2022→2025",19.1,61.4]]},"LABU":{"n":4,"med":-7.8,"spxl":65.4,"beat":0,"up":2,"laps":[["2011→2018",19.3,52.2],["2018→2020",12.5,69.5],["2020→2022",-60.9,102.3],["2022→2025",-28.1,61.4]]},"MIDU":{"n":5,"med":47.6,"spxl":61.4,"beat":1,"up":5,"laps":[["2009→2011",53.3,39.1],["2011→2018",47.6,52.2],["2018→2020",35.9,69.5],["2020→2022",74.2,102.3],["2022→2025",25.0,61.4]]},"NAIL":{"n":4,"med":76.4,"spxl":65.4,"beat":2,"up":3,"laps":[["2011→2018",5.2,52.2],["2018→2020",172.7,69.5],["2020→2022",147.7,102.3],["2022→2025",-29.7,61.4]]},"SOXL":{"n":5,"med":49.5,"spxl":61.4,"beat":2,"up":4,"laps":[["2009→2011",18.7,39.1],["2011→2018",49.5,52.2],["2018→2020",134.7,69.5],["2020→2022",132.0,102.3],["2022→2025",-17.2,61.4]]},"SPXL":{"n":5,"med":61.4,"spxl":61.4,"beat":0,"up":5,"laps":[["2009→2011",39.1,39.1],["2011→2018",52.2,52.2],["2018→2020",69.5,69.5],["2020→2022",102.3,102.3],["2022→2025",61.4,61.4]]},"TECL":{"n":5,"med":86.8,"spxl":61.4,"beat":3,"up":5,"laps":[["2009→2011",20.7,39.1],["2011→2018",86.8,52.2],["2018→2020",147.5,69.5],["2020→2022",118.8,102.3],["2022→2025",31.0,61.4]]},"TMF":{"n":5,"med":-18.4,"spxl":61.4,"beat":0,"up":2,"laps":[["2009→2011",11.7,39.1],["2011→2018",-18.4,52.2],["2018→2020",53.4,69.5],["2020→2022",-25.8,102.3],["2022→2025",-19.2,61.4]]},"TNA":{"n":5,"med":32.5,"spxl":61.4,"beat":1,"up":5,"laps":[["2009→2011",36.2,39.1],["2011→2018",57.9,52.2],["2018→2020",31.0,69.5],["2020→2022",32.5,102.3],["2022→2025",15.6,61.4]]},"TQQQ":{"n":5,"med":82.7,"spxl":61.4,"beat":3,"up":5,"laps":[["2009→2011",47.4,39.1],["2011→2018",82.7,52.2],["2018→2020",111.8,69.5],["2020→2022",88.3,102.3],["2022→2025",59.7,61.4]]},"UGE":{"n":5,"med":37.8,"spxl":61.4,"beat":0,"up":5,"laps":[["2009→2011",37.8,39.1],["2011→2018",0.7,52.2],["2018→2020",42.6,69.5],["2020→2022",50.9,102.3],["2022→2025",21.0,61.4]]},"UGL":{"n":5,"med":42.6,"spxl":61.4,"beat":2,"up":3,"laps":[["2009→2011",69.2,39.1],["2011→2018",-17.9,52.2],["2018→2020",42.6,69.5],["2020→2022",-15.1,102.3],["2022→2025",91.4,61.4]]},"UTSL":{"n":4,"med":57.2,"spxl":65.4,"beat":2,"up":3,"laps":[["2011→2018",-5.1,52.2],["2018→2020",70.4,69.5],["2020→2022",44.0,102.3],["2022→2025",102.8,61.4]]},"UYM":{"n":5,"med":11.5,"spxl":61.4,"beat":1,"up":5,"laps":[["2009→2011",56.7,39.1],["2011→2018",11.4,52.2],["2018→2020",11.5,69.5],["2020→2022",51.6,102.3],["2022→2025",6.4,61.4]]},"WANT":{"n":3,"med":63.7,"spxl":69.5,"beat":1,"up":3,"laps":[["2018→2020",54.6,69.5],["2020→2022",100.4,102.3],["2022→2025",63.7,61.4]]}},"D":{"CURE":{"n":4,"med":-39.2,"spxl":-57.0,"beat":4,"up":0,"laps":[["2011→2018",-39.4,-50.2],["2018→2020",-68.2,-76.9],["2020→2022",-39.0,-63.8],["2022→2025",-26.3,-48.9]]},"DFEN":{"n":4,"med":-47.0,"spxl":-57.0,"beat":2,"up":0,"laps":[["2011→2018",-58.8,-50.2],["2018→2020",-90.9,-76.9],["2020→2022",-35.2,-63.8],["2022→2025",-33.6,-48.9]]},"DRN":{"n":5,"med":-57.4,"spxl":-53.8,"beat":2,"up":0,"laps":[["2009→2011",-57.4,-53.8],["2011→2018",-33.1,-50.2],["2018→2020",-85.7,-76.9],["2020→2022",-72.8,-63.8],["2022→2025",-33.8,-48.9]]},"DUSL":{"n":4,"med":-55.4,"spxl":-57.0,"beat":2,"up":0,"laps":[["2011→2018",-57.9,-50.2],["2018→2020",-84.7,-76.9],["2020→2022",-52.8,-63.8],["2022→2025",-43.6,-48.9]]},"ERX":{"n":5,"med":-64.2,"spxl":-53.8,"beat":2,"up":1,"laps":[["2009→2011",-69.5,-53.8],["2011→2018",-64.2,-50.2],["2018→2020",-95.4,-76.9],["2020→2022",84.2,-63.8],["2022→2025",-31.9,-48.9]]},"FAS":{"n":5,"med":-60.2,"spxl":-53.8,"beat":2,"up":0,"laps":[["2009→2011",-69.5,-53.8],["2011→2018",-51.4,-50.2],["2018→2020",-85.9,-76.9],["2020→2022",-60.2,-63.8],["2022→2025",-43.1,-48.9]]},"HIBL":{"n":3,"med":-74.2,"spxl":-63.8,"beat":0,"up":0,"laps":[["2018→2020",-85.8,-76.9],["2020→2022",-74.2,-63.8],["2022→2025",-68.2,-48.9]]},"LABU":{"n":4,"med":-73.8,"spxl":-57.0,"beat":1,"up":0,"laps":[["2011→2018",-74.0,-50.2],["2018→2020",-73.7,-76.9],["2020→2022",-82.8,-63.8],["2022→2025",-59.9,-48.9]]},"MIDU":{"n":5,"med":-57.8,"spxl":-53.8,"beat":1,"up":0,"laps":[["2009→2011",-62.0,-53.8],["2011→2018",-56.8,-50.2],["2018→2020",-85.4,-76.9],["2020→2022",-57.8,-63.8],["2022→2025",-51.6,-48.9]]},"NAIL":{"n":4,"med":-68.7,"spxl":-57.0,"beat":1,"up":0,"laps":[["2011→2018",-58.2,-50.2],["2018→2020",-92.9,-76.9],["2020→2022",-79.2,-63.8],["2022→2025",-40.9,-48.9]]},"SOXL":{"n":5,"med":-73.7,"spxl":-53.8,"beat":0,"up":0,"laps":[["2009→2011",-66.7,-53.8],["2011→2018",-58.6,-50.2],["2018→2020",-78.6,-76.9],["2020→2022",-89.8,-63.8],["2022→2025",-73.7,-48.9]]},"SPXL":{"n":5,"med":-53.8,"spxl":-53.8,"beat":0,"up":0,"laps":[["2009→2011",-53.8,-53.8],["2011→2018",-50.2,-50.2],["2018→2020",-76.9,-76.9],["2020→2022",-63.8,-63.8],["2022→2025",-48.9,-48.9]]},"TECL":{"n":5,"med":-62.0,"spxl":-53.8,"beat":2,"up":0,"laps":[["2009→2011",-44.4,-53.8],["2011→2018",-58.2,-50.2],["2018→2020",-75.1,-76.9],["2020→2022",-77.5,-63.8],["2022→2025",-62.0,-48.9]]},"TMF":{"n":5,"med":12.0,"spxl":-53.8,"beat":4,"up":3,"laps":[["2009→2011",125.5,-53.8],["2011→2018",12.0,-50.2],["2018→2020",35.7,-76.9],["2020→2022",-68.8,-63.8],["2022→2025",-0.2,-48.9]]},"TNA":{"n":5,"med":-66.2,"spxl":-53.8,"beat":0,"up":0,"laps":[["2009→2011",-70.6,-53.8],["2011→2018",-62.0,-50.2],["2018→2020",-84.7,-76.9],["2020→2022",-66.2,-63.8],["2022→2025",-56.4,-48.9]]},"TQQQ":{"n":5,"med":-56.8,"spxl":-53.8,"beat":2,"up":0,"laps":[["2009→2011",-41.0,-53.8],["2011→2018",-56.4,-50.2],["2018→2020",-69.8,-76.9],["2020→2022",-78.8,-63.8],["2022→2025",-56.8,-48.9]]},"UGE":{"n":5,"med":-29.1,"spxl":-53.8,"beat":5,"up":0,"laps":[["2009→2011",-21.5,-53.8],["2011→2018",-29.1,-50.2],["2018→2020",-57.1,-76.9],["2020→2022",-49.7,-63.8],["2022→2025",-12.8,-48.9]]},"UGL":{"n":5,"med":1.3,"spxl":-53.8,"beat":5,"up":3,"laps":[["2009→2011",7.6,-53.8],["2011→2018",8.9,-50.2],["2018→2020",-7.5,-76.9],["2020→2022",-17.8,-63.8],["2022→2025",1.3,-48.9]]},"UTSL":{"n":4,"med":-32.4,"spxl":-57.0,"beat":3,"up":0,"laps":[["2011→2018",-8.4,-50.2],["2018→2020",-78.8,-76.9],["2020→2022",-39.4,-63.8],["2022→2025",-25.5,-48.9]]},"UYM":{"n":5,"med":-41.7,"spxl":-53.8,"beat":4,"up":0,"laps":[["2009→2011",-60.0,-53.8],["2011→2018",-41.7,-50.2],["2018→2020",-63.9,-76.9],["2020→2022",-38.3,-63.8],["2022→2025",-32.8,-48.9]]},"WANT":{"n":3,"med":-76.1,"spxl":-63.8,"beat":1,"up":0,"laps":[["2018→2020",-76.1,-76.9],["2020→2022",-78.9,-63.8],["2022→2025",-54.9,-48.9]]}}},"first":{"CURE":"2011-06-15","DFEN":"2017-05-03","DRN":"2009-07-16","DUSL":"2017-05-03","ERX":"2008-11-19","FAS":"2008-11-19","HIBL":"2019-11-07","LABU":"2015-05-28","MIDU":"2009-01-08","NAIL":"2015-08-19","SOXL":"2010-03-11","SPXL":"2008-11-05","TECL":"2008-12-30","TMF":"2009-04-16","TNA":"2008-11-19","TQQQ":"2010-02-11","UGE":"2007-02-01","UGL":"2008-12-03","UTSL":"2017-05-03","UYM":"2007-02-01","WANT":"2018-11-29"}},"spm":{"s":"1985-01","v":[179.6,181.2,180.7,179.8,189.6,191.9,190.9,188.6,182.1,189.8,202.2,211.3,211.8,226.9,238.9,235.5,247.4,250.8,236.1,252.9,231.3,244.0,249.2,242.2,274.1,284.2,291.7,288.4,290.1,304.0,318.7,329.8,321.8,251.8,230.3,247.1,257.1,267.8,258.9,261.3,262.2,273.5,272.0,261.5,271.9,279.0,273.7,277.7,297.5,288.9,294.9,309.6,320.5,318.0,346.1,351.5,349.1,340.4,346.0,353.4,329.1,331.9,339.9,330.8,361.2,358.0,356.1,322.6,306.0,304.0,322.2,330.2,343.9,367.1,375.2,375.3,389.8,371.2,387.8,395.4,387.9,392.5,375.2,417.1,408.8,412.7,403.7,415.0,415.4,408.1,424.2,414.0,417.8,418.7,431.4,435.7,438.8,443.4,451.7,440.2,450.2,450.5,448.1,463.6,458.9,467.8,461.8,466.5,481.6,467.1,445.8,450.9,456.5,444.3,458.3,475.5,462.7,472.4,453.7,459.3,470.4,487.4,500.7,514.7,533.4,544.8,562.1,561.9,584.4,581.5,605.4,615.9,636.0,640.4,645.5,654.2,669.1,670.6,640.0,652.0,687.3,705.3,757.0,740.7,786.2,790.8,757.1,801.3,848.3,885.1,954.3,899.5,947.3,914.6,955.4,970.4,980.3,1049.3,1101.8,1111.8,1090.8,1133.8,1120.7,957.3,1017.0,1098.7,1163.6,1229.2,1279.6,1238.3,1286.4,1335.2,1301.8,1372.7,1328.7,1320.4,1282.7,1362.9,1388.9,1469.2,1394.5,1366.4,1498.6,1452.4,1420.6,1454.6,1430.8,1517.7,1436.5,1429.4,1314.9,1320.3,1366.0,1239.9,1160.3,1249.5,1255.8,1224.4,1211.2,1133.6,1040.9,1059.8,1139.4,1148.1,1130.2,1106.7,1147.4,1076.9,1067.1,989.8,911.6,916.1,815.3,885.8,936.3,879.8,855.7,841.2,848.2,916.9,963.6,974.5,990.3,1008.0,996.0,1050.7,1058.2,1111.9,1131.1,1144.9,1126.2,1107.3,1120.7,1140.8,1101.7,1104.2,1114.6,1130.2,1173.8,1211.9,1181.3,1203.6,1180.6,1156.8,1191.5,1191.3,1234.2,1220.3,1228.8,1207.0,1249.5,1248.3,1280.1,1280.7,1294.9,1310.6,1270.1,1270.2,1276.7,1303.8,1335.8,1377.9,1400.6,1418.3,1438.2,1406.8,1420.9,1482.4,1530.6,1503.3,1455.3,1474.0,1526.8,1549.4,1481.1,1468.4,1378.6,1330.6,1322.7,1385.6,1400.4,1280.0,1267.4,1282.8,1166.4,968.8,896.2,903.2,825.9,735.1,797.9,872.8,919.1,919.3,987.5,1020.6,1057.1,1036.2,1095.6,1115.1,1073.9,1104.5,1169.4,1186.7,1089.4,1030.7,1101.6,1049.3,1141.2,1183.3,1180.6,1257.6,1286.1,1327.2,1325.8,1363.6,1345.2,1320.6,1292.3,1218.9,1131.4,1253.3,1247.0,1257.6,1312.4,1365.7,1408.5,1397.9,1310.3,1362.2,1379.3,1406.6,1440.7,1412.2,1416.2,1426.2,1498.1,1514.7,1569.2,1597.6,1630.7,1606.3,1685.7,1633.0,1681.6,1756.5,1805.8,1848.4,1782.6,1859.4,1872.3,1883.9,1923.6,1960.2,1930.7,2003.4,1972.3,2018.1,2067.6,2058.9,1995.0,2104.5,2067.9,2085.5,2107.4,2063.1,2103.8,1972.2,1920.0,2079.4,2080.4,2043.9,1940.2,1932.2,2059.7,2065.3,2096.9,2098.9,2173.6,2170.9,2168.3,2126.1,2198.8,2238.8,2278.9,2363.6,2362.7,2384.2,2411.8,2423.4,2470.3,2471.6,2519.4,2575.3,2647.6,2673.6,2823.8,2713.8,2640.9,2648.1,2705.3,2718.4,2816.3,2901.5,2914.0,2711.7,2760.2,2506.9,2704.1,2784.5,2834.4,2945.8,2752.1,2941.8,2980.4,2926.5,2976.7,3037.6,3141.0,3230.8,3225.5,2954.2,2584.6,2912.4,3044.3,3100.3,3271.1,3500.3,3363.0,3270.0,3621.6,3756.1,3714.2,3811.1,3972.9,4181.2,4204.1,4297.5,4395.3,4522.7,4307.5,4605.4,4567.0,4766.2,4515.5,4373.9,4530.4,4131.9,4132.1,3785.4,4130.3,3955.0,3585.6,3872.0,4080.1,3839.5,4076.6,3970.1,4109.3,4169.5,4179.8,4450.4,4589.0,4507.7,4288.0,4193.8,4567.8,4769.8,4845.6,5096.3,5254.4,5035.7,5277.5,5460.5,5522.3,5648.4,5762.5,5705.5,6032.4,5881.6,6040.5,5954.5,5611.9,5569.1,5911.7,6205.0,6339.4,6460.3,6688.5,6840.2,6849.1,6845.5,6939.0,6878.9,6528.5,7209.0,7580.1,7499.4,7489.7,7686.1,7651.5,7580.1,7344.7,7404.2],"last":7404.2,"last_d":"2026-12-01"},"order":[{"nm":"채권값 바닥 → 주가 바닥","hit":10,"n":10,"med":12.7},{"nm":"주가 바닥 → 원자재 바닥","hit":5,"n":10,"med":3.2},{"nm":"채권값 꼭지 → 주가 꼭지","hit":9,"n":9,"med":38.4},{"nm":"주가 꼭지 → 원자재 꼭지","hit":8,"n":10,"med":7.2},{"nm":"주가 바닥 → 유가 바닥","hit":1,"n":7,"med":-2.8},{"nm":"주가 꼭지 → 유가 꼭지","hit":4,"n":6,"med":2.0},{"nm":"금리 역전 → 주가 꼭지","hit":4,"n":7,"med":0.9},{"nm":"주가 꼭지 → 침체 시작","hit":7,"n":10,"med":7.5},{"nm":"주가 바닥 → 침체 끝","hit":8,"n":10,"med":3.2},{"nm":"주택착공 바닥 → 주가 바닥","hit":3,"n":9,"med":-1.3}]};
+const $ = id => document.getElementById(id);
+const E = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const KS = ['B', 'R', 'E', 'L', 'D'];
+const SEA = {
+  B: { nm: '초봄', old: '바닥 직후', when: '바닥 뒤 3개월' },
+  R: { nm: '봄', old: '회복기', when: '바닥 뒤 3~12개월' },
+  E: { nm: '여름', old: '확장기', when: '봄 끝 ~ 꼭지 1년 전' },
+  L: { nm: '가을', old: '막바지', when: '꼭지 전 1년' },
+  D: { nm: '겨울', old: '하락장', when: '꼭지 → 바닥' },
+};
+const LV = D.lev, NW = D.now, SUM = D.sum;
+const SH = Object.assign({ '나스닥100': '나스닥100' }, D.short);
+const sh = n => SH[n] || n;
+const sgn = v => (v > 0 ? '+' : v < 0 ? '−' : '');
+const P = (v, d = 0) => { if (v == null || isNaN(v)) return '—'; const r = +(+v).toFixed(d); return sgn(r) + Math.abs(r).toFixed(d) + '%'; };
+const N = (v, d = 0) => { if (v == null || isNaN(v)) return '—'; const r = +(+v).toFixed(d); return sgn(r) + Math.abs(r).toFixed(d); };
+const cl = v => (v > 0 ? 'up' : v < 0 ? 'dn' : '');
+const PS = (v, d = 0) => `<span class="num ${cl(v)}">${P(v, d)}</span>`;
+const XT = {}; Object.values(LV.map).forEach(o => { XT[o.tk] = o.x; });
+const xT = tk => XT[tk] || 3;
+const tkOf = n => (n === '나스닥100' ? 'TQQQ' : (LV.map[n] || {}).tk || '');
+const chip = tk => `<span class="tk">${E(tk)}${xT(tk) !== 3 ? `<small>${xT(tk)}배</small>` : ''}</span>`;
+const pill = (k, txt) => `<span class="pill s${k}">${E(txt == null ? SEA[k].nm : txt)}</span>`;
+const dms = s => Date.parse(s + 'T00:00:00Z');
+const mon = (a, b) => (dms(b) - dms(a)) / (30.4375 * 864e5);
+const md = s => { const p = s.split('-'); return `${+p[1]}/${+p[2]}`; };
+const lev = (k, tk) => (LV.stat[k] || {})[tk];
+const times = (c, n) => (c === n ? `${n}번 다` : `${n}번 중 ${c}번`);
+const medv = a => { const s = a.filter(x => x != null).sort((x, y) => x - y), n = s.length; return n ? (n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2) : null; };
+const mo = v => `${Math.max(1, Math.round(v))}개월`;
+const jo = (w, a, b) => { const c = String(w).charCodeAt(String(w).length - 1) - 0xac00; return w + (c >= 0 && c < 11172 && c % 28 ? a : b); };
+const nob = t => `<span class="nob">${E(t)}</span>`;
+const safe = (name, fn) => { try { fn(); } catch (e) { console.error('[' + name + ']', e); } };
+
+/* 계절별 후보: 업종 15개 + 나스닥100(TQQQ) · 자료 5번 이상만 */
+function cands(k) {
+  const s = SUM[k], min = Math.min(5, s.n), out = [];
+  for (const [n, a] of Object.entries(s.sec)) if (a[1] >= min) out.push({ n, tk: tkOf(n), b: a[0], c: a[1], med: a[2] });
+  const q = s.mine && s.mine.TQQQ;
+  if (q && q[1] >= min) out.push({ n: '나스닥100', tk: 'TQQQ', b: q[0], c: q[1], med: q[2] });
+  return out;
+}
+const topOf = k => cands(k).sort((a, b) => b.b - a.b || b.med - a.med).slice(0, 3);
+const botOf = k => cands(k).sort((a, b) => (b.c - b.b) - (a.c - a.b) || a.med - b.med).slice(0, 2);
+
+/* ── 지금 판정 4가지 ── */
+const durs = NW.dur.map(([lab, m, st, gain]) => ({ lab, m, st, gain }));
+const nOf = st => durs.filter(d => d.st === st).length;
+const nLate = nOf('late'), nMid = nOf('mid'), nPast = nOf('past');
+const vTime = nLate >= nMid && nLate >= nPast ? 'L' : nMid >= nPast ? 'E' : 'P';
+const hiG = ((1 + NW.spx / 100) / (1 + NW.dd / 100) - 1) * 100;
+const nMore = durs.filter(d => d.gain > hiG).length;
+const vGain = nMore / durs.length >= 2 / 3 ? 'E' : 'L';
+const simA = Object.entries(NW.sim6).sort((a, b) => b[1] - a[1]);
+const vShape = simA[0][0];
+const macL = D.macro.filter(m => m.st);
+const nOn = macL.filter(m => m.st === 'on').length, nHalf = macL.filter(m => m.st === 'mid').length;
+const vMac = nOn >= macL.length / 2 ? 'LD' : nOn >= 3 ? 'L' : 'E';
+const NOWK = vTime === 'P' ? 'D' : vTime;
+const vName = v => (v === 'LD' ? '가을~겨울' : v === 'P' ? '꼭지 지남' : SEA[v].nm);
+const vPill = (v, txt) => (v === 'LD' ? `<span class="pill sLD">${E(txt || '가을~겨울')}</span>` : v === 'P' ? `<span class="pill p0">${E(txt || '꼭지 지남')}</span>` : pill(v, txt));
+const nextK = i => KS[(KS.indexOf(NOWK) + i) % 5];
+
+/* ── 1. 첫 화면 ── */
+function hero() {
+  $('h-meta').textContent = `${md(D.last)} 종가까지 · 과거 숫자 정리 · 투자 자문 아님`;
+  $('h-title').textContent = `지금은 사이클의 ‘${SEA[NOWK].nm}’ 쪽일 가능성이 가장 큽니다`;
+  $('h-lead').innerHTML = `시간은 ${nob(vName(vTime))} · 오른 폭은 ${nob(vGain === 'E' ? '아직 여름' : vName(vGain))} · 앞선 업종 모양은 ${nob(vName(vShape))} · 경기 신호는 ${nob(vName(vMac))} 쪽을 가리킴`;
+  const t6 = NW.rec6.slice(0, 2).map(r => sh(r[0])).join('·'), b6 = NW.rec6.slice(-2).reverse().map(r => sh(r[0])).join('·');
+  const rows = [
+    ['① 시간', `바닥(${NW.T0.slice(0, 7).replace('-', '.')}) 뒤 ${Math.round(NW.months)}개월 · 지난 ${durs.length}번 중 ${nLate}번은 이맘때 가을`, vPill(vTime)],
+    ['② 오른 폭', `바닥 뒤 최고 ${P(hiG)} · ${durs.length}번 중 ${nMore}번은 이보다 더 오른 뒤 꼭지`, vGain === 'E' ? pill('E', '아직 여름') : vPill(vGain)],
+    ['③ 앞선 업종', `최근 6개월 ${t6} 앞서고 ${b6} 뒤처짐 · ${SEA[vShape].nm} 때 모양과 가장 닮음`, vPill(vShape)],
+    ['④ 경기 신호', `침체 전에 켜지던 신호 ${macL.length}개 중 ${nOn}개 켜짐 · ${nHalf}개 반쯤`, vPill(vMac)],
+  ];
+  $('h-ev').innerHTML = rows.map(r => `<li><span class="k">${r[0]}</span><span class="t">${E(r[1])}</span>${r[2]}</li>`).join('');
+  $('h-spx').innerHTML = `S&amp;P 500 ${md(NW.hi_d)} 최고 뒤 ${PS(NW.dd, 1)}` + (NW.low < NW.dd ? ` · ${md(NW.low_d)} ${PS(NW.low, 1)}까지 빠졌다 반등` : '') + ` · 겨울 기준(−18.5%)엔 아직 안 닿음`;
+  const k1 = nextK(1), k2 = nextK(2);
+  const tl = k => topOf(k).map(t => t.tk).join(' · ');
+  const tc = k => topOf(k).map(t => t.b).join('·');
+  const sp = lev('D', 'SPXL');
+  const lst = [];
+  lst.push(`<li>${pill(NOWK, SEA[NOWK].nm + ' · 지금')}<span>제철 <b>${E(tl(NOWK))}</b> <span class="mut">· ${SUM[NOWK].n}번 중 ${tc(NOWK)}번 S&amp;P보다 더 오름</span></span></li>`);
+  if (k1 === 'D') lst.push(`<li>${pill('D', '겨울이 오면')}<span>3배 주식 ETF는 매번 전부 빠짐 · SPXL 보통 ${PS(sp && sp.med)} · 덜 빠진 쪽 <b>${E(tl('D'))}</b></span></li>`);
+  else lst.push(`<li>${pill(k1, '다음 ' + SEA[k1].nm)}<span>제철 <b>${E(tl(k1))}</b></span></li>`);
+  const s2 = topOf(k2)[0], s2l = s2 && lev(k2, s2.tk);
+  lst.push(`<li>${pill(k2, '그다음 ' + SEA[k2].nm)}<span>제철 <b>${E(tl(k2))}</b>${s2l ? ` <span class="mut">· 실제 ${E(s2.tk)} 보통</span> ${PS(s2l.med)}` : ''}</span></li>`);
+  $('h-take').innerHTML = lst.join('');
+  $('wheel-cap').textContent = `바늘 = 지금(${SEA[NOWK].nm}) · 칸 안 = 그 계절 제철 3배 ETF 2개와 S&P 500 보통 수익 · 시계 방향으로 돎`;
+  $('wheel').setAttribute('aria-label', `계절 바퀴: 지금은 ${SEA[NOWK].nm}. ` + KS.map(k => `${SEA[k].nm} 제철 ${topOf(k).slice(0, 2).map(t => t.tk).join(', ')}`).join('. '));
+}
+
+/* 계절 바퀴: 여름이 맨 위, 시계 방향 초봄 → 봄 → 여름 → 가을 → 겨울 */
+const ANG = { E: 0, L: 72, D: 144, B: 216, R: 288 };
+function drawWheel() {
+  const host = $('wheel'), W = host.clientWidth; if (!W) return;
+  const S = W, cx = S / 2, cy = S / 2, R = S / 2 - 18, r = R * 0.5, gap = 1.4;
+  const pt = (a, rad) => [cx + rad * Math.sin(a * Math.PI / 180), cy - rad * Math.cos(a * Math.PI / 180)];
+  const f = n => n.toFixed(1);
+  const seg = (a0, a1, r0, r1) => {
+    const [x0, y0] = pt(a0, r1), [x1, y1] = pt(a1, r1), [x2, y2] = pt(a1, r0), [x3, y3] = pt(a0, r0);
+    return `M${f(x0)},${f(y0)}A${f(r1)},${f(r1)} 0 0 1 ${f(x1)},${f(y1)}L${f(x2)},${f(y2)}A${f(r0)},${f(r0)} 0 0 0 ${f(x3)},${f(y3)}Z`;
+  };
+  const small = S < 360;
+  let g = '';
+  for (const k of KS) {
+    const a = ANG[k], cur = k === NOWK;
+    g += `<path class="wseg w${k}${cur ? ' cur' : ''}" d="${seg(a - 36 + gap, a + 36 - gap, r, R)}"/>`;
+    const [tx, ty] = pt(a, (r + R) / 2);
+    const l2 = k === 'D' ? '3배 다 빠짐' : topOf(k).slice(0, 2).map(t => t.tk).join('·');
+    g += `<text class="wl${cur ? ' cur' : ''}" x="${f(tx)}" y="${f(ty - (small ? 14 : 17))}"><tspan class="n" x="${f(tx)}" dy="0">${SEA[k].nm}</tspan><tspan class="t" x="${f(tx)}" dy="${small ? 18 : 20}">${E(l2)}</tspan><tspan class="s" x="${f(tx)}" dy="${small ? 16 : 18}">S&amp;P ${P(SUM[k].spx)}</tspan></text>`;
+    const [ax, ay] = pt(a + 36, R + 9), [bx, by] = pt(a + 36 - 3.2, R + 3), [qx, qy] = pt(a + 36 - 3.2, R + 15);
+    g += `<path class="warr" d="M${f(ax)},${f(ay)}L${f(bx)},${f(by)}L${f(qx)},${f(qy)}Z"/>`;
+  }
+  const a = ANG[NOWK], [nx, ny] = pt(a, r - 3), [l1x, l1y] = pt(a - 9, r - 20), [l2x, l2y] = pt(a + 9, r - 20);
+  g += `<path class="wneedle" style="--ox:${f(cx)}px;--oy:${f(cy)}px" d="M${f(nx)},${f(ny)}L${f(l1x)},${f(l1y)}L${f(l2x)},${f(l2y)}Z"/>`;
+  g += `<text class="wc-t" x="${f(cx)}" y="${f(cy - 8)}"><tspan class="a" x="${f(cx)}">지금</tspan><tspan class="b" x="${f(cx)}" dy="24">바닥 뒤 ${Math.round(NW.months)}개월</tspan><tspan class="b" x="${f(cx)}" dy="19">S&amp;P ${P(NW.spx)}</tspan></text>`;
+  host.innerHTML = `<svg class="${small ? 'sm' : ''}" viewBox="0 0 ${S} ${S}" width="${S}" height="${S}" aria-hidden="true">${g}</svg>`;
+}
+
+/* ── 2. 사이클이란 ── */
+const WIN = D.laps.filter(l => l.c.D).map((l, i) => ({ i: i + 1, p: l.P, t: l.T1, dd: l.c.D.spx, len: l.c.D.len, rec: l.rec }));
+function winters() {
+  const yrs = w => w.p.slice(0, 4) + (w.t.slice(0, 4) !== w.p.slice(0, 4) ? '~' + w.t.slice(2, 4) : '');
+  const grp = (rec, title) => {
+    const ws = WIN.filter(w => !!w.rec === rec);
+    return `<div class="wg"><h4>${title} · ${ws.length}번 <span class="mut">보통 ${P(medv(ws.map(w => w.dd)))} · ${mo(medv(ws.map(w => w.len)))}</span></h4><ul>` +
+      ws.map(w => `<li><span class="wn${rec ? ' rec' : ''}">${w.i}</span><span>${yrs(w)}</span><span class="num">${PS(w.dd)} · ${mo(w.len)}</span></li>`).join('') + '</ul></div>';
+  };
+  const sp = lev('D', 'SPXL');
+  $('wint').innerHTML = grp(true, '침체와 같이 온 겨울') + grp(false, '침체 없이 온 겨울') +
+    `<p class="sm">침체가 같이 오면 겨울이 깊고 김 → 아래 ‘경기 신호’를 보는 이유 · SPXL 실제는 겨울 보통 ${PS(sp && sp.med)} (${sp ? sp.n : 0}번)</p>`;
+  $('lap-s').innerHTML = KS.map(k => `<li class="s${k}"><i class="bar"></i><b>${SEA[k].nm}</b><span>${E(SEA[k].when)}</span></li>`).join('');
+}
+function drawSpx() {
+  const host = $('spx'), W = host.clientWidth, H = host.clientHeight; if (!W || !H) return;
+  const nar = W < 520, m = { l: nar ? 40 : 50, r: 14, t: 50, b: 26 };
+  const v = D.spm.v, sp = D.spm.s.split('-').map(Number), t0 = sp[0] + (sp[1] - 1) / 12, t1 = t0 + v.length / 12;
+  const X = t => m.l + (t - t0) / (t1 - t0) * (W - m.l - m.r);
+  const lo = Math.log(150), hi = Math.log(13000), br = nar ? 9.5 : 10.5;
+  const Y = p => m.t + (1 - (Math.log(p) - lo) / (hi - lo)) * (H - m.t - m.b);
+  const ty = s => { const q = s.split('-').map(Number); return q[0] + (q[1] - 1) / 12 + (q[2] - 1) / 365.25; };
+  const f = n => n.toFixed(1);
+  let g = '';
+  for (const p of [200, 500, 1000, 2000, 5000]) { const y = Y(p); g += `<line class="gl" x1="${m.l}" x2="${W - m.r}" y1="${f(y)}" y2="${f(y)}"/><text class="ax" x="${m.l - 6}" y="${f(y + 4)}" text-anchor="end">${p.toLocaleString('en-US')}</text>`; }
+  let px = -99, row = 0, bd = '';
+  for (const w of WIN) {
+    const xa = X(ty(w.p)), xb = Math.max(X(ty(w.t)), xa + 2.5), xc = (xa + xb) / 2;
+    g += `<rect class="wb${w.rec ? ' rec' : ''}" x="${f(xa)}" y="${m.t}" width="${f(xb - xa)}" height="${f(H - m.t - m.b)}"/>`;
+    row = xc - px < 23 && row === 0 ? 1 : 0; px = xc;
+    const cy = row ? 33 : 12;
+    bd += `<line class="cn" x1="${f(xc)}" x2="${f(xc)}" y1="${cy + 10}" y2="${m.t}"/><circle class="bd${w.rec ? ' rec' : ''}" cx="${f(xc)}" cy="${cy}" r="${br}"/><text class="bt${w.rec ? ' rec' : ''}" x="${f(xc)}" y="${cy + 4.5}">${w.i}</text>`;
+  }
+  for (let yr = 1990; yr <= 2025; yr += nar ? 10 : 5) g += `<text class="ax" x="${f(X(yr))}" y="${H - 6}" text-anchor="middle">${yr}</text>`;
+  g += `<path class="ln" d="M${v.map((p, i) => `${f(X(t0 + (i + 1) / 12))},${f(Y(p))}`).join('L')}"/>`;
+  const lx = X(t1), ly = Y(D.spm.last);
+  g += bd + `<circle class="nw" cx="${f(lx)}" cy="${f(ly)}" r="5"/><text class="nwt" x="${f(lx - 9)}" y="${f(ly - 9)}" text-anchor="end">지금 ${Math.round(D.spm.last).toLocaleString('en-US')}</text>`;
+  host.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">${g}</svg>`;
+}
+
+/* ── 3. 계절 카드 ── */
+const PAIR = { size: ['소형주(TNA)', 'S&P 500'], mid: ['중형주(MIDU)', 'S&P 500'], style: ['성장주', '가치주'], cyc: ['경기민감 업종', '방어 업종'], bond: ['주식', '채권(TMF)'], gold: ['주식', '금(UGL)'], cmd: ['주식', '원자재'] };
+function pairFacts(k) {
+  const out = [];
+  for (const [p, a] of Object.entries(SUM[k].pairs)) {
+    const w = a[0], n = a[1]; if (n < 5 || !PAIR[p]) continue; const r = w / n;
+    if (r >= 0.7) out.push({ a: PAIR[p][0], b: PAIR[p][1], c: w, n, r });
+    else if (r <= 0.3) out.push({ a: PAIR[p][1], b: PAIR[p][0], c: n - w, n, r: 1 - r });
+  }
+  return out.sort((x, y) => y.r - x.r || y.n - x.n).slice(0, 4);
+}
+function lenRange(k) { const a = D.laps.map(l => l.c[k]).filter(c => c && c.in && !c.short).map(c => c.len); return a.length ? [Math.min(...a), Math.max(...a)] : null; }
+const dots = (b, c, bad) => `<span class="dots${bad ? ' bad' : ''}" aria-hidden="true">${Array.from({ length: c }, (_, i) => `<i${i < b ? ' class="f"' : ''}></i>`).join('')}</span>`;
+function leader(k, t, bad) {
+  const s3 = lev(k, t.tk), w = k === 'D' && !bad ? '덜 빠짐' : bad ? (k === 'D' ? '더 빠짐' : '덜 오름') : '더 오름';
+  const cnt = bad ? t.c - t.b : t.b;
+  let l3 = '실제 3배 ETF 상장 전이라 성적 없음';
+  if (s3 && s3.n) {
+    const upTxt = s3.up === s3.n ? `${s3.n}번 다 오름` : s3.up === 0 ? `${s3.n}번 다 빠짐` : `${s3.n}번 중 ${s3.up}번 오름`;
+    l3 = `실제 ${E(t.tk)} 보통 <b class="${cl(s3.med)}">${P(s3.med)}</b> · ${upTxt} · 같은 때 SPXL ${PS(s3.spxl)}`;
+  }
+  return `<li class="ld-i"><div class="ld-top">${chip(t.tk)}<span class="ld-n">${E(sh(t.n))}</span>${dots(cnt, t.c, bad)}<span class="ld-c">${t.c}번 중 ${cnt}번 ${w}</span></div><div class="ld-3">${l3}</div></li>`;
+}
+function cards() {
+  $('cards').innerHTML = KS.map(k => {
+    const s = SUM[k], sp = lev(k, 'SPXL'), rg = lenRange(k), cur = k === NOWK;
+    const len = s.len >= 12 ? `${Math.round(s.len)}개월` : `${+s.len.toFixed(1)}개월`;
+    const rgT = rg && rg[1] - rg[0] >= 3 ? ` <small>${Math.max(1, Math.round(rg[0]))}~${Math.round(rg[1])}개월 사이</small>` : '';
+    const nT = k === 'E' ? `${s.n}번 <small>짧은 바퀴엔 없음</small>` : `${s.n}번`;
+    const hdr = `<header class="sc-h"><div class="sc-name"><b>${SEA[k].nm}</b><span>${E(SEA[k].when)}</span>${cur ? '<span class="now-b">지금 여기쯤</span>' : ''}</div>
+      <dl class="sc-f"><div><dt>보통 길이</dt><dd>${len}${rgT}</dd></div><div><dt>있었던 횟수</dt><dd>${nT}</dd></div><div><dt>S&amp;P 500 보통</dt><dd>${PS(s.spx)}</dd></div><div><dt>SPXL 실제 보통</dt><dd>${PS(sp && sp.med)} <small>${sp ? sp.n : 0}번</small></dd></div></dl></header>`;
+    const tops = topOf(k), bots = botOf(k), pf = pairFacts(k);
+    const h1 = k === 'D' ? '덜 빠진 쪽 <small>S&amp;P보다 덜 빠진 횟수</small>' : '앞선 쪽 <small>S&amp;P보다 더 오른 횟수</small>';
+    const h2 = k === 'D' ? '더 빠진 쪽' : '뒤처진 쪽';
+    let body = `<div class="sc-b"><div class="sc-col"><h4>${h1}</h4><ul class="ld">${tops.map(t => leader(k, t, false)).join('')}</ul></div>
+      <div class="sc-col"><h4>${h2}</h4><ul class="ld">${bots.map(t => leader(k, t, true)).join('')}</ul>` +
+      (pf.length ? `<h4 style="margin-top:6px">같이 보면</h4><ul class="pf">${pf.map(x => `<li><span class="gt">${E(x.a)} &gt; ${E(x.b)}</span><span class="mut">${times(x.c, x.n)}</span></li>`).join('')}</ul>` : '') + '</div></div>';
+    if (k === 'D') {
+      const st = LV.stat.D, eq = Object.keys(st).filter(t => xT(t) === 3 && t !== 'TMF'), eqUp = eq.filter(t => st[t].up > 0);
+      const lf = ['TMF', 'UGL'].filter(t => st[t]).map(t => `${t}(${t === 'TMF' ? '채권 3배' : '금 2배'}) ${st[t].n}번 중 ${st[t].up}번 오름 · 보통 ${PS(st[t].med)}`).join(' · ');
+      body += `<div class="callout"><b>${eqUp.length ? `3배 주식 ETF 중 오른 적 있는 것: ${E(eqUp.join('·'))}` : `3배 주식 ETF ${eq.length}개는 겨울마다 전부 빠짐`}</b>
+        <span>‘덜 빠진 쪽’도 실제로는 빠짐: ${tops.map(t => { const q = lev('D', t.tk); return q ? `${E(t.tk)} ${PS(q.med)}` : ''; }).filter(Boolean).join(' · ')} · SPXL ${PS(lev('D', 'SPXL').med)}</span>
+        <span>버틴 쪽: ${lf}</span></div>`;
+    }
+    return `<article class="sc s${k}" id="s-${k}">${hdr}${body}</article>`;
+  }).join('');
+  /* 자산 표 */
+  const AST = [['주식', 'S&P 500', 'SPXL'], ['채권', '미국 장기 국채', 'TMF'], ['금', '금', 'UGL'], ['원자재', '원자재 묶음', null], ['현금', '단기 국채', null]];
+  const best = {}; KS.forEach(k => { const a = SUM[k].astmed; best[k] = Object.keys(a).reduce((x, y) => (a[y] > a[x] ? y : x)); });
+  let h = `<thead><tr><th>자산</th>${KS.map(k => `<th class="s${k}${k === NOWK ? ' nowc' : ''}"><span class="sw"></span>${SEA[k].nm}</th>`).join('')}</tr></thead><tbody>`;
+  h += AST.map(([a, nm, tk]) => `<tr><th scope="row">${a}<small class="hide-n">${nm}${tk ? ' · ' + tk : ''}</small></th>` + KS.map(k => {
+    const v = SUM[k].astmed[a], q = tk && lev(k, tk);
+    return `<td class="${k === NOWK ? 'nowc' : ''}"><span class="num ${cl(v)}${best[k] === a ? ' best' : ''}">${P(v)}</span>${q ? `<small>${tk} ${P(q.med)}</small>` : ''}</td>`;
+  }).join('') + '</tr>').join('');
+  h += `<tr><th scope="row">가장 많이 1등</th>${KS.map(k => { const f1 = Object.entries(SUM[k].ast).sort((x, y) => y[1] - x[1])[0]; return `<td class="${k === NOWK ? 'nowc' : ''}">${f1 ? `${f1[0]}<small>${SUM[k].astn}번 중 ${f1[1]}번</small>` : '—'}</td>`; }).join('')}</tr></tbody>`;
+  $('ast').innerHTML = h;
+}
+
+/* ── 4. 근거 4가지 ── */
+function whyCards() {
+  $('why-lead').innerHTML = `시간 ${nob(vName(vTime))} · 오른 폭 ${nob(vGain === 'E' ? '아직 여름' : vName(vGain))} · 업종 모양 ${nob(vName(vShape))} · 경기 신호 ${nob(vName(vMac))} → 가운데는 ${nob(SEA[NOWK].nm)}`;
+  /* ① 시간 */
+  const AX = 40, cur = NW.months, nx = Math.min(cur / AX * 100, 100);
+  const rows = D.laps.filter(l => !l.cur && l.T0).map(l => {
+    const segs = KS.filter(k => l.c[k]).map(k => ({ k, a: mon(l.T0, l.c[k].d0), b: mon(l.T0, l.c[k].d1) }));
+    const d = durs.find(x => x.lab === l.lab);
+    return { lab: l.lab, segs, m: mon(l.T0, l.P), st: d ? d.st : '' };
+  }).sort((a, b) => a.m - b.m);
+  const labS = s => { const q = s.split('→'); return q.length === 2 ? `${q[0]}→${q[1].slice(2)}` : s; };
+  const stP = st => (st === 'late' ? pill('L', '가을') : st === 'mid' ? pill('E', '여름') : '<span class="pill p0">꼭지 지남</span>');
+  let h = `<div class="wc-h"><h3>① 시간: 바닥 뒤 ${Math.round(cur)}개월째</h3>${vPill(vTime)}</div>
+    <p class="wc-f">지난 ${durs.length}번을 바닥에서 같은 개월수에 세워 보면 <b>${nLate}번 가을</b> · ${nMid}번 여름 · ${nPast}번은 이미 꼭지를 지남</p>
+    <div class="br"><div class="br-r"><span></span><div class="br-top"><b style="left:${nx}%">지금 ${Math.round(cur)}개월</b></div><span></span></div>`;
+  h += rows.map(r => {
+    const sg = r.segs.filter(s => s.a < AX).map(s => `<i class="sg s${s.k}" style="left:${(s.a / AX * 100).toFixed(2)}%;width:${((Math.min(s.b, AX) - s.a) / AX * 100).toFixed(2)}%"></i>`).join('');
+    return `<div class="br-r"><span class="br-l">${labS(r.lab)}<small>${Math.round(r.m)}개월</small></span><div class="br-t">${sg}${r.segs.some(s => s.b > AX) ? '<span class="cut">→</span>' : ''}<b class="nl" style="left:${nx}%"></b></div><span class="br-s">${stP(r.st)}</span></div>`;
+  }).join('');
+  h += `<div class="br-r"><span></span><div class="br-ax"><em style="left:0">0</em><em style="left:30%">1년</em><em style="left:60%">2년</em><em style="left:90%">3년</em></div><span></span></div></div>
+    <p class="wc-n">막대 = 바닥(0)에서 꼭지까지 계절 색 + 그 뒤 겨울 · 작은 숫자 = 바닥에서 꼭지까지 개월수 · 40개월 넘는 건 잘림(→)</p>`;
+  $('w-time').innerHTML = h;
+  /* ② 오른 폭 */
+  const AG = 160, gx = Math.min(hiG / AG * 100, 100);
+  const gs = [...durs].sort((a, b) => a.gain - b.gain);
+  let g = `<div class="wc-h"><h3>② 오른 폭: 바닥 뒤 최고 ${P(hiG)}</h3>${vGain === 'E' ? pill('E', '아직 여름') : vPill(vGain)}</div>
+    <p class="wc-f">지난 ${durs.length}번 중 <b>${nMore}번은 이보다 더 오른 뒤</b> 꼭지 · 보통 바닥→꼭지 ${P(medv(durs.map(d => d.gain)))} · 지금은 ${md(NW.hi_d)} 최고에서 ${P(NW.dd, 1)}라 바닥 뒤 ${P(NW.spx)}</p>
+    <div class="br"><div class="br-r g2"><span></span><div class="br-top"><b style="left:${gx}%">이번 최고 ${P(hiG)}</b></div><span></span></div>`;
+  g += gs.map(d => `<div class="br-r g2"><span class="br-l">${labS(d.lab)}</span><div class="br-t"><i class="gb" style="left:0;width:${(Math.min(d.gain, AG) / AG * 100).toFixed(2)}%"></i>${d.gain > AG ? '<span class="cut">→</span>' : ''}<b class="nl" style="left:${gx}%"></b></div><span class="br-v num">${P(d.gain)}</span></div>`).join('');
+  g += `<div class="br-r g2"><span></span><div class="br-ax"><em style="left:0">0</em><em style="left:31.25%">+50%</em><em style="left:62.5%">+100%</em><em style="left:93.75%">+150%</em></div><span></span></div></div>
+    <p class="wc-n">막대 = 그 바퀴 바닥에서 꼭지까지 S&amp;P 500 오른 폭 (배당 포함) · 160% 넘는 건 잘림(→)</p>`;
+  $('w-gain').innerHTML = g;
+  /* ③ 업종 모양 */
+  const wd = r => (r >= 0.4 ? '많이 닮음' : r >= 0.15 ? '조금 닮음' : r > -0.15 ? '별 관계 없음' : r > -0.4 ? '조금 반대' : '정반대');
+  const it = ([n, v]) => `<li>${chip(tkOf(n))}<span>${E(sh(n))}</span><span class="num ${cl(v)}">${N(v)}%p</span></li>`;
+  const ups = NW.rec6.filter(r => r[1] > 0).slice(0, 5), dns = NW.rec6.filter(r => r[1] < 0).slice(-4).reverse();
+  const simX = Object.entries(NW.simX || {}).sort((a, b) => b[1] - a[1]);
+  let s = `<div class="wc-h"><h3>③ 앞선 업종 모양: ${SEA[vShape].nm} 때와 가장 닮음</h3>${vPill(vShape)}</div>
+    <p class="wc-f">최근 6개월(${md(NW.d6)}~${md(D.last)}) 업종 순위를 계절마다 보통 순위와 맞대 봄 · S&amp;P 500은 이 6개월 ${P(NW.spx6, 1)}</p>
+    <div class="mac-g"><div class="r6"><div><h4>S&amp;P보다 더 오름</h4><ul>${ups.map(it).join('')}</ul></div><div><h4>덜 오름</h4><ul>${dns.map(it).join('')}</ul></div></div>
+    <div><h4 style="margin-bottom:8px">어느 계절 모양과 닮았나</h4><div class="sim">` +
+    KS.map(k => { const r = NW.sim6[k]; const w = Math.abs(r) * 50; return `<div class="sim-r s${k}">${pill(k)}<div class="sim-t"><i class="${r < 0 ? 'neg' : ''}" style="left:${r < 0 ? 50 - w : 50}%;width:${w}%"></i></div><span class="sim-w">${wd(r)}</span></div>`; }).join('') +
+    `</div><p class="wc-n" style="margin-top:8px">막대 = 순위가 얼마나 같은 방향인지 (가운데 0 · 오른쪽 닮음 · 왼쪽 반대)` + (simX.length ? ` · 바닥 1년 뒤(${md(D.laps.find(l => l.cur).c.X.d0)})부터 지금까지로 넓혀 보면 ${SEA[simX[0][0]].nm} 쪽과 가장 닮고 겨울은 ${wd(NW.simX.D)} — 방어 업종이 앞서기 시작한 건 최근 6개월` : '') + `</p></div></div>`;
+  $('w-shape').innerHTML = s;
+  /* ④ 경기 신호 */
+  const ml = D.macro.filter(m => m.st).sort((a, b) => a.med - b.med);
+  const stT = { on: '켜짐', mid: '반쯤', off: '아직' };
+  const whenT = m => (m.med < 0 ? `보통 침체 ${Math.round(-m.med)}개월 전 · ${m.n}번 중 ${m.b}번 먼저` : `보통 침체 시작 ${Math.round(m.med)}개월 뒤 · ${m.n}번 중 ${m.af}번 뒤`);
+  const li = (m, i) => `<li><span class="lamp ${m.st}" aria-hidden="true"></span><div class="mt"><b>${i + 1}. ${E(m.nm)}</b><span class="st ${m.st}">${stT[m.st]}</span><span class="when">${whenT(m)}</span></div><div class="nw">지금: ${E(m.now)}</div><div class="tip">${E(m.tip)}</div></li>`;
+  const half = Math.ceil(ml.length / 2);
+  const post = k => D.macro.find(m => m.k === k);
+  const sl = post('spx_lo'), up = post('un_pk');
+  let mh = `<div class="wc-h"><h3>④ 경기 신호: ${ml.length}개 중 ${nOn}개 켜짐 · ${nHalf}개 반쯤</h3>${vPill(vMac)}</div>
+    <p class="wc-f">미국 경기 침체 10번(1957~2020) 앞에서 보통 1 → 10 순서로 켜졌음 · 빨강 = 켜짐 · 반쪽 = 반쯤 · 빈 원 = 아직</p>
+    <div class="mac-g"><ul class="mac">${ml.slice(0, half).map((m, i) => li(m, i)).join('')}</ul><ul class="mac">${ml.slice(half).map((m, i) => li(m, i + half)).join('')}</ul></div>`;
+  if (sl && up) mh += `<p class="wc-n">침체가 시작된 뒤: 주가 바닥은 보통 침체 끝나기 ${Math.abs(sl.med)}개월 전 (${sl.n}번 중 ${sl.b}번) · 실업률 꼭지는 침체 끝 ${up.med}개월 뒤 (${times(up.af, up.n)}) → 실업률이 가장 나쁠 때 주가는 이미 바닥을 지나 있었음</p>`;
+  $('w-mac').innerHTML = mh;
+}
+
+/* ── 5. 내 12종목 제철 달력 ── */
+function calCell(k, tk, a, s3, isE) {
+  let c = '';
+  if (a && a[1] >= 5) { const r = a[0] / a[1]; c = r >= 0.7 ? 'hot' : r <= 0.3 ? 'cold' : ''; }
+  return `<td class="s${k} ${c}${isE ? ' e' : ''}${k === NOWK ? ' nowc' : ''}"><b class="${cl(s3 && s3.med)}">${s3 && s3.n ? N(s3.med) + '<span class="pc">%</span>' : '—'}</b><small>${a ? `${a[0]}/${a[1]}` : tk === 'SPXL' ? '기준' : '—'}</small></td>`;
+}
+function calendar() {
+  let h = `<thead><tr><th>종목</th>${KS.map(k => `<th class="s${k}${k === NOWK ? ' nowc' : ''}"><span class="sw"></span>${SEA[k].nm}${k === NOWK ? '<small>지금</small>' : ''}</th>`).join('')}<th>요즘<small>6개월</small></th></tr></thead><tbody>`;
+  h += D.mine.map(m => {
+    const tk = m.tk;
+    const cells = KS.map(k => calCell(k, tk, tk === 'SPXL' ? null : (SUM[k].mine || {})[tk], lev(k, tk), k === 'E')).join('');
+    const r6 = tk === 'SPXL' ? `<span class="num mut">S&amp;P ${P(NW.spx6)}</span>` : `<span class="num ${cl(NW.mine6[tk])}">${N(NW.mine6[tk])}</span>`;
+    return `<tr><th class="tkc" scope="row"><b>${E(tk)}</b><small class="hide-n">${E(sh(m.nm))}</small></th>${cells}<td>${r6}</td></tr>`;
+  }).join('') + '</tbody>';
+  $('cal').innerHTML = h;
+  /* 눈에 띄는 것 */
+  const hl = [];
+  const hotN = (tk, ks) => ks.filter(k => { const a = (SUM[k].mine || {})[tk]; return a && a[1] >= 5 && a[0] / a[1] >= 0.7; });
+  const all4 = D.mine.filter(m => m.tk !== 'SPXL' && hotN(m.tk, ['B', 'R', 'L']).length === 3).map(m => m.tk);
+  if (all4.length) hl.push(`겨울 빼고 초봄·봄·가을 모두 제철: <b>${E(all4.join('·'))}</b>`);
+  const wd = D.mine.filter(m => hotN(m.tk, ['D']).length).map(m => m.tk);
+  if (wd.length) hl.push(`겨울에 덜 빠지는 쪽: <b>${E(wd.join('·'))}</b> — 그래도 실제 3배는 ${wd.map(t => `${E(t)} ${PS((lev('D', t) || {}).med)}`).join(' · ')}`);
+  const lk = D.mine.filter(m => m.tk !== 'SPXL' && hotN(m.tk, [NOWK]).length).map(m => m.tk);
+  if (lk.length) hl.push(`지금 계절(${SEA[NOWK].nm}) 제철: <b>${E(lk.join('·'))}</b>`);
+  const r6 = Object.entries(NW.mine6).sort((a, b) => b[1] - a[1]);
+  hl.push(`요즘 6개월 앞선 쪽 ${r6.slice(0, 3).map(([t, v]) => `${E(t)} ${N(v)}`).join(' · ')} / 뒤처진 쪽 ${r6.slice(-3).reverse().map(([t, v]) => `${E(t)} ${N(v)}`).join(' · ')} (%p)`);
+  $('cal-hl').innerHTML = hl.map(x => `<li>${x}</li>`).join('');
+}
+
+/* ── 6. 채권 → 주식 → 원자재 ── */
+function orderSec() {
+  const o = nm => D.order.find(x => x.nm === nm);
+  const ar = x => (x ? `<span class="ar"><b class="h">→</b><b class="v">↓</b><span class="a1">보통 ${Math.round(Math.abs(x.med))}개월 ${x.med >= 0 ? '뒤' : '앞'}</span><span class="a2">${x.hit === x.n ? `${x.n}번 다` : `${x.n}번 중 ${x.hit}번`}</span></span>` : '<span class="ar"><b class="h">→</b><b class="v">↓</b></span>');
+  const nd = (a, b) => `<span class="nd">${a}${b ? `<small>${b}</small>` : ''}</span>`;
+  $('chains').innerHTML = `<div class="chain"><h4>바닥 때</h4><div class="ch">${nd('채권값 바닥', '금리 꼭지')}${ar(o('채권값 바닥 → 주가 바닥'))}${nd('주가 바닥')}${ar(o('주가 바닥 → 원자재 바닥'))}${nd('원자재값 바닥')}</div></div>
+    <div class="chain"><h4>꼭지 때</h4><div class="ch">${nd('채권값 꼭지', '금리 바닥')}${ar(o('채권값 꼭지 → 주가 꼭지'))}${nd('주가 꼭지')}${ar(o('주가 꼭지 → 원자재 꼭지'))}${nd('원자재값 꼭지')}</div></div>
+    <div class="chain"><h4>경기 침체와는</h4><div class="ch">${nd('주가 꼭지')}${ar(o('주가 꼭지 → 침체 시작'))}${nd('침체 시작')}</div><div class="ch">${nd('주가 바닥')}${ar(o('주가 바닥 → 침체 끝'))}${nd('침체 끝')}</div></div>
+    <p class="mut sm">주가는 경기보다 먼저 움직임 · 원자재는 맨 마지막 주자 (꼭지에선 10번 중 8번 주식보다 늦게 꺾임)</p>`;
+  const G = D.cmd.groups;
+  const bar = (x, w) => { const s = x.n - x.early - x.late; return `<div class="cb"><div class="bar"><i class="e" style="width:${x.early / x.n * 100}%"></i><i class="s" style="width:${s / x.n * 100}%"></i><i class="l" style="width:${x.late / x.n * 100}%"></i></div><span><b>${x.n}번 중 ${x.early}번 먼저</b> · ${x.late}번 늦게</span></div>`; };
+  $('cg').innerHTML = `<div class="cg-r hd"><span></span><span>바닥에서</span><span>꼭지에서</span></div>` +
+    G.map(x => `<div class="cg-r"><span class="cg-n"><b>${E(x.grp)}</b><small>${E(x.members.join('·'))}</small></span>${bar(x.bot)}${bar(x.top)}</div>`).join('');
+  const bE = [...G].sort((a, b) => b.bot.early / b.bot.n - a.bot.early / a.bot.n)[0], tE = [...G].sort((a, b) => b.top.early / b.top.n - a.top.early / a.top.n)[0];
+  const tL = [...G].sort((a, b) => b.top.late / b.top.n - a.top.late / a.top.n).slice(0, 2);
+  const c = D.cmd.now;
+  $('cmd-now').innerHTML = `<b>바닥은 ${E(jo(bE.grp, '이', '가'))} 먼저</b> (${bE.bot.n}번 중 ${bE.bot.early}번) · <b>꼭지는 ${E(jo(tE.grp, '이', '가'))} 먼저</b> (${tE.top.n}번 중 ${tE.top.early}번) · ${tL.map(x => `${E(jo(x.grp, '은', '는'))} 늦게 꺾임 ${x.top.n}번 중 ${x.top.late}번`).join(' · ')}<br>
+    <span class="mut">지금: 원자재 묶음 ${E(c.basket.turn)} 바닥 뒤 ${PS(c.basket.since)} · 구리 ${md(c.copper.ath_d)} 최고 뒤 ${PS(c.copper.off_ath)} · 유가 1년 ${PS(c.oil.yoy)} · 금 1년 ${PS(c.gold.yoy)}</span>`;
+}
+
+/* ── 7. 부록 ── */
+function appendix() {
+  /* 바퀴별 1등 */
+  let h = `<thead><tr><th>바퀴</th>${KS.map(k => `<th class="s${k}"><span class="sw"></span>${SEA[k].nm}</th>`).join('')}</tr></thead><tbody>`;
+  h += D.laps.map(l => {
+    const lab = l.cur ? `${l.lab.split('→')[0]}→지금` : l.lab;
+    let cells = '';
+    for (const k of KS) {
+      if (l.cur && (k === 'E' || k === 'L')) {
+        if (k === 'E' && l.c.X) { const x = l.c.X; cells += `<td colspan="2">${x.top && x.top[0] ? chip(tkOf(x.top[0][0])) : '—'}<small>${md(x.d0)}~ 진행 중 · S&amp;P ${P(x.spx)}</small></td>`; }
+        continue;
+      }
+      if (l.cur && k === 'D') { cells += '<td class="mut">—</td>'; continue; }
+      const c = l.c[k];
+      if (!c) { cells += '<td class="mut">없음</td>'; continue; }
+      if (c.short) { cells += `<td class="mut">짧음<small>${+c.len.toFixed(1)}개월</small></td>`; continue; }
+      cells += `<td>${c.top && c.top[0] ? chip(tkOf(c.top[0][0])) : '—'}<small>${c.top && c.top[0] ? E(sh(c.top[0][0])) + ' · ' : ''}S&amp;P ${P(c.spx)}</small></td>`;
+    }
+    return `<tr><th scope="row" class="num">${E(lab)}${l.rec ? '<small>겨울에 침체</small>' : ''}</th>${cells}</tr>`;
+  }).join('') + '</tbody>';
+  $('lapt').innerHTML = h;
+  /* 업종 전체 */
+  const names = [...D.cont.map(c => c.n), '나스닥100'];
+  let a = `<thead><tr><th>업종</th>${KS.map(k => `<th class="s${k}"><span class="sw"></span>${SEA[k].nm}</th>`).join('')}</tr></thead><tbody>`;
+  a += names.map(n => `<tr><th scope="row" class="tkc"><b>${E(sh(n))}</b><small>${E(tkOf(n))}${xT(tkOf(n)) !== 3 ? ' ' + xT(tkOf(n)) + '배' : ''}</small></th>` + KS.map(k => {
+    const v = n === '나스닥100' ? (SUM[k].mine || {}).TQQQ : SUM[k].sec[n];
+    if (!v) return '<td class="mut">—</td>';
+    const r = v[0] / v[1], c = v[1] >= 5 ? (r >= 0.7 ? 'hot' : r <= 0.3 ? 'cold' : '') : '';
+    return `<td class="s${k} ${c}"><b>${v[0]}/${v[1]}</b><small class="${cl(v[2])}">${N(v[2], 1)}</small></td>`;
+  }).join('') + '</tr>').join('') + '</tbody>';
+  $('allt').innerHTML = a;
+  /* ETF 목록 */
+  const ent = Object.entries(LV.map);
+  $('etft').innerHTML = `<thead><tr><th>업종</th><th>ETF</th><th>배수</th><th>상장</th><th style="text-align:left">메모</th></tr></thead><tbody>` +
+    ent.map(([n, o]) => `<tr><td>${E(n)}</td><td>${chip(o.tk)}</td><td class="num">${o.x}배</td><td class="num">${E((LV.first[o.tk] || o.y || '').slice(0, 7))}</td><td style="text-align:left" class="sm">${E(o.note)}</td></tr>`).join('') +
+    Object.entries(LV.none).filter(([, v]) => v).map(([n, v]) => `<tr><td>${E(n)}</td><td class="mut">없음</td><td></td><td></td><td style="text-align:left" class="sm">${E(v)}</td></tr>`).join('') + '</tbody>';
+  /* 방법 */
+  $('meth').innerHTML = [
+    '겨울(하락장) = S&P 500 종가가 꼭지에서 18.5% 넘게 빠진 때 · 1987~2025년 10번 · 한 바퀴 = 겨울 바닥에서 다음 겨울 바닥까지',
+    '초봄 = 바닥 뒤 3개월 · 봄 = 3~12개월 · 가을 = 꼭지 전 12개월 · 여름 = 봄과 가을 사이 · 겨울 = 꼭지 → 바닥',
+    '계절 이름은 이해를 돕는 비유 · 예전 판의 바닥 직후·회복기·확장기·막바지·하락장과 같은 구간',
+    '바퀴가 짧으면 가을이 봄과 겹침 → 가을을 먼저 채우고 봄·여름은 줄이거나 뺌 · 2.5개월보다 짧은 봄·여름은 통계에서 뺌 · 지금 바퀴의 초봄·봄도 통계에 넣음',
+    '앞선 순위 = 그 계절에 S&P 500보다 더 오른 횟수(배당 포함)가 많은 순 · 같으면 보통 차이가 큰 순 · 자료가 5번 이상인 업종만 (고베타 HIBL은 5번 미만이 많아 뺌)',
+    '업종 = SPDR 섹터 ETF(1998~) · 그 전은 피델리티 업종 펀드 · 반도체 SOXX · 바이오 XBI · 주택 ITB · 방산 ITA · 리츠 VNQ · 소형주 IWM (상장 전엔 옛 펀드) · 나스닥100 = QQQ',
+    '실제 3배 성적 = 실제 ETF 가격(배당 포함)으로 같은 계절 기간을 잰 보통값 · 상장 뒤 바퀴만 (대부분 2008~2019년 상장) · 3배 ETF가 없는 업종은 2배 · ERX는 2020년 4월 전엔 3배',
+    '제철 = 자료 5번 이상에서 S&P 500보다 더 오른 비율 70% 이상 · 비수기 = 30% 이하 · 겨울은 덜 빠진 비율',
+    '지금 위치 ① 바닥 뒤 개월수를 지난 9바퀴에 대 봄 ② 바닥 뒤 오른 폭 비교 ③ 최근 6개월 업종 순위와 계절별 보통 순위의 순위 상관 ④ 경기 신호 켜진 개수',
+    '경기 신호·채권→주식→원자재 순서 = 미국 경기 침체 10번(1957~2020, NBER) 기준 몇 개월 먼저·뒤인지 보통값',
+    '원자재 순서 = 원자재 묶음이 바닥·꼭지를 친 때보다 각 묶음이 먼저·같이·늦게 돈 횟수',
+    '한계 · 10바퀴는 적은 수 · 지난 순서가 다음에도 같다는 보장 없음 · 3배 ETF는 변동성 손실로 1배×3과 다름 · 투자 자문 아님',
+  ].map(t => `<li>${E(t)}</li>`).join('');
+  $('foot').textContent = `자료: 야후 파이낸스(S&P 500·업종 ETF·피델리티 업종 펀드·레버리지 ETF) · FRED · NBER · ${D.last} 종가까지 · 과거 숫자 정리, 투자 자문 아님`;
+}
+
+safe('hero', hero); safe('wheel', drawWheel); safe('winters', winters); safe('spx', drawSpx);
+safe('cards', cards); safe('why', whyCards); safe('calendar', calendar); safe('order', orderSec); safe('appendix', appendix);
+if (window.ResizeObserver) {
+  let t1 = null, t2 = null, w1 = 0, w2 = 0;
+  const roWheel = new ResizeObserver(() => { const w = $('wheel').clientWidth; if (w && w !== w1) { w1 = w; clearTimeout(t1); t1 = setTimeout(() => safe('wheel', drawWheel), 60); } });
+  const roSpx = new ResizeObserver(() => { const w = $('spx').clientWidth; if (w && w !== w2) { w2 = w; clearTimeout(t2); t2 = setTimeout(() => safe('spx', drawSpx), 60); } });
+  roWheel.observe($('wheel')); roSpx.observe($('spx'));
+}
+}
+</script>
+</body>
+</html>

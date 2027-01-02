@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:,"><meta name="description" content="NAIL(ITB 3배) 하락 이유와 앞으로의 갈림길 — 금리·주택 지표·건설사 실적·과거 통계 정리, 투자 권유 아님">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NAIL 하락 점검</title>
+<meta name="claude:search" content="NAIL(ITB 3배) 하락 원인과 앞으로의 갈림길을 정리한 한국어 점검 보고서. 금리·주택 지표·건설사 실적·연준 일정·시장 전체로 하락을 나눠 보고, F&G 매수 기준까지의 가격 사다리와 과거 비슷한 때의 6·12개월 결과를 표와 차트로 보여 준다. 주택건설 레버리지 ETF 하락 분석, 시나리오 리포트.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE 일 · 신문 그래픽 데스크처럼 차분하고 촘촘하게, 결론 먼저
+   IDEA 건설 현장 점검표 — 항목마다 '지금 값'과 '판정'을 적는 표
+   PICTURE ITB·F&G·금리 세 판을 한 날짜 축에 쌓은 큰 차트
+   COLOUR 돌색 바탕 · 흰 판 · 검정 글자 · 벽돌 강조(F&G·건설사) · 금리 파랑/청록
+   TYPE IBM Plex Sans KR 700 + 400
+   LAYOUT 노트북: 제목 → 결론·숫자 두 칸 → 큰 차트 · 폰: 제목 → 결론 → 숫자 → 차트 */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#211e1b);--ink:light-dark(#191714,#efebe6);--ink2:light-dark(#5f5952,#a8a199);--rule:light-dark(#d6d0c8,#3a342e);--grid:light-dark(#ece8e2,#2e2a26);--axis:light-dark(#b9b2a9,#4e4740);--brick:light-dark(#c8371e,#e0573c);--rate:light-dark(#257de0,#338ced);--ten:light-dark(#00a383,#00a888);--ma:light-dark(#a39c93,#6f6962);--mkt:light-dark(#8f8880,#8a847c);--up:light-dark(#006c10,#53c556);--dn:light-dark(#b3261e,#ff8a7a);--upw:light-dark(#e3f1e5,#17301b);--dnw:light-dark(#fbe4df,#3d1d17);--fgz:light-dark(#f6d8d0,#4a231b);--wait:light-dark(#f5e9cf,#3a3019)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+a{color:inherit;text-underline-offset:3px}
+.band{padding-block:clamp(22px,3.4vw,44px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.meta{margin:0 0 10px;font-size:14px;color:var(--ink2)}
+h1{margin:0 0 22px;font-size:clamp(30px,4.3vw,48px);line-height:1.08;letter-spacing:-.02em;font-weight:700;text-wrap:balance;max-width:21em}
+h2{margin:0 0 6px;font-size:clamp(22px,2.5vw,29px);line-height:1.22;letter-spacing:-.015em;text-wrap:balance}
+h3{margin:0 0 6px;font-size:17px;line-height:1.35}
+.sub{margin:0 0 16px;color:var(--ink2);font-size:15px}
+.lead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px 30px;align-items:start}
+.concl{margin:0}
+.concl div{display:grid;grid-template-columns:5.4em minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid var(--rule)}
+.concl div:last-child{border-bottom:1px solid var(--rule)}
+.concl dt{font-weight:700}
+.concl dd{margin:0}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:12px 14px}
+.tile h3{margin:0;font-size:14px;font-weight:600;color:var(--ink2)}
+.tile .v{font-size:clamp(28px,3.2vw,36px);font-weight:700;line-height:1.15;letter-spacing:-.01em;white-space:nowrap}
+.tile p{margin:2px 0 0;font-size:14px;color:var(--ink2)}
+.toc{display:flex;gap:6px;overflow-x:auto;padding:10px max(4vw,16px);background:var(--bg);border-block:1px solid var(--rule);scrollbar-width:none}
+.toc a{flex:none;padding:6px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--rule);text-decoration:none;font-size:14px;font-weight:600}
+.toc a:hover,.toc a:focus-visible{border-color:var(--ink)}
+.sheet{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:clamp(14px,2.2vw,24px)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 6px;font-size:14px;color:var(--ink2)}
+.legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.k{display:inline-block;flex:none;width:16px;height:3px;border-radius:2px;background:var(--ink)}
+.k.ma{background:var(--ma)}.k.fg{background:var(--brick)}.k.rate{background:var(--rate)}.k.ten{background:var(--ten)}.k.mkt{background:var(--mkt)}.k.bld{background:var(--brick)}
+.fig{position:relative;height:clamp(430px,52vw,560px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;outline:none}
+.fig>svg:focus-visible{outline:2px solid var(--rate);outline-offset:2px;border-radius:6px}
+svg text{paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}
+.gr{stroke:var(--grid);stroke-width:1}
+.tk{stroke:var(--axis);stroke-width:1}
+.bs{stroke:var(--axis);stroke-width:1}
+.ax{fill:var(--ink2);font-size:13px}
+.pt{fill:var(--ink2);font-size:13px;font-weight:600}
+.ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.ln.itb{stroke:var(--ink)}.ln.ma{stroke:var(--ma);stroke-width:1.5}.ln.fg{stroke:var(--brick)}.ln.m30{stroke:var(--rate)}.ln.t10{stroke:var(--ten)}
+.fgz{fill:var(--fgz)}
+.dot{fill:var(--ink);stroke:var(--panel);stroke-width:2}
+.now{fill:var(--panel);stroke:var(--ink);stroke-width:2}
+.now.f{stroke:var(--brick)}
+.an,.el{fill:var(--ink);font-size:13px;font-weight:600}
+.cx{stroke:var(--ink2);stroke-width:1}
+.cd{fill:var(--ink);stroke:var(--panel);stroke-width:2}
+.cd.f{fill:var(--brick)}.cd.m{fill:var(--rate)}.cd.t{fill:var(--ten)}
+.hit{fill:transparent;cursor:crosshair}
+.tip{position:absolute;top:8px;background:var(--panel);border:1px solid var(--axis);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.45;pointer-events:none;box-shadow:0 2px 8px rgb(0 0 0/.12);min-width:150px}
+.tip div{display:flex;justify-content:space-between;gap:14px}
+.tip span{color:var(--ink2)}
+.tip b{font-variant-numeric:tabular-nums}
+.note{margin:10px 0 0;font-size:14px;color:var(--ink2)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{padding:8px 10px;border-bottom:1px solid var(--axis);font-size:13px;font-weight:600;color:var(--ink2);text-align:left;white-space:nowrap}
+td{padding:10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th.n,td.n{text-align:right;font-variant-numeric:tabular-nums}
+td.n .cv{white-space:nowrap}
+td small{display:block;font-size:13px;color:var(--ink2);white-space:normal;font-variant-numeric:normal}
+.up{color:var(--up)}.dn{color:var(--dn)}
+.tag{display:inline-block;padding:2px 9px;border-radius:6px;font-size:13px;font-weight:600;white-space:nowrap}
+.tag.ok{background:var(--upw);color:var(--up)}.tag.wait{background:var(--wait);color:var(--ink)}.tag.bad{background:var(--dnw);color:var(--dn)}
+.ladder tr.now td{background:var(--grid);font-weight:700}
+.ladder tr.fg td{background:var(--fgz)}
+.ladder tr.risk td:last-child{color:var(--dn)}
+.win{padding:14px 0 10px;border-top:1px solid var(--rule)}
+.win:first-of-type{border-top:0;padding-top:4px}
+.wh{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;margin-bottom:8px}
+.wh span{font-size:14px;color:var(--ink2)}
+.br{display:grid;grid-template-columns:7.6em minmax(0,1fr) 4.4em;gap:10px;align-items:center;min-height:30px}
+.bl{display:flex;align-items:center;gap:7px;font-size:14px;white-space:nowrap}
+.trk{position:relative;height:14px}
+.bz{position:absolute;left:50%;top:-6px;bottom:-6px;width:1px;background:var(--axis)}
+.b{position:absolute;top:1px;height:12px}
+.b.l{right:50%;border-radius:4px 0 0 4px}.b.r{left:50%;border-radius:0 4px 4px 0}
+.b.rate{background:var(--rate)}.b.mkt{background:var(--mkt)}.b.bld{background:var(--brick)}
+.bv{font-size:14px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ev section{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:14px 16px}
+.ev ul,.scn ol{margin:0;padding-left:1.15em}
+.ev li{margin:4px 0;font-size:15px}
+.so{margin:8px 0 0;padding-top:8px;border-top:1px solid var(--rule);font-size:15px;font-weight:600}
+.gauge{position:relative;height:84px;margin:6px 0 4px}
+.gt{position:absolute;left:0;right:0;top:34px;height:12px;border-radius:6px;background:var(--grid);overflow:hidden}
+.gz{position:absolute;left:0;top:0;bottom:0;width:10%;background:var(--brick)}
+.gk{position:absolute;top:28px;width:2px;height:24px;margin-left:-1px;background:var(--ink)}
+.gm{position:absolute;font-size:14px;white-space:nowrap;transform:translateX(-50%)}
+.gm.s{transform:none}
+.gm.a{top:4px}.gm.b{top:56px}
+.cal{list-style:none;margin:0;padding:0}
+.cal li{display:grid;grid-template-columns:10em minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--rule)}
+.cal time{font-size:17px;font-weight:700;line-height:1.3}
+.cal time small{display:block;font-size:13px;font-weight:400;color:var(--ink2)}
+.cal b{display:block}
+.cal span{font-size:15px;color:var(--ink2)}
+.scn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.scn>div{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:16px 18px}
+.scn h3{display:flex;align-items:center;gap:8px;font-size:19px}
+.sq{display:inline-block;width:12px;height:12px;border-radius:3px}
+.sq.u{background:var(--up)}.sq.d{background:var(--dn)}
+.scn li{margin:7px 0}
+.past{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--rule);font-size:15px;color:var(--ink2)}
+details{margin-top:14px;background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:4px 14px}
+summary{cursor:pointer;padding:10px 0;font-weight:600}
+.src{margin:0;padding-left:1.1em;font-size:14px;color:var(--ink2)}
+.src li{margin:3px 0;overflow-wrap:anywhere}
+.fine{font-size:14px;color:var(--ink2)}
+.warn{margin-top:18px;padding:14px 16px;border-radius:10px;background:var(--panel);border:1px solid var(--rule);font-size:15px}
+.sect{display:grid;gap:16px}
+@media(min-width:900px){.toc{position:sticky;top:0;z-index:5}}
+@media(max-width:980px){.ev{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.lead{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.scn{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.ev{grid-template-columns:minmax(0,1fr)}.br{grid-template-columns:6.6em minmax(0,1fr) 4em}.cal li{grid-template-columns:7.4em minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:14px}th,td{padding:7px 5px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}
+.stack td{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border:0;padding:3px 0;text-align:right}
+.stack td::before{content:attr(data-l);flex:none;font-size:13px;color:var(--ink2);text-align:left}
+.stack td:first-child{display:block;text-align:left;font-weight:600}.stack td:first-child::before{display:none}
+.stack td small{text-align:right}.stack td:first-child small{text-align:left;font-weight:400}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band">
+<div class="wrap">
+<p class="meta">NAIL(ITB 3배) 점검 · 2026-12-08 · 12/7 종가 + 12/8 장 초반 값 · 과거 자료 정리 · 개인 투자 자문 아님</p>
+<h1>NAIL 하락, 금리가 안 내려오고 건설사 실적이 꺾인 탓</h1>
+<div class="lead">
+<dl class="concl">
+<div><dt>왜</dt><dd>큰 흐름은 금리 · 30년 모기지 7.21%, 10월 고점 7.40% 근처에서 안 내려옴 · 이번 주는 TOL·HOV 실적 실망이 대부분 · 시장 전체 탓은 작음</dd></div>
+<div><dt>11/23 전제</dt><dd>금리 고점은 아직 안 깨짐 · 하지만 출발 신호는 하나도 안 켜짐 · 연준이 12/9 또 올릴 예정 → 출발은 1월 뒤로 밀릴 수 있음</dd></div>
+<div><dt>매수 기준</dt><dd>NAIL F&amp;G 21.9 (12/7 종가 29.7) · 10 아래는 ITB 약 88 · 지금보다 −4~5% · 그때 NAIL 약 26</dd></div>
+<div><dt>과거</dt><dd>지금과 같은 자리 9번 · 1년 뒤 NAIL 중간 +66%, 8번 중 6번 상승 · 그 사이 최대 하락 중간 −43%</dd></div>
+</dl>
+<div class="tiles">
+<div class="tile"><h3>NAIL · 12/8 장 초반</h3><div class="v">30.74</div><p>11/27보다 −18.6% · 2월 고점보다 −60%</p></div>
+<div class="tile"><h3>ITB (1배수)</h3><div class="v">92.27</div><p>11/27보다 −6.5% · 200일선 93.83 아래</p></div>
+<div class="tile"><h3>NAIL F&amp;G</h3><div class="v">21.9</div><p>12/7 종가 29.7 · 매수 기준 10</p></div>
+<div class="tile"><h3>30년 모기지 (주간)</h3><div class="v">7.21%</div><p>고점 7.40% (10/8) · 10년물 4.99%</p></div>
+</div>
+</div>
+</div>
+</header>
+
+<nav class="toc" aria-label="목차"><a href="#s1">얼마나</a><a href="#s2">왜</a><a href="#s3">11/23 점검</a><a href="#s4">매수 기준까지</a><a href="#s5">과거</a><a href="#s6">앞으로</a><a href="#s7">자료</a></nav>
+
+<section class="band" aria-labelledby="h-chart">
+<div class="wrap">
+<h2 id="h-chart">올해 내내 금리가 오르면 ITB가 빠졌다</h2>
+<p class="sub">2월 모기지 5.98% → 10월 7.40% · ITB 112 → 83 · 11월 금리가 조금 내려오자 반등 · 12월 다시 오르자 하락</p>
+<div class="sheet">
+<div class="legend"><span><i class="k"></i>ITB (1배수)</span><span><i class="k ma"></i>200일선</span><span><i class="k fg"></i>NAIL F&amp;G</span><span><i class="k rate"></i>30년 모기지 (주간)</span><span><i class="k ten"></i>10년물</span></div>
+<div class="fig" id="mfig"><svg id="msvg" tabindex="0" role="img" aria-label="2025년 12월부터 12/8까지 ITB 가격, 200일선, NAIL F&amp;G, 30년 모기지와 10년물 금리를 같은 날짜 축에 쌓은 차트. 금리가 오른 구간에 ITB가 빠졌다."></svg><div class="tip" id="mtip" hidden></div></div>
+<p class="note">짚거나 마우스를 올리면 그날 값 · ← → 키로도 이동 · 빈 동그라미 = 12/8 장 초반(마감 전) · 붉은 띠 = F&amp;G 10 이하(매수 기준)</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="s1" aria-labelledby="h1s">
+<div class="wrap">
+<h2 id="h1s">얼마나 빠졌나 · 11/27 뒤 7거래일 NAIL −18.6%, 2월 고점보다는 −60%</h2>
+<p class="sub">12/8 장 초반 기준 · ITB는 1배수, NAIL은 3배</p>
+<div class="sheet scroll">
+<table class="stack">
+<thead><tr><th>어디서부터</th><th>날짜</th><th>지난 기간</th><th class="n">ITB</th><th class="n">NAIL</th></tr></thead>
+<tbody><tr><td data-l="어디서부터" class=""><span class="cv">11/27 반등 고점</span></td><td data-l="날짜" class=""><span class="cv">2026-11-27</span></td><td data-l="지난 기간" class=""><span class="cv">7거래일</span></td><td data-l="ITB" class="n dn"><span class="cv">−6.5%</span></td><td data-l="NAIL" class="n dn"><span class="cv"><b>−18.6%</b></span></td></tr><tr><td data-l="어디서부터" class=""><span class="cv">11/4 반등 고점</span></td><td data-l="날짜" class=""><span class="cv">2026-11-04</span></td><td data-l="지난 기간" class=""><span class="cv">23거래일</span></td><td data-l="ITB" class="n dn"><span class="cv">−8.0%</span></td><td data-l="NAIL" class="n dn"><span class="cv"><b>−24.4%</b></span></td></tr><tr><td data-l="어디서부터" class=""><span class="cv">2/13 1년 고점</span></td><td data-l="날짜" class=""><span class="cv">2026-02-13</span></td><td data-l="지난 기간" class=""><span class="cv">205거래일 · 10달</span></td><td data-l="ITB" class="n dn"><span class="cv">−17.8%</span></td><td data-l="NAIL" class="n dn"><span class="cv"><b>−60.1%</b></span></td></tr><tr><td data-l="어디서부터" class=""><span class="cv">사상 최고</span></td><td data-l="날짜" class=""><span class="cv">2024-10-18</span></td><td data-l="지난 기간" class=""><span class="cv">535거래일 · 2년 2달</span></td><td data-l="ITB" class="n dn"><span class="cv">−26.5%</span></td><td data-l="NAIL" class="n dn"><span class="cv"><b>−82.2%</b></span></td></tr><tr><td data-l="어디서부터" class=""><span class="cv">10/14 바닥 (위로)</span></td><td data-l="날짜" class=""><span class="cv">2026-10-14</span></td><td data-l="지난 기간" class=""><span class="cv">38거래일</span></td><td data-l="ITB" class="n up"><span class="cv">+10.6%</span></td><td data-l="NAIL" class="n up"><span class="cv"><b>+25.4%</b></span></td></tr></tbody>
+</table>
+<p class="note">12/7 종가로는 11/27보다 ITB −4.7% · NAIL −13.7% · 12/8 하루에만 NAIL −5.7% (TOL 실적 실망)</p>
+<p class="note">녹은 몫 · 2/13 뒤 ITB −18%면 3배로 따져 약 −44%인데 실제 NAIL은 −60% · 10달 동안 오르내림이 커서 더 녹았다</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="s2" aria-labelledby="h2s">
+<div class="wrap sect">
+<div>
+<h2 id="h2s">왜 빠졌나 · 큰 흐름은 금리, 이번 주는 건설사 실적</h2>
+<p class="sub">비유 · 건설사는 가게, 모기지 금리는 손님이 내는 할부 이자 · 이자가 7%대에 머물자 손님이 줄었고, 가게 46%가 값을 깎아 이익이 줄었다</p>
+</div>
+<div class="sheet">
+<h3>ITB 하락을 셋으로 나누면</h3>
+<div class="legend"><span><i class="k rate"></i>금리 (10년물)</span><span><i class="k mkt"></i>시장 전체 (S&amp;P)</span><span><i class="k bld"></i>건설사 자체 · 금리·시장으로 설명 안 되는 나머지</span></div>
+<div class="win"><div class="wh"><b>최근 7거래일</b><span>11/27 → 12/8 장 초반 · ITB <b class="dn">−6.5%</b> · 10년물 +0.06 · S&amp;P −0.4%</span></div><div class="br"><span class="bl"><i class="k rate"></i>금리</span><span class="trk"><span class="bz"></span><span class="b rate l" style="width:3.3%"></span></span><span class="bv n">−1.4%</span></div><div class="br"><span class="bl"><i class="k mkt"></i>시장 전체</span><span class="trk"><span class="bz"></span><span class="b mkt l" style="width:0.5%"></span></span><span class="bv n">−0.2%</span></div><div class="br"><span class="bl"><i class="k bld"></i>건설사 자체</span><span class="trk"><span class="bz"></span><span class="b bld l" style="width:12.2%"></span></span><span class="bv n">−5.0%</span></div></div><div class="win"><div class="wh"><b>11/4 반등 고점부터</b><span>11/4 → 12/8 장 초반 · ITB <b class="dn">−8.0%</b> · 10년물 +0.10 · S&amp;P −5.4%</span></div><div class="br"><span class="bl"><i class="k rate"></i>금리</span><span class="trk"><span class="bz"></span><span class="b rate l" style="width:5.4%"></span></span><span class="bv n">−2.2%</span></div><div class="br"><span class="bl"><i class="k mkt"></i>시장 전체</span><span class="trk"><span class="bz"></span><span class="b mkt l" style="width:8.3%"></span></span><span class="bv n">−3.4%</span></div><div class="br"><span class="bl"><i class="k bld"></i>건설사 자체</span><span class="trk"><span class="bz"></span><span class="b bld l" style="width:6.0%"></span></span><span class="bv n">−2.4%</span></div></div><div class="win"><div class="wh"><b>2/13 1년 고점부터</b><span>2/13 → 12/7 종가 · ITB <b class="dn">−16.2%</b> · 10년물 +0.95 · S&amp;P +6.6%</span></div><div class="br"><span class="bl"><i class="k rate"></i>금리</span><span class="trk"><span class="bz"></span><span class="b rate l" style="width:50.0%"></span></span><span class="bv n">−20.3%</span></div><div class="br"><span class="bl"><i class="k mkt"></i>시장 전체</span><span class="trk"><span class="bz"></span><span class="b mkt r" style="width:9.2%"></span></span><span class="bv n">+3.8%</span></div><div class="br"><span class="bl"><i class="k bld"></i>건설사 자체</span><span class="trk"><span class="bz"></span><span class="b bld r" style="width:1.0%"></span></span><span class="bv n">+0.4%</span></div></div>
+<p class="note">최근 1년 하루 움직임으로 계산 · 10년물 0.1 오르는 날 ITB 약 −2.3% · S&amp;P 1% 오르는 날 ITB 약 +0.6% · 이 둘이 설명하는 몫 약 43%</p>
+<p class="so">읽는 법 · 2월 뒤 큰 하락은 거의 전부 금리 몫 · 11월 중순은 시장 전체와 금리가 나눠 가짐 · 최근 7거래일은 대부분 건설사 자체(실적)</p>
+</div>
+<div class="ev">
+<section><h3>금리</h3><ul>
+<li>10년물 4.99% · 고점 5.31% (10/5)</li>
+<li>11/25 4.85% → 12/3 5.08%로 다시 오름 · ITB가 11/27 고점에서 꺾인 때와 겹침</li>
+<li>30년 모기지 7.21% · 2월 5.98% → 10월 7.40%</li>
+<li>금리 오르는 날 ITB 내리는 경향 강함 · 최근 3달 −0.59 (−1이면 정반대로 움직임)</li>
+</ul><p class="so">→ 금리가 내려와야 NAIL이 산다</p></section>
+<section><h3>연준·물가</h3><ul>
+<li>9/16 연준이 3년 만에 인상 · 기준금리 상단 4.00%</li>
+<li>12/9 한 번 더 인상 예상 · 시장 약 95% · 0.5 인상 가능성 약 5%</li>
+<li>2년물 4.79% · 기준금리보다 높음 = 내년 추가 인상까지 가격에 반영</li>
+<li>물가 약 4% (10월) · 휘발유 1년 새 +37% · 유가가 주범</li>
+<li>12/1 이란·호르무즈 긴장 → 유가·금리 같이 급등</li>
+</ul><p class="so">→ 인상은 이미 예상됨 · 문제는 '내년에 몇 번 더'</p></section>
+<section><h3>주택 지표</h3><ul>
+<li>NAHB 건설사 심리 25 (11월) · 2012년 4월 뒤 최저 · 46%가 값 인하</li>
+<li>건축 허가 연율 129.7만 채 (10월) · 2020년 5월 뒤 최저</li>
+<li>단독주택 허가 77.7만 · 1년 새 −12%</li>
+<li>기존주택 판매 375만 채 · 1년 새 −9%</li>
+<li>버티는 것 · 신규주택 판매 70.1만 (9월 61.4만에서 반등) · 착공 130.9만 (9월 119.1만에서 반등)</li>
+<li>신규주택 중간값 $391K · 1년 새 −3.2% (값 깎는 중)</li>
+</ul><p class="so">→ 손님은 줄고 가격은 깎는 중 · 이익이 준다</p></section>
+<section><h3>건설사 실적</h3><ul>
+<li>HOV (12/3) · 주당 이익 $1.18, 예상 $2.80 · 마진 13.6% · 주가 11/27 뒤 −36%</li>
+<li>TOL (12/7) · $4.11, 예상 $4.87 · 새 계약 금액 −17% · 내년 인도 전망 8,500~9,500채 · 시장 기대보다 적음</li>
+<li>TOL은 부자 손님 위주라 버티던 회사 · 12/8 장 초반 −4.5%</li>
+<li>다음 · LEN 12/16 (1년 고점보다 −35%) · KBH 12/17~21 무렵</li>
+</ul><p class="so">→ 이번 주 하락의 주범 · LEN이 다음 시험대</p></section>
+<section><h3>시장 전체</h3><ul>
+<li>11/27 뒤 S&amp;P −0.4% · 거의 제자리 → 최근 하락은 시장 탓 작음 · 12/8 장 초반 기준</li>
+<li>11/4 뒤로는 S&amp;P −5.4% · 나스닥 −5.9% → 11월 중순은 시장 몫이 큼</li>
+<li>1년 고점 대비 · S&amp;P −6.8% · 나스닥 −14.3% · 소형주(IWM) −11.2% · 반도체(SOXX) −40%</li>
+<li>VIX 22 · 한 달 최고 36</li>
+</ul><p class="so">→ 시장이 크게 흔들리면 NAIL은 3배로 같이 흔들린다</p></section>
+<section><h3>버티는 힘</h3><ul>
+<li>실업률 4.0% · 실업수당 청구 18.1만 건 (낮음) · 일자리는 튼튼</li>
+<li>2008년처럼 집주인이 무너지는 붕괴형과는 다름</li>
+<li>유가 10월 고점보다 −21% → 내년 물가가 꺾일 여지</li>
+<li>회사채 위험 웃돈 3.55% · 9월 2.65% → 11/25 3.77%에서 조금 진정</li>
+</ul><p class="so">→ 금리만 꺾이면 돌아올 바탕은 있다</p></section>
+</div>
+</div>
+</section>
+
+<section class="band" id="s3" aria-labelledby="h3s">
+<div class="wrap">
+<h2 id="h3s">11/23 분석 점검 · 전제는 살아 있지만 출발 신호는 하나도 안 켜졌다</h2>
+<p class="sub">11/23 'NAIL 출발 시점' 분석의 전제와 신호를 지금 값으로 다시 봄</p>
+<div class="sheet scroll">
+<table class="stack">
+<thead><tr><th>무엇</th><th>11/23</th><th>지금</th><th>판정</th></tr></thead>
+<tbody><tr><td data-l="무엇" class=""><span class="cv">모기지 고점 7.40% 안 넘기</span></td><td data-l="11/23" class=""><span class="cv">7.28%</span></td><td data-l="지금" class=""><span class="cv">7.21% (12/3) · 고점에서 0.19 내려옴</span></td><td data-l="판정" class=""><span class="cv"><span class="tag ok">유지</span></span></td></tr><tr><td data-l="무엇" class=""><span class="cv">10년물 고점 5.31% 안 넘기</span></td><td data-l="11/23" class=""><span class="cv">5.04%</span></td><td data-l="지금" class=""><span class="cv">4.99% · 12/3 5.08%까지 다시 오름</span></td><td data-l="판정" class=""><span class="cv"><span class="tag ok">유지</span></span></td></tr><tr><td data-l="무엇" class=""><span class="cv">관찰 신호 · 모기지 7.15% 이하</span></td><td data-l="11/23" class=""><span class="cv">—</span></td><td data-l="지금" class=""><span class="cv">주간은 못 닿음 · 하루 값만 7.12% (11/25)</span></td><td data-l="판정" class=""><span class="cv"><span class="tag wait">아직</span></span></td></tr><tr><td data-l="무엇" class=""><span class="cv">출발 확인 · ITB 100.30 돌파 + 200일선 위 안착</span></td><td data-l="11/23" class=""><span class="cv">91.15</span></td><td data-l="지금" class=""><span class="cv">98.71(11/27)까지 가고 꺾임 · 지금 92.27</span></td><td data-l="판정" class=""><span class="cv"><span class="tag wait">아직</span></span></td></tr><tr><td data-l="무엇" class=""><span class="cv">되돌림 −10% 안에서 멈추면 2주 안 고점 재돌파 (과거 7번 모두)</span></td><td data-l="11/23" class=""><span class="cv">갈림길 90.3</span></td><td data-l="지금" class=""><span class="cv">11/19 90.78에서 멈췄지만 2주 안에 못 넘음</span></td><td data-l="판정" class=""><span class="cv"><span class="tag bad">이번엔 빗나감</span></span></td></tr><tr><td data-l="무엇" class=""><span class="cv">실패 신호 · ITB 83.39 이탈 + 모기지 7.40% 돌파</span></td><td data-l="11/23" class=""><span class="cv">—</span></td><td data-l="지금" class=""><span class="cv">ITB가 10.6% 위 · 모기지 7.21%</span></td><td data-l="판정" class=""><span class="cv"><span class="tag ok">아님</span></span></td></tr><tr><td data-l="무엇" class=""><span class="cv">출발 창 · 12월~1월 초</span></td><td data-l="11/23" class=""><span class="cv">예상</span></td><td data-l="지금" class=""><span class="cv">창은 열려 있음 · 12/9 연준·12/16 LEN 실적이 남음</span></td><td data-l="판정" class=""><span class="cv"><span class="tag wait">1월 뒤로 밀릴 수도</span></span></td></tr></tbody>
+</table>
+<p class="so">정리 · 금리 고점(7.40%)은 8주째 안 깨짐 → 전제 유지 · 하지만 금리가 내려오기 시작하지 않았다 · 11/23에 본 세 갈래 중 '12월 초 출발(2011형)'보다 '12월에 한 번 더 흔들린 뒤 1월 출발(2018형)'에 가까워졌다</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="s4" aria-labelledby="h4s">
+<div class="wrap">
+<h2 id="h4s">매수 기준까지 · F&amp;G 21.9, ITB 약 88이면 10 아래</h2>
+<p class="sub">가격이 그대로면 F&amp;G는 한 달쯤 뒤 약 37~41로 오히려 올라간다 · 낙폭·속도 재료가 풀려서 · 10 아래는 더 빠져야 켜진다</p>
+<div class="two">
+<div class="sheet">
+<h3>NAIL F&amp;G · 0 극단적 공포 ~ 100 탐욕</h3>
+<div class="gauge" role="img" aria-label="F&amp;G 눈금: 10/14 0, 12/8 장 초반 21.9, 12/7 종가 29.7, 11/4 60, 매수 기준 10 이하">
+<div class="gt"><span class="gz"></span></div>
+<i class="gk" style="left:0%"></i><i class="gk" style="left:21.9%"></i><i class="gk" style="left:29.7%"></i><i class="gk" style="left:60.2%"></i>
+<span class="gm a" style="left:21.9%"><b>21.9</b> 12/8 장 초반</span>
+<span class="gm a" style="left:60.2%"><b>60</b> 11/4</span>
+<span class="gm b s" style="left:0%"><b>0</b> 10/14</span>
+<span class="gm b s" style="left:29.7%"><b>29.7</b> 12/7 종가</span>
+</div>
+<p class="note">붉은 칸 = 매수 기준 10 이하 · 10월엔 0까지 갔다 (10/14 ITB 83.39) · 같은 ITB라도 지금 NAIL은 그때(24.52)보다 낮은 약 23 · 녹은 몫</p>
+</div>
+<div class="sheet scroll">
+<h3>ITB 가격 사다리 · 어디서 무엇이 켜지나</h3>
+<table class="ladder">
+<thead><tr><th class="n">ITB</th><th class="n">지금보다</th><th class="n">NAIL</th><th>무슨 선</th></tr></thead>
+<tbody><tr class=""><td data-l="ITB" class="n"><span class="cv"><b>100.30</b></span></td><td data-l="지금보다" class="n"><span class="cv">+8.7%</span></td><td data-l="NAIL" class="n"><span class="cv">약 39.5</span></td><td data-l="무슨 선" class=""><span class="cv">출발 확인선 · 11/4 반등 고점</span></td></tr><tr class=""><td data-l="ITB" class="n"><span class="cv"><b>93.83</b></span></td><td data-l="지금보다" class="n"><span class="cv">+1.7%</span></td><td data-l="NAIL" class="n"><span class="cv">약 32.3</span></td><td data-l="무슨 선" class=""><span class="cv">200일선 · 내려가는 중</span></td></tr><tr class="now"><td data-l="ITB" class="n"><span class="cv"><b>92.27</b></span></td><td data-l="지금보다" class="n"><span class="cv">지금</span></td><td data-l="NAIL" class="n"><span class="cv">30.74</span></td><td data-l="무슨 선" class=""><span class="cv">지금 · 12/8 장 초반</span></td></tr><tr class="fg"><td data-l="ITB" class="n"><span class="cv"><b>88.62</b></span></td><td data-l="지금보다" class="n"><span class="cv">−4.0%</span></td><td data-l="NAIL" class="n"><span class="cv">약 26.9</span></td><td data-l="무슨 선" class=""><span class="cv">F&G 10 · 며칠 새 빠르게 닿을 때</span></td></tr><tr class="fg"><td data-l="ITB" class="n"><span class="cv"><b>87.86</b></span></td><td data-l="지금보다" class="n"><span class="cv">−4.8%</span></td><td data-l="NAIL" class="n"><span class="cv">약 25.6</span></td><td data-l="무슨 선" class=""><span class="cv">F&G 10 · 한 달에 걸쳐 닿을 때</span></td></tr><tr class="fg"><td data-l="ITB" class="n"><span class="cv"><b>84.94</b></span></td><td data-l="지금보다" class="n"><span class="cv">−7.9%</span></td><td data-l="NAIL" class="n"><span class="cv">약 23.0</span></td><td data-l="무슨 선" class=""><span class="cv">F&G 10 확정선 · 다른 재료와 상관없이</span></td></tr><tr class="risk"><td data-l="ITB" class="n"><span class="cv"><b>83.39</b></span></td><td data-l="지금보다" class="n"><span class="cv">−9.6%</span></td><td data-l="NAIL" class="n"><span class="cv">약 22.7</span></td><td data-l="무슨 선" class=""><span class="cv">10/14 바닥 · 깨지면 새 저점</span></td></tr><tr class="risk"><td data-l="ITB" class="n"><span class="cv"><b>73.19</b></span></td><td data-l="지금보다" class="n"><span class="cv">−20.7%</span></td><td data-l="NAIL" class="n"><span class="cv">약 14</span></td><td data-l="무슨 선" class=""><span class="cv">큰 하락이면 보통 여기 · 200일선 −22%</span></td></tr></tbody>
+</table>
+<p class="note">NAIL은 ITB가 그 가격에 닿을 때의 대략 · 천천히 빠질수록 조금 더 낮다 · F&amp;G 선은 8797 데스크 'F&amp;G ≤ 10 시나리오' 계산 (12/7 종가 기준)</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="s5" aria-labelledby="h5s">
+<div class="wrap">
+<h2 id="h5s">과거 비슷한 때 · 1년 뒤엔 대체로 올랐지만, 그 사이 NAIL −40%는 보통이었다</h2>
+<p class="sub">중간 = 가운데 값 · 한 번의 하락은 첫날만 셈 · * = NAIL 상장(2015-08) 전 가상값</p>
+<div class="sheet scroll">
+<table class="stack">
+<thead><tr><th>비슷한 때</th><th class="n">몇 번</th><th class="n">6달 뒤 NAIL</th><th class="n">1년 뒤 NAIL</th><th class="n">1년 안 최대 하락</th></tr></thead>
+<tbody><tr><td data-l="비슷한 때" class=""><span class="cv"><b>지금과 같은 자리</b><small>바닥(F&G ≤ 10) 뒤 반등했다가 다시 밀려 F&G 20~32 · 200일선 아래</small></span></td><td data-l="몇 번" class="n"><span class="cv">9</span></td><td data-l="6달 뒤 NAIL" class="n"><span class="cv"><b class="up">+25%</b><small>ITB +13% · 9번 중 6번 상승</small></span></td><td data-l="1년 뒤 NAIL" class="n"><span class="cv"><b class="up">+66%</b><small>ITB +30% · 8번 중 6번 상승</small></span></td><td data-l="1년 안 최대 하락" class="n"><span class="cv"><b class="dn">−43%</b><small>최악 −99%</small></span></td></tr><tr><td data-l="비슷한 때" class=""><span class="cv"><b>매수 기준 F&G ≤ 10 첫날</b><small>데스크 계획기 캠페인과 같은 날</small></span></td><td data-l="몇 번" class="n"><span class="cv">8</span></td><td data-l="6달 뒤 NAIL" class="n"><span class="cv"><b class="up">+32%</b><small>ITB +18% · 8번 중 5번 상승</small></span></td><td data-l="1년 뒤 NAIL" class="n"><span class="cv"><b class="up">+52%</b><small>ITB +33% · 7번 중 5번 상승</small></span></td><td data-l="1년 안 최대 하락" class="n"><span class="cv"><b class="dn">−42%</b><small>최악 −91%</small></span></td></tr><tr><td data-l="비슷한 때" class=""><span class="cv"><b>연준이 올리는 중 · ITB 200일선 아래</b><small>2018·2022 인상 날</small></span></td><td data-l="몇 번" class="n"><span class="cv">10</span></td><td data-l="6달 뒤 NAIL" class="n"><span class="cv"><b class="up">+12%</b><small>ITB +12% · 9번 중 5번 상승</small></span></td><td data-l="1년 뒤 NAIL" class="n"><span class="cv"><b class="up">+124%</b><small>ITB +47% · 9번 중 7번 상승</small></span></td><td data-l="1년 안 최대 하락" class="n"><span class="cv"><b class="dn">−33%</b><small>최악 −67%</small></span></td></tr><tr><td data-l="비슷한 때" class=""><span class="cv"><b>아무 해 12/7에 샀다면</b><small>2006~2025 매년 · 비교용</small></span></td><td data-l="몇 번" class="n"><span class="cv">20</span></td><td data-l="6달 뒤 NAIL" class="n"><span class="cv"><b class="dn">−8%</b><small>ITB +2% · 20번 중 9번 상승</small></span></td><td data-l="1년 뒤 NAIL" class="n"><span class="cv"><b class="dn">−7%</b><small>ITB +10% · 19번 중 9번 상승</small></span></td><td data-l="1년 안 최대 하락" class="n"><span class="cv"><b class="dn">−45%</b><small>최악 −99%</small></span></td></tr><tr><td data-l="비슷한 때" class=""><span class="cv"><b>건설사 5종(1배) · 1983년부터</b><small>연준 인상 날 · 200일선 아래 · 인상기 9번</small></span></td><td data-l="몇 번" class="n"><span class="cv">39</span></td><td data-l="6달 뒤 NAIL" class="n"><span class="cv"><b class="up">+7%</b><small>1배 · 39번 중 21번 상승</small></span></td><td data-l="1년 뒤 NAIL" class="n"><span class="cv"><b class="up">+25%</b><small>1배 · 39번 중 28번 상승</small></span></td><td data-l="1년 안 최대 하락" class="n"><span class="cv"><b class="dn">−14%</b><small>1배 · 최악 −51%</small></span></td></tr></tbody>
+</table>
+<ul class="note">
+<li>신호가 있을 때와 없을 때 · 아무 해 12/7에 사서 1년 → NAIL 중간 −7% (녹음) · 바닥 뒤 다시 밀린 자리에서 사면 중간 +66%</li>
+<li>실패는 크다 · 2007~08 주택 붕괴 때 1년 뒤 −80~−98% · 올해 3·4월 같은 신호도 6달 뒤 NAIL −24~−42%</li>
+<li>연준이 올리는 중에도 · 2018-12-20(마지막 인상) 뒤 1년 NAIL +186% · 2022년 6~11월 인상 날 1년 뒤 +124~+227% · 1983년부터 보면 1987·2005~06 인상기는 실패</li>
+<li>계절 · 12/7 → 1/31 ITB 중간 +5.0% (20번 중 14번 상승) · NAIL 중간 +10.9% · 3월 말까지 한 번 더 빠진 폭 중간 −9%</li>
+</ul>
+</div>
+<div class="sheet scroll" style="margin-top:14px">
+<h3>지금과 같은 자리 9번 · 하나씩</h3>
+<table class="stack">
+<thead><tr><th class="n">날짜</th><th>그때</th><th class="n">6달 뒤</th><th class="n">1년 뒤</th><th class="n">최대 하락</th></tr></thead>
+<tbody><tr><td data-l="날짜" class="n"><span class="cv">2008-01-29 *</span></td><td data-l="그때" class=""><span class="cv">주택 붕괴 한가운데 (실패)</span></td><td data-l="6달 뒤" class="n"><span class="cv"><span class="dn">−74%</span></span></td><td data-l="1년 뒤" class="n"><span class="cv"><span class="dn">−98%</span></span></td><td data-l="최대 하락" class="n"><span class="cv"><span class="dn">−99%</span></span></td></tr><tr><td data-l="날짜" class="n"><span class="cv">2009-04-24 *</span></td><td data-l="그때" class=""><span class="cv">금융위기 바닥 직후</span></td><td data-l="6달 뒤" class="n"><span class="cv"><span class="up">+10%</span></span></td><td data-l="1년 뒤" class="n"><span class="cv"><span class="up">+79%</span></span></td><td data-l="최대 하락" class="n"><span class="cv"><span class="dn">−54%</span></span></td></tr><tr><td data-l="날짜" class="n"><span class="cv">2011-10-18 *</span></td><td data-l="그때" class=""><span class="cv">유럽 위기 · 바닥 다지기</span></td><td data-l="6달 뒤" class="n"><span class="cv"><span class="up">+117%</span></span></td><td data-l="1년 뒤" class="n"><span class="cv"><span class="up">+461%</span></span></td><td data-l="최대 하락" class="n"><span class="cv"><span class="dn">−3%</span></span></td></tr><tr><td data-l="날짜" class="n"><span class="cv">2016-01-29</span></td><td data-l="그때" class=""><span class="cv">중국 쇼크</span></td><td data-l="6달 뒤" class="n"><span class="cv"><span class="up">+59%</span></span></td><td data-l="1년 뒤" class="n"><span class="cv"><span class="up">+53%</span></span></td><td data-l="최대 하락" class="n"><span class="cv"><span class="dn">−27%</span></span></td></tr><tr><td data-l="날짜" class="n"><span class="cv">2018-11-28</span></td><td data-l="그때" class=""><span class="cv">금리 공포 · 연준 인상 막바지</span></td><td data-l="6달 뒤" class="n"><span class="cv"><span class="up">+31%</span></span></td><td data-l="1년 뒤" class="n"><span class="cv"><span class="up">+130%</span></span></td><td data-l="최대 하락" class="n"><span class="cv"><span class="dn">−35%</span></span></td></tr><tr><td data-l="날짜" class="n"><span class="cv">2020-03-26</span></td><td data-l="그때" class=""><span class="cv">코로나 급락 직후</span></td><td data-l="6달 뒤" class="n"><span class="cv"><span class="up">+233%</span></span></td><td data-l="1년 뒤" class="n"><span class="cv"><span class="up">+473%</span></span></td><td data-l="최대 하락" class="n"><span class="cv"><span class="dn">−50%</span></span></td></tr><tr><td data-l="날짜" class="n"><span class="cv">2022-05-04</span></td><td data-l="그때" class=""><span class="cv">연준 급인상 초반</span></td><td data-l="6달 뒤" class="n"><span class="cv"><span class="dn">−49%</span></span></td><td data-l="1년 뒤" class="n"><span class="cv"><span class="up">+19%</span></span></td><td data-l="최대 하락" class="n"><span class="cv"><span class="dn">−57%</span></span></td></tr><tr><td data-l="날짜" class="n"><span class="cv">2025-04-24</span></td><td data-l="그때" class=""><span class="cv">관세 쇼크</span></td><td data-l="6달 뒤" class="n"><span class="cv"><span class="up">+25%</span></span></td><td data-l="1년 뒤" class="n"><span class="cv"><span class="dn">−8%</span></span></td><td data-l="최대 하락" class="n"><span class="cv"><span class="dn">−34%</span></span></td></tr><tr><td data-l="날짜" class="n"><span class="cv">2026-04-13</span></td><td data-l="그때" class=""><span class="cv">올해 봄 · 금리·유가 급등</span></td><td data-l="6달 뒤" class="n"><span class="cv"><span class="dn">−42%</span></span></td><td data-l="1년 뒤" class="n"><span class="cv">—</span></td><td data-l="최대 하락" class="n"><span class="cv"><span class="dn">−43%</span></span></td></tr></tbody>
+</table>
+</div>
+<details><summary>매수 기준 F&amp;G ≤ 10 첫날 8번 · 하나씩</summary>
+<div class="scroll"><table class="stack">
+<thead><tr><th class="n">날짜</th><th>그때</th><th class="n">6달 뒤</th><th class="n">1년 뒤</th><th class="n">최대 하락</th></tr></thead>
+<tbody><tr><td data-l="날짜" class="n"><span class="cv">2007-09-13 *</span></td><td data-l="그때" class=""><span class="cv">주택 붕괴 시작 (실패)</span></td><td data-l="6달 뒤" class="n"><span class="cv"><span class="dn">−68%</span></span></td><td data-l="1년 뒤" class="n"><span class="cv"><span class="dn">−80%</span></span></td><td data-l="최대 하락" class="n"><span class="cv"><span class="dn">−91%</span></span></td></tr><tr><td data-l="날짜" class="n"><span class="cv">2011-08-02 *</span></td><td data-l="그때" class=""><span class="cv">미국 부채 한도·신용등급 쇼크</span></td><td data-l="6달 뒤" class="n"><span class="cv"><span class="up">+24%</span></span></td><td data-l="1년 뒤" class="n"><span class="cv"><span class="up">+73%</span></span></td><td data-l="최대 하락" class="n"><span class="cv"><span class="dn">−63%</span></span></td></tr><tr><td data-l="날짜" class="n"><span class="cv">2016-01-13</span></td><td data-l="그때" class=""><span class="cv">중국 쇼크</span></td><td data-l="6달 뒤" class="n"><span class="cv"><span class="up">+65%</span></span></td><td data-l="1년 뒤" class="n"><span class="cv"><span class="up">+38%</span></span></td><td data-l="최대 하락" class="n"><span class="cv"><span class="dn">−26%</span></span></td></tr><tr><td data-l="날짜" class="n"><span class="cv">2018-10-11</span></td><td data-l="그때" class=""><span class="cv">금리 공포</span></td><td data-l="6달 뒤" class="n"><span class="cv"><span class="up">+40%</span></span></td><td data-l="1년 뒤" class="n"><span class="cv"><span class="up">+102%</span></span></td><td data-l="최대 하락" class="n"><span class="cv"><span class="dn">−36%</span></span></td></tr><tr><td data-l="날짜" class="n"><span class="cv">2020-03-12</span></td><td data-l="그때" class=""><span class="cv">코로나</span></td><td data-l="6달 뒤" class="n"><span class="cv"><span class="up">+91%</span></span></td><td data-l="1년 뒤" class="n"><span class="cv"><span class="up">+169%</span></span></td><td data-l="최대 하락" class="n"><span class="cv"><span class="dn">−72%</span></span></td></tr><tr><td data-l="날짜" class="n"><span class="cv">2022-04-27</span></td><td data-l="그때" class=""><span class="cv">연준 급인상</span></td><td data-l="6달 뒤" class="n"><span class="cv"><span class="dn">−31%</span></span></td><td data-l="1년 뒤" class="n"><span class="cv"><span class="up">+52%</span></span></td><td data-l="최대 하락" class="n"><span class="cv"><span class="dn">−46%</span></span></td></tr><tr><td data-l="날짜" class="n"><span class="cv">2025-04-08</span></td><td data-l="그때" class=""><span class="cv">관세 쇼크</span></td><td data-l="6달 뒤" class="n"><span class="cv"><span class="up">+51%</span></span></td><td data-l="1년 뒤" class="n"><span class="cv"><span class="dn">−3%</span></span></td><td data-l="최대 하락" class="n"><span class="cv"><span class="dn">−20%</span></span></td></tr><tr><td data-l="날짜" class="n"><span class="cv">2026-03-18</span></td><td data-l="그때" class=""><span class="cv">올해 봄 · 금리·유가 급등</span></td><td data-l="6달 뒤" class="n"><span class="cv"><span class="dn">−24%</span></span></td><td data-l="1년 뒤" class="n"><span class="cv">—</span></td><td data-l="최대 하락" class="n"><span class="cv"><span class="dn">−38%</span></span></td></tr></tbody>
+</table></div></details>
+<details><summary>연준 인상 날 · ITB 200일선 아래 10번 · 하나씩</summary>
+<div class="scroll"><table class="stack">
+<thead><tr><th class="n">날짜</th><th>그때</th><th class="n">6달 뒤</th><th class="n">1년 뒤</th><th class="n">최대 하락</th></tr></thead>
+<tbody><tr><td data-l="날짜" class="n"><span class="cv">2018-06-14</span></td><td data-l="그때" class=""><span class="cv">인상 · 금리 상승기</span></td><td data-l="6달 뒤" class="n"><span class="cv"><span class="dn">−58%</span></span></td><td data-l="1년 뒤" class="n"><span class="cv"><span class="dn">−22%</span></span></td><td data-l="최대 하락" class="n"><span class="cv"><span class="dn">−66%</span></span></td></tr><tr><td data-l="날짜" class="n"><span class="cv">2018-09-27</span></td><td data-l="그때" class=""><span class="cv">인상 · 10년물 3%대</span></td><td data-l="6달 뒤" class="n"><span class="cv"><span class="dn">−13%</span></span></td><td data-l="1년 뒤" class="n"><span class="cv"><span class="up">+49%</span></span></td><td data-l="최대 하락" class="n"><span class="cv"><span class="dn">−52%</span></span></td></tr><tr><td data-l="날짜" class="n"><span class="cv">2018-12-20</span></td><td data-l="그때" class=""><span class="cv">마지막 인상 → 12/24 바닥</span></td><td data-l="6달 뒤" class="n"><span class="cv"><span class="up">+87%</span></span></td><td data-l="1년 뒤" class="n"><span class="cv"><span class="up">+186%</span></span></td><td data-l="최대 하락" class="n"><span class="cv"><span class="dn">−15%</span></span></td></tr><tr><td data-l="날짜" class="n"><span class="cv">2022-03-17</span></td><td data-l="그때" class=""><span class="cv">첫 인상</span></td><td data-l="6달 뒤" class="n"><span class="cv"><span class="dn">−57%</span></span></td><td data-l="1년 뒤" class="n"><span class="cv"><span class="dn">−31%</span></span></td><td data-l="최대 하락" class="n"><span class="cv"><span class="dn">−67%</span></span></td></tr><tr><td data-l="날짜" class="n"><span class="cv">2022-05-05</span></td><td data-l="그때" class=""><span class="cv">0.5 인상</span></td><td data-l="6달 뒤" class="n"><span class="cv"><span class="dn">−44%</span></span></td><td data-l="1년 뒤" class="n"><span class="cv"><span class="up">+41%</span></span></td><td data-l="최대 하락" class="n"><span class="cv"><span class="dn">−50%</span></span></td></tr><tr><td data-l="날짜" class="n"><span class="cv">2022-06-16</span></td><td data-l="그때" class=""><span class="cv">0.75 인상 · 바닥 근처</span></td><td data-l="6달 뒤" class="n"><span class="cv"><span class="up">+70%</span></span></td><td data-l="1년 뒤" class="n"><span class="cv"><span class="up">+227%</span></span></td><td data-l="최대 하락" class="n"><span class="cv"><span class="dn">−4%</span></span></td></tr><tr><td data-l="날짜" class="n"><span class="cv">2022-07-28</span></td><td data-l="그때" class=""><span class="cv">0.75 인상</span></td><td data-l="6달 뒤" class="n"><span class="cv"><span class="up">+12%</span></span></td><td data-l="1년 뒤" class="n"><span class="cv"><span class="up">+124%</span></span></td><td data-l="최대 하락" class="n"><span class="cv"><span class="dn">−48%</span></span></td></tr><tr><td data-l="날짜" class="n"><span class="cv">2022-09-22</span></td><td data-l="그때" class=""><span class="cv">0.75 인상</span></td><td data-l="6달 뒤" class="n"><span class="cv"><span class="up">+75%</span></span></td><td data-l="1년 뒤" class="n"><span class="cv"><span class="up">+141%</span></span></td><td data-l="최대 하락" class="n"><span class="cv"><span class="dn">−16%</span></span></td></tr><tr><td data-l="날짜" class="n"><span class="cv">2022-11-03</span></td><td data-l="그때" class=""><span class="cv">0.75 인상 · 모기지 고점 근처</span></td><td data-l="6달 뒤" class="n"><span class="cv"><span class="up">+153%</span></span></td><td data-l="1년 뒤" class="n"><span class="cv"><span class="up">+162%</span></span></td><td data-l="최대 하락" class="n"><span class="cv"><span class="">0%</span></span></td></tr><tr><td data-l="날짜" class="n"><span class="cv">2026-09-17</span></td><td data-l="그때" class=""><span class="cv">3년 만의 인상 · 진행 중</span></td><td data-l="6달 뒤" class="n"><span class="cv">—</span></td><td data-l="1년 뒤" class="n"><span class="cv">—</span></td><td data-l="최대 하락" class="n"><span class="cv"><span class="dn">−18%</span></span></td></tr></tbody>
+</table></div></details>
+</div>
+</section>
+
+<section class="band" id="s6" aria-labelledby="h6s">
+<div class="wrap sect">
+<div>
+<h2 id="h6s">앞으로 · 12/9 연준 · 12/10 물가 · 12/16 LEN 실적이 길을 가른다</h2>
+<p class="sub">오르려면 금리가 먼저 내려와야 한다 · 아래 신호가 몇 개 켜지는지 본다</p>
+</div>
+<div class="scn">
+<div>
+<h3><i class="sq u"></i>오르는 길 · 이게 보이면 출발 쪽</h3>
+<ol>
+<li>연준이 0.25만 올리고 '거의 끝' 신호 → 10년물 4.85% (11/25 저점) 아래</li>
+<li>11월 물가가 예상보다 낮음 → 금리 하락</li>
+<li>30년 모기지(주간) 7.15% 이하 → 7.00% 이하 · 11/23 기준 그대로</li>
+<li>LEN이 주문 19,500~20,500채 · 마진 15.5~16% 지킴 → 나쁜 실적은 이미 주가에</li>
+<li>유가가 더 내려가 물가 걱정이 줄어듦 · 10월 고점보다 이미 −21%</li>
+<li>가격 확인 · ITB 100.30 돌파 + 200일선(93.83) 위 안착 → NAIL 약 40 위</li>
+</ol>
+<p class="past">과거 그림 · 2018년 12월 마지막 인상 날부터 1년 → ITB +50% · NAIL +186% (바닥은 나흘 뒤 12/24) · 2022년 인상 중에도 모기지 고점(11월) 무렵 출발</p>
+</div>
+<div>
+<h3><i class="sq d"></i>더 빠지는 길 · 이게 보이면 조심</h3>
+<ol>
+<li>연준 0.5 인상, 또는 내년 여러 번 더 올린다는 신호 → 10년물 5.31% 돌파 → 모기지 7.40% 돌파 = 11/23 전제 깨짐 · 과거엔 바닥이 봄 뒤로 밀림</li>
+<li>LEN·KBH도 TOL처럼 내년 판매를 줄임 → 이익 전망 더 하향</li>
+<li>시장 전체 공포 · VIX 30 넘게 · 반도체 −40%가 다른 곳으로 번질 때</li>
+<li>옆으로 오래 가기 · ITB가 제자리여도 NAIL은 녹음</li>
+<li>가격 선 · ITB 88 → F&amp;G 10 (NAIL 약 26) · 84.9 → 확정 (약 23) · 83.4 깨지면 새 저점 · 큰 하락이면 약 73 (NAIL 약 14)</li>
+</ol>
+<p class="past">과거 그림 · 2006년 6/29 마지막 인상 뒤 1년 ITB −21% (주택 붕괴) · 1987년 인상기도 실패</p>
+</div>
+</div>
+<div class="sheet">
+<h3>일정 · 한국 시간</h3>
+<ol class="cal">
+<li><time>12/10 (목)<small>새벽 4시</small></time><div><b>연준 금리 발표</b><span>미국 12/9 오후 2시 · 0.25 인상 예상 (상단 4.25%) · 위원들의 내년 금리 예상 그림</span></div></li>
+<li><time>12/10 (목)<small>밤 10시 30분</small></time><div><b>11월 소비자물가</b><span>물가가 꺾이면 내년 인상 횟수 기대가 준다</span></div></li>
+<li><time>매주 금요일<small>새벽 2시</small></time><div><b>30년 모기지 (프레디맥 주간)</b><span>7.15% 이하면 관찰 신호 · 7.40% 넘으면 전제 깨짐</span></div></li>
+<li><time>12/17 (목)<small>0시</small></time><div><b>NAHB 12월 건설사 심리</b><span>11월 25 · 더 안 떨어지면 바닥 다지기</span></div></li>
+<li><time>12/17 (목)<small>아침 6시 무렵</small></time><div><b>LEN 4분기 실적</b><span>주문 · 마진 · 내년 전망 · 미국 12/16 장 마감 뒤</span></div></li>
+<li><time>12/17 (목)<small>밤 10시 30분</small></time><div><b>11월 착공·허가</b><span>허가가 2020년 뒤 최저에서 반등할까</span></div></li>
+<li><time>12/18~22 무렵<small>아침</small></time><div><b>KBH 실적</b><span>회사 날짜 발표 전 · 추정</span></div></li>
+<li><time>12/24 (목)<small>0시</small></time><div><b>11월 신규주택 판매</b><span>10월 70.1만 채로 반등한 흐름이 이어지나</span></div></li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="band" id="s7" aria-labelledby="h7s">
+<div class="wrap">
+<h2 id="h7s">자료·방법</h2>
+<div class="two">
+<div class="sheet fine">
+<ul class="src">
+<li>가격 · 야후 수정 종가 (8797 데스크 캐시) · 12/8은 장 초반 값 (마감 전, 한국 12/9 0시 무렵)</li>
+<li>F&amp;G · 8797 데스크 섹터 F&amp;G (ITB 기준 0~100) · 매수 기준까지 가격은 데스크 'F&amp;G ≤ 10 시나리오' (12/7 종가 기준)</li>
+<li>금리·주택 지표 · FRED (모기지 MORTGAGE30US·OBMMIC30YF · 10년물 DGS10 · 2년물 DGS2 · 기준금리 DFEDTARU · 착공 HOUST · 허가 PERMIT·PERMIT1 · 신규주택 HSN1F·MSACSR·MSPNHSUS · 기존주택 EXHOSLUSM495S · 고용 UNRATE·ICSA · 웃돈 BAMLH0A0HYM2) · NAHB는 발표 기사</li>
+<li>셋으로 나누기 · 최근 1년 ITB 하루 수익을 10년물 하루 변화와 S&amp;P 하루 수익으로 직선 맞춤 · 설명력 약 43% · 나머지는 '건설사 자체' (실적·뉴스·건설사만의 심리)</li>
+<li>과거 통계 · NAIL 2015년 8월 전은 ITB 하루 수익 × 3 − 연 6% 가상값 (실제 NAIL과 1년 수익 상관 0.997) · 최대 하락 = 그날부터 1년 안 가장 낮은 값 · 건설사 5종 = LEN·PHM·TOL·NVR·DHI 같은 비중 (있는 종목만)</li>
+<li>한계 · 표본이 적다 · 같은 그림이 반복된다는 보장은 없다 · 뉴스 숫자는 보도마다 조금씩 다르다</li>
+</ul>
+</div>
+<div class="sheet fine">
+<ul class="src">
+<li><a href="https://www.cnbc.com/2026/12/07/fed-december-interest-rate-hike-borrowers.html">CNBC · 12월 연준 인상</a> · <a href="https://www.morningstar.com/economy/what-expect-feds-last-meeting-2026">Morningstar · 올해 마지막 회의</a></li>
+<li><a href="https://seekingalpha.com/news/4680144-toll-brothers-stock-slides-following-disappointing-guidance-and-q4-earnings-miss-amid-challenging-backdrop">Seeking Alpha · TOL 4분기</a> · <a href="https://www.zacks.com/stock/news/3041325/toll-brothers-tol-lags-q4-earnings-estimates">Zacks · TOL</a></li>
+<li><a href="https://www.globenewswire.com/news-release/2026/12/03/3414838/12793/en/hovnanian-enterprises-reports-fourth-quarter-and-fiscal-year-2026-results.html">HOV 4분기 발표</a> · <a href="https://www.gurufocus.com/news/9237960/hovnanian-q4-revenue-beats-at-8395m-eps-of-118-misses-280-estimate">GuruFocus · HOV</a></li>
+<li><a href="https://www.nahb.org/news-and-economics/press-releases/2026/11/builder-sentiment-continues-to-fall-on-affordability-concerns">NAHB 11월 발표</a> · <a href="https://www.housingwire.com/articles/homebuilder-confidence-november-2026/">HousingWire</a></li>
+<li><a href="https://finviz.com/news/429409/lennar-corporation-to-broadcast-its-fourth-quarter-2026-earnings-call-on-december-17-2026">LEN 실적 일정</a> · <a href="https://www.earningswhispers.com/stocks/kbh">KBH 예상 일정</a></li>
+<li><a href="https://finance.yahoo.com/markets/stocks/articles/us-10-yield-rises-past-145401381.html">Yahoo · 10년물 5% 돌파·유가</a> · <a href="https://kpmg.com/us/en/articles/2026/october-2026-cpi.html">KPMG · 10월 물가</a></li>
+<li><a href="https://finance.yahoo.com/personal-finance/mortgages/article/mortgage-and-refinance-interest-rates-today-tuesday-december-8-2026-purchase-rates-move-lower-compared-to-yesterday-110000079.html">Yahoo · 12/8 모기지 금리</a> · <a href="https://www.census.gov/economic-indicators/calendar-listview.html">Census 발표 일정</a></li>
+</ul>
+</div>
+</div>
+<p class="warn">과거 자료를 정리한 것으로 개인 투자 자문이 아니며, 특정 종목의 매수·매도를 권하지 않습니다. 레버리지 ETF는 원금 손실 위험이 크고, 투자 판단과 책임은 본인에게 있습니다.</p>
+</div>
+</section>
+
+<script>
+{
+const DATA = {"s":{"d":["2025-12-01","2025-12-02","2025-12-03","2025-12-04","2025-12-05","2025-12-08","2025-12-09","2025-12-10","2025-12-11","2025-12-12","2025-12-15","2025-12-16","2025-12-17","2025-12-18","2025-12-19","2025-12-22","2025-12-23","2025-12-24","2025-12-26","2025-12-29","2025-12-30","2025-12-31","2026-01-02","2026-01-05","2026-01-06","2026-01-07","2026-01-08","2026-01-09","2026-01-12","2026-01-13","2026-01-14","2026-01-15","2026-01-16","2026-01-20","2026-01-21","2026-01-22","2026-01-23","2026-01-26","2026-01-27","2026-01-28","2026-01-29","2026-01-30","2026-02-02","2026-02-03","2026-02-04","2026-02-05","2026-02-06","2026-02-09","2026-02-10","2026-02-11","2026-02-12","2026-02-13","2026-02-17","2026-02-18","2026-02-19","2026-02-20","2026-02-23","2026-02-24","2026-02-25","2026-02-26","2026-02-27","2026-03-02","2026-03-03","2026-03-04","2026-03-05","2026-03-06","2026-03-09","2026-03-10","2026-03-11","2026-03-12","2026-03-13","2026-03-16","2026-03-17","2026-03-18","2026-03-19","2026-03-20","2026-03-23","2026-03-24","2026-03-25","2026-03-26","2026-03-27","2026-03-30","2026-03-31","2026-04-01","2026-04-02","2026-04-06","2026-04-07","2026-04-08","2026-04-09","2026-04-10","2026-04-13","2026-04-14","2026-04-15","2026-04-16","2026-04-17","2026-04-20","2026-04-21","2026-04-22","2026-04-23","2026-04-24","2026-04-27","2026-04-28","2026-04-29","2026-04-30","2026-05-01","2026-05-04","2026-05-05","2026-05-06","2026-05-07","2026-05-08","2026-05-11","2026-05-12","2026-05-13","2026-05-14","2026-05-15","2026-05-18","2026-05-19","2026-05-20","2026-05-21","2026-05-22","2026-05-26","2026-05-27","2026-05-28","2026-05-29","2026-06-01","2026-06-02","2026-06-03","2026-06-04","2026-06-05","2026-06-08","2026-06-09","2026-06-10","2026-06-11","2026-06-12","2026-06-15","2026-06-16","2026-06-17","2026-06-18","2026-06-22","2026-06-23","2026-06-24","2026-06-25","2026-06-26","2026-06-29","2026-06-30","2026-07-01","2026-07-02","2026-07-06","2026-07-07","2026-07-08","2026-07-09","2026-07-10","2026-07-13","2026-07-14","2026-07-15","2026-07-16","2026-07-17","2026-07-20","2026-07-21","2026-07-22","2026-07-23","2026-07-24","2026-07-27","2026-07-28","2026-07-29","2026-07-30","2026-07-31","2026-08-03","2026-08-04","2026-08-05","2026-08-06","2026-08-07","2026-08-10","2026-08-11","2026-08-12","2026-08-13","2026-08-14","2026-08-17","2026-08-18","2026-08-19","2026-08-20","2026-08-21","2026-08-24","2026-08-25","2026-08-26","2026-08-27","2026-08-28","2026-08-31","2026-09-01","2026-09-02","2026-09-03","2026-09-04","2026-09-08","2026-09-09","2026-09-10","2026-09-11","2026-09-14","2026-09-15","2026-09-16","2026-09-17","2026-09-18","2026-09-21","2026-09-22","2026-09-23","2026-09-24","2026-09-25","2026-09-28","2026-09-29","2026-09-30","2026-10-01","2026-10-02","2026-10-05","2026-10-06","2026-10-07","2026-10-08","2026-10-09","2026-10-12","2026-10-13","2026-10-14","2026-10-15","2026-10-16","2026-10-19","2026-10-20","2026-10-21","2026-10-22","2026-10-23","2026-10-26","2026-10-27","2026-10-28","2026-10-29","2026-10-30","2026-11-02","2026-11-03","2026-11-04","2026-11-05","2026-11-06","2026-11-09","2026-11-10","2026-11-11","2026-11-12","2026-11-13","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-23","2026-11-24","2026-11-25","2026-11-27","2026-11-30","2026-12-01","2026-12-02","2026-12-03","2026-12-04","2026-12-07","2026-12-08"],"itb":[102.24,102.06,104.16,101.94,101.32,99.23,97.67,100.79,101.43,101.14,100.91,99.84,98.68,98.7,97.01,96.62,95.95,96.89,96.88,96.45,96.13,95.16,96.33,97.1,97.8,95.44,99.47,105.72,106.61,107.63,106.68,108.11,106.64,104.26,106.9,105.77,103.94,103.33,102.06,101.95,102.25,100.82,101.46,103.84,107.45,106.9,107.94,107.13,111.13,111.46,111.06,112.22,111.06,110.77,108.99,109.59,108.29,108.84,105.16,105.96,106.24,103.71,102.46,101.94,99.38,97.26,96.69,95.7,94.23,91.54,91.97,93.16,93.29,90.45,89.73,87.39,90.46,90.29,90.9,89.43,88.02,87.2,89.64,90.11,89.35,90.47,87.96,92.55,93.7,93.33,94.31,94.64,93.0,92.67,96.92,99.01,99.16,98.77,99.82,98.51,98.37,96.94,94.16,95.4,93.89,90.37,91.88,94.37,92.0,92.07,90.58,89.45,88.08,88.55,85.59,86.63,85.37,89.24,89.91,90.06,91.17,92.63,92.25,92.13,92.09,92.32,91.54,92.45,91.97,91.62,95.31,92.65,96.76,95.98,96.28,97.44,94.99,98.42,96.52,96.52,102.45,103.38,104.02,103.1,103.61,101.28,102.04,100.46,99.03,95.11,96.08,96.94,95.49,96.32,97.12,99.35,96.52,94.61,94.14,94.64,93.75,96.28,97.16,99.49,95.77,94.67,93.55,96.2,98.66,100.04,97.65,100.29,97.57,99.66,97.35,98.7,97.95,97.02,95.47,98.43,95.93,96.67,96.99,97.34,96.5,94.83,95.6,93.9,91.59,92.04,92.84,93.12,90.29,89.55,87.48,88.79,89.3,89.12,88.12,88.55,87.41,88.2,91.03,88.79,88.31,89.43,88.75,88.38,87.02,87.37,86.64,85.58,86.95,84.7,85.87,84.76,83.99,84.64,83.39,86.75,86.4,84.94,87.32,86.57,91.24,90.57,89.87,90.35,88.99,92.1,92.74,96.97,93.52,100.3,98.63,96.53,99.45,96.19,95.45,93.77,94.01,93.42,91.73,92.66,90.78,91.15,93.3,95.56,98.34,98.71,96.26,94.8,94.58,94.63,95.31,94.09,92.27],"nail":[62.29,61.97,65.74,61.55,60.31,56.68,53.82,59.18,60.04,59.35,59.16,57.32,55.34,55.44,52.43,51.83,50.67,52.05,52.04,51.26,50.75,49.22,51.04,52.25,53.39,49.54,55.71,66.03,67.79,69.8,67.85,70.43,67.8,63.01,68.04,65.68,62.16,61.17,58.79,58.58,59.21,56.73,57.55,61.62,68.24,67.12,68.83,67.38,75.04,75.63,74.95,76.98,74.79,74.03,70.44,71.55,69.06,70.18,62.78,64.3,64.93,60.2,57.76,57.15,52.82,49.27,48.49,46.97,44.65,40.82,41.43,43.03,43.22,39.28,38.31,35.24,39.02,38.72,39.53,37.54,35.79,34.71,37.71,38.1,37.13,38.52,35.51,40.97,42.41,41.9,43.24,43.75,41.46,40.95,46.51,49.55,49.95,49.24,50.69,48.62,48.35,46.4,42.43,44.07,41.97,37.13,38.94,42.17,39.03,39.07,37.17,35.72,34.1,34.6,31.15,32.31,30.85,34.96,35.77,35.87,37.19,38.91,38.56,38.23,38.18,38.61,37.68,38.75,37.98,37.63,41.97,38.57,43.71,42.75,43.03,44.51,41.31,45.46,43.0,42.94,51.0,52.34,53.2,51.85,51.79,48.06,49.01,46.97,44.85,39.66,40.85,41.94,40.06,41.04,42.07,44.95,41.1,38.65,38.03,38.66,37.53,40.55,41.53,44.6,39.71,38.31,36.87,39.95,42.91,44.75,41.69,44.85,41.38,43.96,41.0,42.56,41.63,40.46,38.46,41.91,38.85,39.61,39.98,40.4,39.4,37.31,38.18,36.04,33.53,34.02,34.82,35.16,31.94,31.11,28.98,30.29,30.72,30.54,29.49,29.95,28.79,29.49,32.25,29.98,29.49,30.58,29.87,29.43,28.11,28.45,27.77,26.63,27.98,25.83,26.87,25.78,25.03,25.59,24.52,27.43,27.11,25.76,27.85,27.13,31.6,30.87,30.13,30.62,29.22,32.27,32.87,37.41,33.48,40.68,38.64,36.07,39.38,35.52,34.67,32.9,33.05,32.48,30.68,31.57,29.67,30.03,32.07,34.43,37.33,37.78,34.96,33.4,33.16,33.15,33.88,32.6,30.74],"ma":[97.2,97.21,97.24,97.26,97.27,97.29,97.31,97.32,97.34,97.37,97.39,97.42,97.45,97.46,97.46,97.45,97.45,97.46,97.48,97.5,97.52,97.53,97.55,97.56,97.58,97.59,97.61,97.67,97.73,97.79,97.86,97.94,98.0,98.05,98.14,98.22,98.31,98.4,98.47,98.55,98.62,98.69,98.76,98.85,98.95,99.06,99.15,99.25,99.35,99.46,99.57,99.68,99.79,99.89,99.98,100.07,100.17,100.27,100.34,100.42,100.48,100.53,100.59,100.64,100.67,100.69,100.72,100.75,100.79,100.8,100.82,100.85,100.87,100.89,100.9,100.9,100.9,100.91,100.92,100.92,100.9,100.88,100.87,100.88,100.88,100.9,100.91,100.93,100.95,100.95,100.97,100.99,101.0,101.0,101.01,101.02,101.04,101.07,101.09,101.1,101.1,101.09,101.08,101.09,101.1,101.08,101.07,101.07,101.03,100.99,100.95,100.9,100.84,100.79,100.73,100.69,100.62,100.57,100.5,100.45,100.39,100.35,100.3,100.24,100.15,100.07,99.99,99.91,99.83,99.75,99.7,99.61,99.54,99.47,99.41,99.35,99.28,99.23,99.17,99.09,99.02,98.96,98.93,98.89,98.83,98.78,98.74,98.69,98.64,98.57,98.51,98.47,98.42,98.37,98.34,98.31,98.26,98.2,98.14,98.08,98.01,97.96,97.94,97.92,97.9,97.88,97.86,97.83,97.81,97.81,97.78,97.77,97.74,97.73,97.7,97.68,97.65,97.63,97.61,97.61,97.59,97.59,97.58,97.59,97.59,97.57,97.56,97.54,97.51,97.49,97.47,97.47,97.46,97.45,97.42,97.38,97.34,97.28,97.21,97.14,97.07,97.0,96.93,96.87,96.8,96.75,96.71,96.65,96.57,96.51,96.43,96.36,96.3,96.23,96.18,96.12,96.06,96.0,95.93,95.88,95.83,95.78,95.74,95.68,95.65,95.63,95.58,95.5,95.41,95.34,95.27,95.21,95.15,95.13,95.08,95.04,95.02,94.98,94.95,94.91,94.87,94.83,94.78,94.72,94.64,94.56,94.49,94.43,94.37,94.3,94.23,94.14,94.06,93.98,93.91,93.83,93.75],"fg":[54.7,53.9,59.0,53.2,51.5,40.1,31.5,46.7,50.3,49.5,48.4,45.0,37.8,35.9,30.2,28.1,26.1,29.1,28.7,27.0,25.9,23.0,26.1,28.8,31.6,23.5,36.5,58.0,59.0,62.9,58.3,61.0,55.6,51.0,62.6,57.8,49.3,49.7,47.4,47.4,51.5,43.0,51.3,58.0,65.9,65.5,63.3,60.2,69.1,69.9,69.6,71.9,69.7,66.7,63.4,64.7,62.8,63.8,58.6,60.2,60.9,53.2,50.2,48.2,36.6,29.3,25.9,22.9,18.5,10.8,11.9,16.2,16.8,8.6,7.6,3.7,8.4,7.8,9.5,6.6,4.5,3.6,7.7,8.7,7.5,9.9,5.5,14.3,17.6,16.5,20.7,22.0,15.9,15.8,34.4,42.8,42.4,41.2,45.4,40.3,39.8,34.7,20.6,26.4,20.7,9.9,13.5,19.3,12.8,13.2,9.5,7.1,5.1,5.9,1.7,2.8,1.4,6.4,7.6,7.9,9.9,13.7,13.3,13.0,13.5,12.0,9.9,12.3,11.3,10.9,23.0,12.4,29.2,25.1,26.6,33.3,22.2,35.6,27.9,28.5,51.4,54.8,56.3,54.1,55.3,45.6,49.1,42.4,36.4,19.3,22.4,27.2,20.1,22.9,29.2,36.9,25.4,17.5,16.6,19.7,16.5,23.3,26.6,37.0,21.5,19.4,16.2,23.4,34.2,40.4,29.3,42.0,29.1,39.1,29.5,36.3,34.6,28.9,22.0,35.7,24.7,28.6,29.5,30.7,28.4,22.7,25.3,18.0,10.8,13.3,15.6,16.0,8.0,6.5,3.2,4.9,5.8,5.5,4.2,4.9,3.2,4.2,9.0,4.7,4.1,6.3,4.9,4.4,2.8,3.3,2.3,1.1,3.1,0.3,1.7,0.4,0.0,0.7,0.0,4.3,3.8,1.7,4.9,3.8,14.0,14.6,12.0,14.4,8.8,22.2,25.0,43.3,25.3,60.2,50.1,40.6,55.9,37.4,34.9,23.3,24.4,22.9,15.9,21.0,12.3,14.5,25.3,35.9,48.8,50.2,36.5,31.8,31.8,29.2,36.2,29.7,21.9],"m30":[6.23,6.23,6.23,6.19,6.19,6.19,6.19,6.19,6.22,6.22,6.22,6.22,6.22,6.21,6.21,6.21,6.21,6.18,6.18,6.18,6.18,6.15,6.15,6.15,6.15,6.15,6.16,6.16,6.16,6.16,6.16,6.06,6.06,6.06,6.06,6.09,6.09,6.09,6.09,6.09,6.1,6.1,6.1,6.1,6.1,6.11,6.11,6.11,6.11,6.11,6.09,6.09,6.09,6.09,6.01,6.01,6.01,6.01,6.01,5.98,5.98,5.98,5.98,5.98,6.0,6.0,6.0,6.0,6.0,6.11,6.11,6.11,6.11,6.11,6.22,6.22,6.22,6.22,6.22,6.38,6.38,6.38,6.38,6.38,6.46,6.46,6.46,6.46,6.37,6.37,6.37,6.37,6.37,6.3,6.3,6.3,6.3,6.3,6.23,6.23,6.23,6.23,6.23,6.3,6.3,6.3,6.3,6.3,6.37,6.37,6.37,6.37,6.37,6.36,6.36,6.36,6.36,6.36,6.51,6.51,6.51,6.51,6.53,6.53,6.53,6.53,6.53,6.48,6.48,6.48,6.48,6.48,6.52,6.52,6.52,6.52,6.52,6.47,6.47,6.47,6.47,6.49,6.49,6.49,6.49,6.49,6.43,6.43,6.43,6.43,6.49,6.49,6.49,6.49,6.49,6.55,6.55,6.55,6.55,6.55,6.58,6.58,6.58,6.58,6.58,6.66,6.66,6.66,6.66,6.66,6.69,6.69,6.69,6.69,6.69,6.67,6.67,6.67,6.67,6.67,6.65,6.65,6.65,6.65,6.65,6.66,6.66,6.66,6.66,6.66,6.71,6.71,6.71,6.71,6.76,6.76,6.76,6.76,6.76,6.95,6.95,6.95,6.95,6.95,7.03,7.03,7.03,7.03,7.03,7.28,7.28,7.28,7.28,7.28,7.4,7.4,7.4,7.4,7.4,7.4,7.4,7.4,7.4,7.4,7.32,7.32,7.32,7.32,7.32,7.24,7.24,7.24,7.24,7.24,7.18,7.18,7.18,7.18,7.18,7.11,7.11,7.11,7.11,7.11,7.28,7.28,7.28,7.28,7.21,7.21,7.21,7.21,7.21,7.21,7.21,7.21,7.21],"t10":[4.09,4.09,4.06,4.11,4.14,4.17,4.18,4.13,4.14,4.19,4.18,4.15,4.16,4.12,4.16,4.17,4.18,4.15,4.14,4.12,4.14,4.18,4.19,4.17,4.18,4.15,4.19,4.18,4.19,4.18,4.15,4.17,4.24,4.3,4.26,4.26,4.24,4.22,4.24,4.26,4.24,4.26,4.29,4.28,4.29,4.21,4.22,4.22,4.16,4.18,4.09,4.04,4.05,4.09,4.08,4.08,4.03,4.04,4.05,4.02,3.97,4.05,4.06,4.09,4.13,4.15,4.12,4.15,4.21,4.27,4.28,4.23,4.2,4.26,4.25,4.39,4.34,4.39,4.33,4.42,4.44,4.35,4.3,4.33,4.31,4.34,4.33,4.29,4.29,4.31,4.3,4.26,4.29,4.32,4.26,4.26,4.3,4.3,4.34,4.31,4.35,4.36,4.42,4.4,4.39,4.45,4.43,4.36,4.41,4.38,4.42,4.46,4.46,4.47,4.59,4.61,4.67,4.57,4.57,4.56,4.5,4.48,4.45,4.45,4.47,4.46,4.49,4.47,4.55,4.56,4.53,4.55,4.45,4.48,4.47,4.43,4.49,4.46,4.51,4.5,4.41,4.4,4.38,4.38,4.44,4.48,4.49,4.48,4.55,4.56,4.54,4.56,4.62,4.58,4.55,4.57,4.55,4.6,4.63,4.67,4.71,4.69,4.65,4.61,4.67,4.68,4.75,4.7,4.63,4.63,4.69,4.65,4.72,4.7,4.68,4.63,4.68,4.72,4.71,4.65,4.69,4.74,4.7,4.64,4.66,4.67,4.73,4.75,4.79,4.79,4.77,4.78,4.8,4.83,4.95,4.96,4.97,5.0,5.01,4.94,5.01,4.96,4.96,5.11,5.18,5.17,5.24,5.26,5.29,5.24,5.28,5.31,5.27,5.28,5.22,5.24,5.24,5.21,5.19,5.1,5.09,5.15,5.12,5.13,4.96,5.0,5.0,4.99,5.05,4.98,4.94,4.91,4.95,4.9,4.84,4.86,4.88,4.98,5.0,5.1,5.15,5.12,5.1,5.07,5.04,4.92,4.92,4.91,4.85,4.94,4.93,5.06,5.07,5.08,5.01,5.0,4.99]},"ann":[{"d":"2026-02-13","t":"2/13 고점 112.2","s":"112.2","p":"up"},{"d":"2026-05-19","t":"5/19 85.4","s":"85.4","p":"dn"},{"d":"2026-10-14","t":"10/14 바닥 83.4","s":"83.4","p":"dn"},{"d":"2026-11-04","t":"11/4 100.3","s":"100.3","p":"up"}],"mpk":{"d":"2026-10-08","v":7.4}};
+const S = DATA.s, N = S.d.length;
+const svg = document.getElementById('msvg'), tip = document.getElementById('mtip');
+const ext = a => { let lo = Infinity, hi = -Infinity; for (const v of a) if (v != null) { if (v < lo) lo = v; if (v > hi) hi = v; } return [lo, hi]; };
+const pth = (a, X, Y, step) => { let s = '', on = false; a.forEach((v, i) => { if (v == null) { on = false; return; } const x = X(i).toFixed(1), y = Y(v).toFixed(1); s += !on ? 'M' + x + ',' + y : step ? 'H' + x + 'V' + y : 'L' + x + ',' + y; on = true; }); return s; };
+let geo = null, sel = -1;
+function draw() {
+  const W = svg.clientWidth, H = svg.clientHeight;
+  if (!W || !H) return;
+  const nar = W < 520;
+  const L = nar ? 30 : 40, R = nar ? 50 : 112, T = 24, B = 24, G = 32;
+  const ph = H - T - B - 2 * G;
+  const h1 = Math.round(ph * .54), h2 = Math.round(ph * .18), h3 = ph - h1 - h2;
+  const y1 = T, y2 = y1 + h1 + G, y3 = y2 + h2 + G;
+  const X = i => L + (W - L - R) * i / (N - 1);
+  let [a, b] = ext(S.itb.concat(S.ma)); a = Math.floor((a - 1) / 10) * 10; b = Math.ceil((b + 1) / 10) * 10;
+  const Y1 = v => y1 + h1 * (1 - (v - a) / (b - a));
+  const Y2 = v => y2 + h2 * (1 - v / 100);
+  let [c, e] = ext(S.m30.concat(S.t10)); c = Math.floor(c - .2); e = Math.ceil(e + .2);
+  const Y3 = v => y3 + h3 * (1 - (v - c) / (e - c));
+  let s = '';
+  s += `<text class="pt" x="${L}" y="${y1 - 11}">ITB (1배수) · 200일선</text>`;
+  s += `<text class="pt" x="${L}" y="${y2 - 11}">NAIL F&amp;G</text>`;
+  s += `<text class="pt" x="${L}" y="${y3 - 11}">금리 %</text>`;
+  for (let v = a; v <= b; v += 10) s += `<line class="gr" x1="${L}" x2="${W - R}" y1="${Y1(v)}" y2="${Y1(v)}"/><text class="ax" x="${L - 6}" y="${Y1(v) + 4}" text-anchor="end">${v}</text>`;
+  s += `<rect class="fgz" x="${L}" y="${Y2(10)}" width="${W - R - L}" height="${Y2(0) - Y2(10)}"/>`;
+  for (const v of [50, 100]) s += `<line class="gr" x1="${L}" x2="${W - R}" y1="${Y2(v)}" y2="${Y2(v)}"/><text class="ax" x="${L - 6}" y="${Y2(v) + 4}" text-anchor="end">${v}</text>`;
+  s += `<line class="bs" x1="${L}" x2="${W - R}" y1="${Y2(0)}" y2="${Y2(0)}"/><text class="ax" x="${L - 6}" y="${Y2(10) + 4}" text-anchor="end">10</text>`;
+  for (let v = c; v <= e; v += 1) s += `<line class="gr" x1="${L}" x2="${W - R}" y1="${Y3(v)}" y2="${Y3(v)}"/><text class="ax" x="${L - 6}" y="${Y3(v) + 4}" text-anchor="end">${v}</text>`;
+  let pm = '';
+  S.d.forEach((d, i) => {
+    const mo = d.slice(0, 7); if (mo === pm) return; pm = mo;
+    const mm = +d.slice(5, 7); if (nar && mm % 2 === 0) return;
+    const lab = mm === 1 ? '2026.1' : mm + '월';
+    s += `<line class="tk" x1="${X(i)}" x2="${X(i)}" y1="${y3 + h3}" y2="${y3 + h3 + 4}"/><text class="ax" x="${X(i)}" y="${y3 + h3 + 18}" text-anchor="${i === 0 ? 'start' : 'middle'}">${lab}</text>`;
+  });
+  s += `<path class="ln ma" d="${pth(S.ma, X, Y1)}"/><path class="ln itb" d="${pth(S.itb, X, Y1)}"/>`;
+  s += `<path class="ln fg" d="${pth(S.fg, X, Y2)}"/>`;
+  s += `<path class="ln t10" d="${pth(S.t10, X, Y3)}"/><path class="ln m30" d="${pth(S.m30, X, Y3, true)}"/>`;
+  for (const an of DATA.ann) {
+    const i = S.d.indexOf(an.d); if (i < 0) continue;
+    const x = X(i), y = Y1(S.itb[i]), up = an.p === 'up';
+    let anc = 'middle', tx = x;
+    if (x < L + 50) { anc = 'start'; tx = x - 4; } else if (x > W - R - 50) { anc = 'end'; tx = x + 4; }
+    s += `<circle class="dot" cx="${x}" cy="${y}" r="3.5"/><text class="an" x="${tx}" y="${up ? y - 9 : y + 18}" text-anchor="${anc}">${nar ? an.s : an.t}</text>`;
+  }
+  const pk = S.d.indexOf(DATA.mpk.d);
+  if (pk >= 0) s += `<text class="an" x="${X(pk)}" y="${Y3(DATA.mpk.v) - 8}" text-anchor="middle">${nar ? '7.40' : '고점 7.40%'}</text>`;
+  const li = N - 1, ex = W - R + 8;
+  const lab = (y, t) => `<text class="el" x="${ex}" y="${y + 4}">${t}</text>`;
+  s += `<circle class="now" cx="${X(li)}" cy="${Y1(S.itb[li])}" r="4"/>` + lab(Y1(S.itb[li]), (nar ? '' : 'ITB ') + S.itb[li].toFixed(nar ? 1 : 2));
+  s += `<circle class="now f" cx="${X(li)}" cy="${Y2(S.fg[li])}" r="4"/>` + lab(Y2(S.fg[li]), (nar ? '' : 'F&amp;G ') + S.fg[li].toFixed(1));
+  const ym = Y3(S.m30[li]), yt = Y3(S.t10[li]);
+  s += lab(ym, nar ? S.m30[li].toFixed(2) : '모기지 ' + S.m30[li].toFixed(2) + '%') + lab(yt, nar ? S.t10[li].toFixed(2) : '10년물 ' + S.t10[li].toFixed(2) + '%');
+  s += `<g id="hx"></g><rect class="hit" x="${L}" y="${T}" width="${W - L - R}" height="${y3 + h3 - T}"/>`;
+  svg.innerHTML = s;
+  geo = { W, L, R, X, Y1, Y2, Y3, T, y3, h3 };
+  if (sel >= 0) show(sel);
+}
+function show(i) {
+  if (!geo) return;
+  sel = i;
+  const g = svg.querySelector('#hx'), x = geo.X(i);
+  let s = `<line class="cx" x1="${x}" x2="${x}" y1="${geo.T}" y2="${geo.y3 + geo.h3}"/>`;
+  if (S.itb[i] != null) s += `<circle class="cd" cx="${x}" cy="${geo.Y1(S.itb[i])}" r="4"/>`;
+  if (S.fg[i] != null) s += `<circle class="cd f" cx="${x}" cy="${geo.Y2(S.fg[i])}" r="4"/>`;
+  if (S.m30[i] != null) s += `<circle class="cd m" cx="${x}" cy="${geo.Y3(S.m30[i])}" r="4"/>`;
+  if (S.t10[i] != null) s += `<circle class="cd t" cx="${x}" cy="${geo.Y3(S.t10[i])}" r="4"/>`;
+  g.innerHTML = s;
+  const f = (v, n, u) => v == null ? '—' : v.toFixed(n) + (u || '');
+  const rows = [['날짜', S.d[i] + (i === N - 1 ? ' 장 초반' : '')], ['ITB', f(S.itb[i], 2)], ['NAIL', f(S.nail[i], 2)], ['F&G', f(S.fg[i], 1)], ['모기지', f(S.m30[i], 2, '%')], ['10년물', f(S.t10[i], 2, '%')]];
+  tip.replaceChildren(...rows.map(([k, v]) => { const p = document.createElement('div'), a = document.createElement('span'), b = document.createElement('b'); a.textContent = k; b.textContent = v; p.append(a, b); return p; }));
+  tip.hidden = false;
+  const right = x > geo.W / 2;
+  tip.style.left = right ? '' : (x + 14) + 'px';
+  tip.style.right = right ? (geo.W - x + 14) + 'px' : '';
+}
+function hide() { sel = -1; tip.hidden = true; const g = svg.querySelector('#hx'); if (g) g.innerHTML = ''; }
+function pick(ev) {
+  if (!geo) return;
+  const r = svg.getBoundingClientRect();
+  const i = Math.round((ev.clientX - r.left - geo.L) / (geo.W - geo.L - geo.R) * (N - 1));
+  show(Math.max(0, Math.min(N - 1, i)));
+}
+svg.addEventListener('pointermove', pick);
+svg.addEventListener('pointerdown', pick);
+svg.addEventListener('pointerleave', ev => { if (ev.pointerType === 'mouse') hide(); });
+svg.addEventListener('keydown', ev => {
+  if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') return;
+  ev.preventDefault();
+  show(Math.max(0, Math.min(N - 1, (sel < 0 ? N - 1 : sel) + (ev.key === 'ArrowLeft' ? -1 : 1))));
+});
+svg.addEventListener('blur', hide);
+const ro = new ResizeObserver(draw);
+ro.observe(svg);
+}
+</script>
+</body>
+</html>
